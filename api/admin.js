@@ -1,0 +1,15 @@
+// Admin actions. Every call carries the signed-in user's token; the database checks it against the admin list.
+const sb = require("./_sb");
+const FNS = ["feast_admin_me","feast_admin_shops","feast_admin_save_shop","feast_admin_set_active","feast_admin_stats","feast_admin_team","feast_admin_add","feast_admin_set_access"];
+module.exports = async (req, res) => {
+  if (req.method !== "POST") return res.status(405).end();
+  res.setHeader("Cache-Control", "no-store");
+  const token = sb.bearer(req);
+  if (!token) return res.status(401).json({ message: "Sign in first" });
+  const b = sb.body(req);
+  if (FNS.indexOf(b.fn) < 0) return res.status(400).json({ message: "Unknown action" });
+  const r = await sb("rpc/" + b.fn, { method: "POST", body: b.args || {}, token });
+  if (r.ok) return res.status(200).json(r.data);
+  const expired = r.status === 401 || (r.data && /JWT|token/i.test(r.data.message || ""));
+  res.status(expired ? 401 : 400).json({ message: expired ? "Session expired" : (r.data && r.data.message) || "Request failed" });
+};

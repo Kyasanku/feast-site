@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Feast shop finder · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C8102E;--red-d:#9E0B22;--blue:#003399;--yel:#FFCC00;--ink:#18181C;--mute:#6A6A75;--line:#E7E7EE;--bg:#F4F4F8;--card:#fff;--ok:#0A7A3C;--ok-bg:#E6F6EC;--warn:#7A5B00;--warn-bg:#FFF4D1;--off:#8A8A94}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.4;font-size:14px;font-weight:500}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--blue);font-weight:700;text-decoration:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid rgba(0,51,153,.35);outline-offset:2px}
+h1{font-size:24px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:16px;font-weight:800}
+.sub{color:var(--mute);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border-radius:11px;padding:11px 18px;font-weight:700;min-height:42px;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{filter:none;box-shadow:inset 0 0 0 1.5px var(--blue)}
+.btn.sm{padding:7px 12px;min-height:34px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn svg{width:16px;height:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:5px}
+.in{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff;min-height:44px}
+.in:focus{outline:0;border-color:var(--blue)}
+.msg{font-weight:700;font-size:13px;min-height:18px;margin-top:10px}
+.msg.err{color:var(--red-d)}.msg.ok{color:var(--ok)}
+
+/* ---------- Sign in ---------- */
+.auth{min-height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(460px,.85fr)}
+.auth-brand{position:relative;background:#5a0a16 url(hero-wide.jpg) center 30%/cover;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,4vh,40px) clamp(32px,3.4vw,56px) clamp(32px,5.4vh,60px)}
+.auth-brand:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,3,8,.55),rgba(30,3,8,.05) 30%,rgba(150,10,32,.8) 78%,rgba(158,11,34,.96))}
+.auth-brand>*{position:relative;z-index:1}
+.auth-brand img{height:clamp(128px,21vh,196px);width:auto;align-self:flex-start;filter:drop-shadow(0 4px 10px rgba(0,0,0,.28))}
+.auth-brand b{display:block;font-size:clamp(44px,min(5vw,9.6vh),84px);font-weight:900;line-height:.98;letter-spacing:-.025em}
+.auth-brand b span{display:block}
+.auth-brand b span{color:var(--yel)}
+.auth-brand p{margin-top:16px;font-weight:600;font-size:clamp(15px,2vh,18px);max-width:38ch}
+.auth-form{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px;background:linear-gradient(180deg,#A30C24 0%,var(--red-d) 45%,#7C0A1D 100%)}
+.auth-box{width:100%;max-width:440px;background:#fff;border-radius:28px;padding:clamp(28px,4.4vh,44px) clamp(26px,2.6vw,40px);box-shadow:0 30px 70px rgba(40,0,8,.45)}
+.auth-logo{display:none;height:110px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.28))}
+.auth-end{color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:1}
+.auth-end img{display:block;height:54px;width:auto;margin:6px auto 0}
+.auth-box h1{margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;margin:22px 0 18px}
+.seg button{padding:9px;border-radius:9px;font-weight:700;color:var(--mute)}
+.seg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(20,20,40,.12)}
+.auth-box .row+.row{margin-top:12px}
+.auth-box .btn{width:100%;margin-top:18px}
+.link{color:var(--blue);font-weight:700;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.note{background:var(--bg);border-radius:12px;padding:14px;font-size:13px;margin-top:18px}
+
+/* ---------- App shell ---------- */
+.shell{min-height:100%;display:grid;grid-template-columns:256px minmax(0,1fr)}
+.side{background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:4px 8px 22px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.brand img{height:104px;width:auto}
+.brand b{display:block;font-size:15px;font-weight:800;line-height:1.15}
+.brand span{font-size:12px;color:var(--mute);font-weight:600}
+.nav{display:grid;gap:4px}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 12px;border-radius:11px;font-weight:700;color:var(--mute)}
+.nav button svg{width:18px;height:18px;flex:none}
+.nav button:hover{background:var(--bg);color:var(--ink)}
+.nav button[aria-current=page]{background:#FDECEF;color:var(--red-d)}
+.side-foot{margin-top:auto;padding:12px 8px 0;border-top:1px solid var(--line);font-size:12px}
+.side-foot b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side-foot .link{font-size:12px;display:inline-block;margin-top:6px}
+main{padding:32px clamp(20px,3vw,44px) 64px;max-width:1280px;width:100%;margin:0 auto}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.stackc{display:grid;gap:16px;grid-template-rows:auto 1fr}
+
+.head-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn.icon{padding:0;width:42px}
+.scroll{overflow-x:auto}.scroll table{min-width:620px}
+.dd{position:relative}
+.dd-b{display:flex;align-items:center;gap:9px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:11px;padding:0 12px 0 13px;min-height:42px;font-weight:700;white-space:nowrap}
+.dd-b:hover,.dd-b[aria-expanded=true]{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.dd-b svg{width:16px;height:16px;color:var(--mute);flex:none}
+.dd-b .chev{transition:transform .15s}.dd-b[aria-expanded=true] .chev{transform:rotate(180deg)}
+.dd-m{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:100%;list-style:none;background:#fff;border-radius:13px;padding:6px;box-shadow:0 14px 40px rgba(20,10,30,.18),0 0 0 1px var(--line);outline:0}
+.dd-m li{padding:10px 34px 10px 12px;border-radius:9px;font-weight:700;white-space:nowrap;cursor:pointer;position:relative}
+.dd-m li:hover,.dd-m li.act{background:var(--bg)}
+.dd-m li[aria-selected=true]{color:var(--blue)}
+.dd-m li[aria-selected=true]:after{content:"";position:absolute;right:13px;top:50%;width:6px;height:11px;border:solid var(--blue);border-width:0 2.4px 2.4px 0;transform:translateY(-65%) rotate(45deg)}
+.loading{opacity:.45;transition:opacity .15s}
+.how{margin:12px 0 0 18px;display:grid;gap:9px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi small{display:block;color:var(--mute);font-weight:700;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.kpi b{display:block;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:4px}
+.kpi span{font-size:12px;color:var(--mute);font-weight:600}
+.kpi.hero{background:var(--blue);border-color:var(--blue);color:#fff}
+.kpi.hero small,.kpi.hero span{color:rgba(255,255,255,.78)}
+
+.bars{display:grid;gap:11px;margin-top:16px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:center}
+.bar .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .track{height:22px;border-radius:6px;background:var(--bg);display:flex;overflow:hidden}
+.bar .track i{display:block;height:100%}
+.c-call{background:var(--red)}.c-wa{background:#25D366}.c-dir{background:var(--blue)}
+.bar .v{font-variant-numeric:tabular-nums;font-weight:800;min-width:26px;text-align:right}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.days{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:16px}
+.days div{flex:1;min-width:4px;background:#D9E1F5;border-radius:4px 4px 0 0;position:relative}
+.days div i{position:absolute;left:0;right:0;bottom:0;background:var(--blue);border-radius:4px 4px 0 0}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);font-weight:700;margin-top:6px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:800;padding:8px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--mute);font-weight:600;padding:18px 4px}
+
+/* Shops */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools .in{max-width:260px;min-height:40px;padding:8px 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:8px 12px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:13px;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.shop-n{font-weight:800;font-size:15px;white-space:nowrap}
+.badge{display:inline-block;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:800;margin:4px 6px 0 0}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.off{background:#ECECF1;color:var(--off)}
+tr.is-off .shop-n,tr.is-off .ph{color:var(--off)}
+.ph{font-variant-numeric:tabular-nums;font-weight:700}
+.sw{position:relative;width:46px;height:26px;border-radius:99px;background:#CFCFD8;transition:background .15s;flex:none;vertical-align:middle}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.sw[aria-checked=true]{background:var(--ok)}
+.sw[aria-checked=true]:after{transform:translateX(20px)}
+.sw:disabled{opacity:.6}
+.sw-l{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:13px;white-space:nowrap}
+.sw-l span{min-width:52px}
+.sw-l.on span{color:var(--ok)}.sw-l.offl span{color:var(--off)}
+
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px));box-shadow:0 30px 80px rgba(20,10,30,.35)}
+dialog::backdrop{background:rgba(24,10,16,.5)}
+.dlg{padding:24px}
+.dlg h2{font-size:19px;margin-bottom:4px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.fg .full{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:13px}
+.check input{width:18px;height:18px;margin-top:1px;accent-color:var(--blue)}
+.dlg-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:all .2s;z-index:50;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:var(--red-d)}
+
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .auth{grid-template-columns:1fr}.auth-brand{display:none}.auth-form{padding:20px 14px}.auth-logo{display:block}
+  .shell{grid-template-columns:1fr}
+  .side{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;align-items:center;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);gap:8px}
+  .brand{padding:0;margin:0;border:0}.brand div{display:none}.brand img{height:40px}
+  .nav{display:flex;flex:1;justify-content:center}.nav button{padding:9px 10px;font-size:13px;gap:6px}.nav button svg{display:none}
+  .side-foot{margin:0;padding:0;border:0}.side-foot b,.side-foot .live{display:none}
+  main{padding:18px 14px 60px}
+  .bar{grid-template-columns:88px minmax(0,1fr) auto}
+  .hide-m{display:none}
+  .fg{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Sign in -->
+<div class="auth" id="auth" hidden>
+  <div class="auth-brand">
+    <img src="logo.png" alt="Pearl Chicken">
+    <div><b>Bring Home <span>the Feast.</span></b><p>Shop finder admin: keep shop details right and see which shops the campaign is sending customers to.</p></div>
+  </div>
+  <div class="auth-form">
+    <img class="auth-logo" src="logo.png" alt="Pearl Chicken">
+    <div class="auth-box">
+      <!-- sign in / create -->
+      <div id="a-main">
+        <h1>Shop finder admin</h1>
+        <p class="sub">Sign in with your Biyinzika email.</p>
+        <div class="seg" role="tablist"><button id="t-in" type="button" role="tab" aria-selected="true">Sign in</button><button id="t-up" type="button" role="tab" aria-selected="false">Create account</button></div>
+        <form id="f-auth">
+          <div class="row"><label class="f" for="email">Email</label><input class="in" id="email" type="email" autocomplete="username" required></div>
+          <div class="row"><label class="f" for="pass">Password</label><input class="in" id="pass" type="password" autocomplete="current-password" minlength="8" required></div>
+          <div class="row" id="r-pass2" hidden><label class="f" for="pass2">Repeat password</label><input class="in" id="pass2" type="password" autocomplete="new-password" minlength="8"></div>
+          <button class="btn" id="a-go" type="submit">Sign in</button>
+        </form>
+        <p style="margin-top:14px;text-align:center"><button class="link" id="a-forgot" type="button">Forgot password?</button></p>
+        <p class="msg" id="a-msg" role="status"></p>
+        <p class="note" id="a-note" hidden>You can create an account only if an admin has already added your @biyinzika.co.ug email under Team. We'll email you a link to confirm it.</p>
+      </div>
+      <!-- check email -->
+      <div id="a-sent" hidden>
+        <h1>Check your email</h1>
+        <p class="sub" id="a-sent-t" style="margin-top:8px"></p>
+        <button class="btn ghost" id="a-back" type="button">Back to sign in</button>
+      </div>
+      <!-- new password -->
+      <div id="a-new" hidden>
+        <h1 id="n-title">Choose a new password</h1>
+        <p class="sub" id="n-sub" style="margin-top:8px" hidden>Welcome. Set a password so you can sign in next time.</p>
+        <form id="f-new" style="margin-top:18px">
+          <div class="row"><label class="f" for="np1">New password</label><input class="in" id="np1" type="password" autocomplete="new-password" minlength="8" required></div>
+          <div class="row"><label class="f" for="np2">Repeat password</label><input class="in" id="np2" type="password" autocomplete="new-password" minlength="8" required></div>
+          <button class="btn" type="submit">Save password</button>
+        </form>
+        <p class="msg" id="n-msg" role="status"></p>
+      </div>
+      <!-- signed in but not on the list -->
+      <div id="a-denied" hidden>
+        <h1>No access yet</h1>
+        <p class="sub" style="margin-top:8px"><b id="d-email"></b> hasn't been approved. Ask an existing admin to add this email under Team.</p>
+        <button class="btn ghost" id="d-out" type="button">Sign out</button>
+      </div>
+    </div>
+    <div class="auth-end">A product of:<img src="bpul.png" alt="Biyinzika Poultry Uganda Limited"></div>
+  </div>
+</div>
+
+<!-- App -->
+<div class="shell" id="shell" hidden>
+  <aside class="side">
+    <div class="brand"><img src="logo.png" alt="Pearl Chicken"><div><b>Shop finder</b><span>Bring Home the Feast</span></div></div>
+    <nav class="nav" aria-label="Sections">
+      <button data-v="overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Results</button>
+      <button data-v="shops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>Shops</button>
+      <button data-v="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Team</button>
+    </nav>
+    <div class="side-foot"><b id="me"></b><a class="live" href="/" target="_blank" rel="noopener">Open live page</a><br><button class="link" id="out" type="button">Sign out</button></div>
+  </aside>
+
+  <main>
+    <!-- Results -->
+    <section id="v-overview">
+      <div class="head"><div><h1>Results</h1><p class="sub">Taps show interest, not confirmed sales. Compare them with each shop's sales.</p></div>
+        <div class="head-r"><span class="sub" id="upd"></span>
+          <div class="dd" id="dd"><button class="dd-b" id="dd-b" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Period"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="dd-t">Last 30 days</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+            <ul class="dd-m" id="dd-m" role="listbox" tabindex="-1" hidden><li role="option" data-v="1">Today</li><li role="option" data-v="7">Last 7 days</li><li role="option" data-v="30" aria-selected="true">Last 30 days</li><li role="option" data-v="90">Last 90 days</li></ul></div>
+          <button class="btn ghost icon" id="refresh" type="button" aria-label="Refresh results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button></div></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <div class="card"><h2>Top shops</h2><p class="sub">Customers sent to each shop: calls, WhatsApp chats and directions. Full list in the table below.</p><div class="bars" id="bars"></div>
+          <div class="legend"><span><i class="c-call"></i>Call</span><span><i class="c-wa"></i>WhatsApp</span><span><i class="c-dir"></i>Directions</span></div></div>
+        <div class="stackc">
+          <div class="card"><h2>Visits per day</h2><p class="sub">Dark part: visits that led to a call, chat or directions.</p><div class="days" id="daysc"></div><div class="axis" id="axis"></div></div>
+          <div class="card"><h2>Where visitors came from</h2><p class="sub">Add <b>?src=tiktok</b> (facebook, instagram, x, whatsapp, poster) to the link on each platform.</p><div id="srcs" style="margin-top:8px"></div></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="head" style="margin-bottom:8px;align-items:center"><div><h2>Shop by shop</h2><p class="sub">Action rate: of the customers shown a shop, how many called, chatted or asked for directions.</p></div><button class="btn ghost sm" id="csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div>
+        <div class="scroll"><table><thead><tr><th>Shop</th><th class="num">Shown</th><th class="num">Calls</th><th class="num">WhatsApp</th><th class="num">Directions</th><th class="num">All actions</th><th class="num">Action rate</th></tr></thead><tbody id="tbl"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- Shops -->
+    <section id="v-shops" hidden>
+      <div class="head"><div><h1>Shops</h1><p class="sub" id="shop-sum"></p></div><button class="btn" id="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add shop</button></div>
+      <div class="tools"><input class="in" id="sq" type="search" placeholder="Search shops" aria-label="Search shops">
+        <div class="chips" id="filters"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="on" aria-pressed="false">Live</button><button class="chip" data-f="off" aria-pressed="false">Switched off</button><button class="chip" data-f="info" aria-pressed="false">Needs info</button></div></div>
+      <div class="card" style="padding:6px 12px"><table><thead><tr><th>Shop</th><th class="hide-m">Phone customers see</th><th>On the live page</th><th></th></tr></thead><tbody id="shop-rows"></tbody></table></div>
+    </section>
+
+    <!-- Team -->
+    <section id="v-team" hidden>
+      <div class="head"><div><h1>Team</h1><p class="sub">People who can open this dashboard. Add a colleague's @biyinzika.co.ug email to approve them. They then open this page, choose Create account and confirm from their email.</p></div></div>
+      <div class="grid2" style="margin-top:0"><div class="card">
+        <form id="f-team" style="display:flex;gap:10px;flex-wrap:wrap"><input class="in" id="t-email" type="email" placeholder="name@biyinzika.co.ug" aria-label="Email to approve" required pattern="[^@\s]+@biyinzika\.co\.ug" title="Use a @biyinzika.co.ug email" style="flex:1;min-width:220px"><button class="btn" type="submit" id="t-go">Add person</button></form>
+        <table style="margin-top:14px"><tbody id="team-rows"></tbody></table>
+      </div>
+      <div class="card"><h2>How access works</h2>
+        <ol class="how"><li>Add your colleague's <b>@biyinzika.co.ug</b> email here.</li><li>They open this page and choose <b>Create account</b>.</li><li>They confirm from the email they receive, then sign in.</li></ol>
+        <p class="sub" style="margin-top:12px">Emails you haven't added can't create an account, even on the company domain. Remove someone here to end their access.</p></div></div>
+    </section>
+  </main>
+</div>
+
+<!-- Edit shop -->
+<dialog id="dlg"><form class="dlg" id="f-shop" method="dialog">
+  <h2 id="dlg-t">Edit shop</h2><p class="sub">Changes show on the live page within about a minute.</p>
+  <div class="fg">
+    <div class="full"><label class="f" for="s-name">Shop name</label><input class="in" id="s-name" required minlength="2" maxlength="60" placeholder="e.g. Kisasi"></div>
+    <div class="full"><label class="f" for="s-phone">Shop phone (leave empty to use the division lines)</label><input class="in" id="s-phone" type="tel" inputmode="numeric" placeholder="07XXXXXXXX"></div>
+    <div class="full"><label class="f" for="s-paste">Location pin: paste the coordinates from Google Maps</label><input class="in" id="s-paste" placeholder="0.318582, 32.622812"></div>
+    <div><label class="f" for="s-lat">Latitude</label><input class="in" id="s-lat" type="number" step="any" required></div>
+    <div><label class="f" for="s-lng">Longitude</label><input class="in" id="s-lng" type="number" step="any" required></div>
+    <label class="check full"><input type="checkbox" id="s-pin"><span>Pin confirmed at the shop. Untick if the location is an estimate: customers then get a map search by shop name instead of exact directions.</span></label>
+  </div>
+  <p class="msg err" id="s-msg" role="alert"></p>
+  <div class="dlg-foot"><button class="btn ghost" type="button" id="s-cancel">Cancel</button><button class="btn" type="submit" id="s-save">Save</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var $=function(id){return document.getElementById(id)},DEMO=location.protocol==="file:";
+var KEY="feast_admin_session",S=null,SHOPS=[],FILTER="all";
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}}
+function store(){try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}}
+function setSession(d){S={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+((d.expires_in||3600)*1000),email:d.email||(S&&S.email)||""};store()}
+function post(url,body,token){return fetch(url,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},token?{Authorization:"Bearer "+token}:{}),body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok){var e=new Error(j.message||"Something went wrong");e.status=r.status;throw e}return j})})}
+function auth(action,body,token){return post("/api/auth",Object.assign({action:action},body||{}),token)}
+function fresh(){if(!S)return Promise.reject(new Error("Sign in first"));if(S.expires_at-60000>Date.now())return Promise.resolve(S.access_token);
+  return auth("refresh",{refresh_token:S.refresh_token}).then(function(d){setSession(d);return S.access_token})}
+function rpc(fn,args){if(DEMO)return demo(fn,args);return fresh().then(function(t){return post("/api/admin",{fn:fn,args:args||{}},t)}).catch(function(e){if(e.status===401){signOut(true)}throw e})}
+function toast(t,err){var e=$("toast");e.textContent=t;e.className="toast show"+(err?" err":"");clearTimeout(toast.t);toast.t=setTimeout(function(){e.className="toast"},3200)}
+function msg(id,t,cls){var e=$(id);e.textContent=t||"";e.className="msg "+(cls||"")}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function num(n){return (n||0).toLocaleString()}
+function pretty(p){return (p||"").replace(/^(\d{4})(\d{3})(\d{3})$/,"$1 $2 $3")}
+
+/* ---------- Sign in ---------- */
+function authView(v){["a-main","a-sent","a-new","a-denied"].forEach(function(i){$(i).hidden=i!==v});$("auth").hidden=false;$("shell").hidden=true}
+var MODE="in";
+function setMode(m){MODE=m||"in";$("t-in").setAttribute("aria-selected",MODE==="in");$("t-up").setAttribute("aria-selected",MODE==="up");$("r-pass2").hidden=MODE!=="up";$("pass2").required=MODE==="up";$("a-note").hidden=MODE!=="up";$("a-forgot").parentNode.hidden=MODE==="up";$("a-go").textContent=MODE==="in"?"Sign in":"Create account";$("pass").autocomplete=MODE==="in"?"current-password":"new-password";msg("a-msg","")}
+$("t-in").onclick=function(){setMode("in")};$("t-up").onclick=function(){setMode("up")};
+$("f-auth").addEventListener("submit",function(e){e.preventDefault();
+  var em=$("email").value.trim().toLowerCase(),pw=$("pass").value;msg("a-msg","");
+  if(MODE==="up"){if(!/^[^@\s]+@biyinzika\.co\.ug$/.test(em))return msg("a-msg","Use your @biyinzika.co.ug email.","err");if(pw!==$("pass2").value)return msg("a-msg","The two passwords don't match.","err")}
+  $("a-go").disabled=true;
+  auth(MODE==="up"?"signup":"login",{email:em,password:pw}).then(function(d){$("a-go").disabled=false;$("pass").value="";$("pass2").value="";
+    if(d.access_token){setSession(d);enter()}
+    else{$("a-sent-t").textContent="We sent a confirmation link to "+em+". Open it, then come back here and sign in.";authView("a-sent")}
+  }).catch(function(err){$("a-go").disabled=false;msg("a-msg",/confirm/i.test(err.message)?"Confirm your email first: open the link we sent you.":err.message,"err")});
+});
+$("a-forgot").onclick=function(){var em=$("email").value.trim();if(!em)return msg("a-msg","Type your email above first.","err");
+  auth("recover",{email:em}).then(function(){$("a-sent-t").textContent="If "+em+" has an account, a password reset link is on its way.";authView("a-sent")}).catch(function(err){msg("a-msg",err.message,"err")})};
+$("a-back").onclick=function(){setMode();authView("a-main")};
+$("f-new").addEventListener("submit",function(e){e.preventDefault();if($("np1").value!==$("np2").value)return msg("n-msg","The two passwords don't match.","err");
+  fresh().then(function(t){return auth("setpass",{password:$("np1").value},t)}).then(function(){$("np1").value="";$("np2").value="";toast("Password saved");enter()}).catch(function(err){msg("n-msg",err.message,"err")})});
+function signOut(silent){var t=S&&S.access_token;S=null;store();if(t&&!DEMO)auth("logout",{},t).catch(function(){});setMode();authView("a-main");if(silent===true)msg("a-msg","Your session ended. Sign in again.","err")}
+$("out").onclick=signOut;$("d-out").onclick=signOut;
+
+function enter(){
+  rpc("feast_admin_me").then(function(me){
+    if(!me||!me.admin){$("d-email").textContent=(me&&me.email)||(S&&S.email)||"This email";authView("a-denied");return}
+    $("me").textContent=me.email;$("auth").hidden=true;$("shell").hidden=false;go("overview");loadShops();
+  }).catch(function(err){authView("a-main");msg("a-msg",err.message,"err")});
+}
+
+/* ---------- Navigation ---------- */
+function go(v){["overview","shops","team"].forEach(function(n){$("v-"+n).hidden=n!==v});
+  [].forEach.call(document.querySelectorAll(".nav button"),function(b){if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(v==="overview")loadStats();if(v==="team")loadTeam();window.scrollTo(0,0)}
+[].forEach.call(document.querySelectorAll(".nav button"),function(b){b.onclick=function(){go(b.dataset.v)}});
+
+/* ---------- Results ---------- */
+var DAYS=30,LAST=null;
+(function(){var b=$("dd-b"),m=$("dd-m"),items=[].slice.call(m.children),act=2;
+  function mark(){items.forEach(function(li,i){li.classList.toggle("act",i===act)})}
+  function open(o){m.hidden=!o;b.setAttribute("aria-expanded",o);if(o){act=items.findIndex(function(li){return li.getAttribute("aria-selected")==="true"});mark();m.focus()}}
+  function pick(i){items.forEach(function(li,k){li.setAttribute("aria-selected",k===i)});DAYS=+items[i].dataset.v;$("dd-t").textContent=items[i].textContent;open(false);b.focus();loadStats()}
+  b.onclick=function(){open(m.hidden)};
+  items.forEach(function(li,i){li.onclick=function(){pick(i)}});
+  m.addEventListener("keydown",function(e){if(e.key==="ArrowDown"){act=(act+1)%items.length;mark();e.preventDefault()}else if(e.key==="ArrowUp"){act=(act+items.length-1)%items.length;mark();e.preventDefault()}else if(e.key==="Enter"||e.key===" "){pick(act);e.preventDefault()}else if(e.key==="Escape"){open(false);b.focus()}});
+  b.addEventListener("keydown",function(e){if(e.key==="ArrowDown"){open(true);e.preventDefault()}});
+  document.addEventListener("click",function(e){if(!$("dd").contains(e.target))open(false)});
+})();
+$("refresh").onclick=loadStats;
+$("csv").onclick=function(){if(!LAST)return;var rows=[["Shop","Shown","Calls","WhatsApp","Directions","All actions"]].concat((LAST.by_shop||[]).map(function(r){return [r.name,r.views,r.calls,r.whatsapp,r.directions,r.total]}));
+  var blob=new Blob([rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="feast-shops-last-"+DAYS+"-days.csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+function loadStats(){$("v-overview").classList.add("loading");rpc("feast_admin_stats",{p_days:DAYS}).then(function(d){
+  LAST=d;$("v-overview").classList.remove("loading");$("upd").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+  var TB=$("tbl");TB.innerHTML="";(d.by_shop||[]).forEach(function(r){var tr=el("tr");tr.appendChild(el("td","shop-n",r.name));[r.views,r.calls,r.whatsapp,r.directions,r.total].forEach(function(v){tr.appendChild(el("td","num",num(v)))});tr.appendChild(el("td","num",r.views?Math.min(100,Math.round(r.total/r.views*100))+"%":"–"));TB.appendChild(tr)});
+  if(!(d.by_shop||[]).length){var tr0=el("tr"),td0=el("td","empty","No shop activity in this period yet.");td0.colSpan=7;tr0.appendChild(td0);TB.appendChild(tr0)}
+  var t=d.totals||{},acts=(t.call||0)+(t.whatsapp||0)+(t.directions||0),vis=t.visit||0;
+  var k=[["Customers sent to shops",acts,vis?Math.round(acts/vis*100)+"% of visits":"calls, chats, directions","hero"],["Visits",vis,"people who opened the page"],["Calls",t.call,"tapped Call this shop"],["WhatsApp chats",t.whatsapp,"opened a chat with a shop"],["Directions",t.directions,"opened the map"],["Found a shop",(t.nearest_shown||0)+(t.shop_picked||0)+(t.area_picked||0),"saw a shop result"],["Location refused",t.locate_failed,"searched by area instead"],["Division lines",(t.hq_call||0)+(t.hq_whatsapp||0),"taps on the bottom numbers"]];
+  var K=$("kpis");K.innerHTML="";k.forEach(function(x){var c=el("div","kpi"+(x[3]?" "+x[3]:""));c.appendChild(el("small","",x[0]));c.appendChild(el("b","",num(x[1])));c.appendChild(el("span","",x[2]));K.appendChild(c)});
+  var B=$("bars");B.innerHTML="";var rows=(d.by_shop||[]).filter(function(r){return r.total>0}).slice(0,8),max=Math.max.apply(null,rows.map(function(r){return r.total}).concat([1]));
+  rows.forEach(function(r){var w=el("div","bar");w.appendChild(el("div","n",r.name));var tr=el("div","track");[["c-call",r.calls],["c-wa",r.whatsapp],["c-dir",r.directions]].forEach(function(p){if(p[1]){var i=el("i",p[0]);i.style.width=(p[1]/max*100)+"%";i.title=p[1];tr.appendChild(i)}});w.appendChild(tr);w.appendChild(el("div","v",num(r.total)));w.title=r.name+": "+r.calls+" calls, "+r.whatsapp+" WhatsApp, "+r.directions+" directions";B.appendChild(w)});
+  if(!rows.length)B.appendChild(el("p","empty","No calls, chats or directions in this period yet."));
+  var D=$("daysc");D.innerHTML="";var days=d.by_day||[],dm=Math.max.apply(null,days.map(function(x){return x.visits}).concat([1]));
+  days.forEach(function(x){var b=el("div");b.style.height=Math.max(3,x.visits/dm*100)+"%";b.title=x.day+": "+x.visits+" visits, "+x.actions+" actions";var i=el("i");i.style.height=(x.visits?Math.min(100,x.actions/x.visits*100):0)+"%";b.appendChild(i);D.appendChild(b)});
+  $("axis").innerHTML="";if(days.length){$("axis").appendChild(el("span","",fmtDay(days[0].day)));$("axis").appendChild(el("span","",fmtDay(days[days.length-1].day)))}else D.appendChild(el("p","empty","No visits yet."));
+  var Sx=$("srcs");Sx.innerHTML="";var tb=el("table");var h=el("tr");["Source","Visits","Actions"].forEach(function(x,i){var th=el("th",i?"num":"",x);h.appendChild(th)});tb.appendChild(h);
+  (d.by_source||[]).forEach(function(r){var tr=el("tr");tr.appendChild(el("td","",r.source));tr.appendChild(el("td","num",num(r.visits)));tr.appendChild(el("td","num",num(r.actions)));tb.appendChild(tr)});Sx.appendChild(tb);
+}).catch(function(e){$("v-overview").classList.remove("loading");toast(e.message,true)})}
+function fmtDay(s){var d=new Date(s+"T00:00:00");return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
+
+/* ---------- Shops ---------- */
+function loadShops(){return rpc("feast_admin_shops").then(function(r){SHOPS=r;renderShops()}).catch(function(e){toast(e.message,true)})}
+function needs(s){return !s.phone||!s.pin_confirmed}
+function renderShops(){
+  var q=$("sq").value.trim().toLowerCase(),live=SHOPS.filter(function(s){return s.active}).length,info=SHOPS.filter(needs).length;
+  $("shop-sum").textContent=SHOPS.length+" shops · "+live+" live · "+(SHOPS.length-live)+" switched off · "+info+" need info";
+  var T=$("shop-rows");T.innerHTML="";
+  var list=SHOPS.filter(function(s){return (!q||s.name.toLowerCase().indexOf(q)>-1)&&(FILTER==="all"||(FILTER==="on"&&s.active)||(FILTER==="off"&&!s.active)||(FILTER==="info"&&needs(s)))});
+  list.forEach(function(s){
+    var tr=el("tr",s.active?"":"is-off"),a=el("td");a.appendChild(el("div","shop-n",s.name+" Shop"));
+    if(!s.phone)a.appendChild(el("span","badge warn","Uses division lines"));
+    if(!s.pin_confirmed)a.appendChild(el("span","badge warn","Pin not confirmed"));
+    if(!s.active)a.appendChild(el("span","badge off","Hidden"));
+    tr.appendChild(a);
+    tr.appendChild(el("td","ph hide-m",s.phone?pretty(s.phone):"Division lines"));
+    var c=el("td"),lab=el("label","sw-l "+(s.active?"on":"offl")),sw=el("button","sw");sw.type="button";sw.setAttribute("role","switch");sw.setAttribute("aria-checked",s.active);sw.setAttribute("aria-label",s.name+" shown on the live page");
+    var st=el("span","",s.active?"Live":"Off");lab.appendChild(sw);lab.appendChild(st);c.appendChild(lab);tr.appendChild(c);
+    sw.onclick=function(){var to=!s.active;sw.disabled=true;rpc("feast_admin_set_active",{p_id:s.id,p_active:to}).then(function(){s.active=to;renderShops();toast(to?s.name+" is back on the live page":s.name+" is switched off. Customers are sent to the next nearest shop.")}).catch(function(e){sw.disabled=false;toast(e.message,true)})};
+    var d=el("td","num"),b=el("button","btn ghost sm","Edit");b.type="button";b.onclick=function(){openShop(s)};d.appendChild(b);tr.appendChild(d);
+    T.appendChild(tr)});
+  if(!list.length){var tr=el("tr"),td=el("td","empty","No shops match.");td.colSpan=4;tr.appendChild(td);T.appendChild(tr)}
+}
+$("sq").oninput=renderShops;
+[].forEach.call(document.querySelectorAll("#filters .chip"),function(b){b.onclick=function(){FILTER=b.dataset.f;[].forEach.call(document.querySelectorAll("#filters .chip"),function(x){x.setAttribute("aria-pressed",x===b)});renderShops()}});
+var EDIT=null;
+function openShop(s){EDIT=s;$("dlg-t").textContent=s?"Edit "+s.name+" Shop":"Add a shop";$("s-name").value=s?s.name:"";$("s-phone").value=s?s.phone:"";$("s-lat").value=s?s.lat:"";$("s-lng").value=s?s.lng:"";$("s-paste").value="";$("s-pin").checked=s?s.pin_confirmed:true;msg("s-msg","");$("dlg").showModal()}
+$("add").onclick=function(){openShop(null)};
+$("s-cancel").onclick=function(){$("dlg").close()};
+$("s-paste").oninput=function(){var m=this.value.match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);if(m){$("s-lat").value=m[1];$("s-lng").value=m[2]}};
+$("f-shop").addEventListener("submit",function(e){e.preventDefault();
+  var name=$("s-name").value.trim(),phone=$("s-phone").value.replace(/\D/g,""),lat=parseFloat($("s-lat").value),lng=parseFloat($("s-lng").value);
+  if(phone.indexOf("256")===0&&phone.length===12)phone="0"+phone.slice(3);
+  if(phone&&!/^0\d{9}$/.test(phone))return msg("s-msg","The phone must be 10 digits starting with 0, or empty.","err");
+  if(isNaN(lat)||isNaN(lng)||lat<-5||lat>5||lng<28||lng>36)return msg("s-msg","That pin isn't in Uganda. Check the latitude and longitude.","err");
+  var id=EDIT?EDIT.id:name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  if(!EDIT&&SHOPS.some(function(s){return s.id===id}))return msg("s-msg","A shop with that name already exists.","err");
+  $("s-save").disabled=true;
+  rpc("feast_admin_save_shop",{p_id:id,p_name:name,p_lat:lat,p_lng:lng,p_phone:phone,p_pin_confirmed:$("s-pin").checked,p_active:EDIT?EDIT.active:true}).then(function(){$("s-save").disabled=false;$("dlg").close();toast(name+" saved");loadShops()}).catch(function(err){$("s-save").disabled=false;msg("s-msg",err.message,"err")});
+});
+
+/* ---------- Team ---------- */
+function loadTeam(){rpc("feast_admin_team").then(function(list){var T=$("team-rows");T.innerHTML="";var mine=$("me").textContent;
+  list.forEach(function(a){var tr=el("tr"),td=el("td");td.appendChild(el("div","shop-n",a.email));td.appendChild(el("span","sub",a.email===mine?"You":(a.signed_up?"Active":"Approved: has not created an account yet")));tr.appendChild(td);
+    var x=el("td","num");
+    if(a.email!==mine){var b=el("button","btn ghost sm","Remove");b.type="button";b.onclick=function(){b.disabled=true;rpc("feast_admin_set_access",{p_email:a.email,p_active:false}).then(function(){toast(a.email+" removed");loadTeam()}).catch(function(e){b.disabled=false;toast(e.message,true)})};x.appendChild(b)}
+    tr.appendChild(x);T.appendChild(tr)})}).catch(function(e){toast(e.message,true)})}
+$("f-team").addEventListener("submit",function(e){e.preventDefault();var em=$("t-email").value.trim().toLowerCase();
+  if(!/^[^@\s]+@biyinzika\.co\.ug$/.test(em))return toast("Only @biyinzika.co.ug emails can be added",true);
+  $("t-go").disabled=true;rpc("feast_admin_add",{p_email:em}).then(function(){$("t-go").disabled=false;$("t-email").value="";toast(em+" can now create an account");loadTeam()}).catch(function(err){$("t-go").disabled=false;toast(err.message,true)})});
+
+/* ---------- Demo data when opened as a local file (design preview only) ---------- */
+function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala","Kajjansi","Kansanga","Kireka","Kisasi","Kitebi","Ntinda","Wandegeya"];
+  if(!demo.s)demo.s=names.map(function(n,i){return {id:n.toLowerCase(),name:n,lat:.3+i/100,lng:32.6,phone:(n==="Gulu"||n==="Kisasi")?"":"07"+(69443189+i*1111),pin_confirmed:n!=="Kisasi",active:n!=="Kitebi"}});
+  var r;if(fn==="feast_admin_me")r={email:"you@biyinzika.co.ug",admin:true};
+  else if(fn==="feast_admin_shops")r=demo.s.slice();
+  else if(fn==="feast_admin_set_active"){demo.s.forEach(function(s){if(s.id===a.p_id)s.active=a.p_active});r={}}
+  else if(fn==="feast_admin_team")r=[{email:"you@biyinzika.co.ug",signed_up:true},{email:"colleague@biyinzika.co.ug",signed_up:false}];
+  else if(fn==="feast_admin_stats"){var days=[];for(var i=0;i<14;i++)days.push({day:"2026-12-"+("0"+(i+1)).slice(-2),visits:40+Math.round(60*Math.abs(Math.sin(i))),actions:12+Math.round(20*Math.abs(Math.cos(i)))});
+    r={totals:{visit:1240,call:212,whatsapp:164,directions:98,nearest_shown:610,shop_picked:150,area_picked:90,locate_failed:74,hq_call:22,hq_whatsapp:31},by_shop:names.slice(0,9).map(function(n,i){return {name:n,calls:40-i*4,whatsapp:30-i*3,directions:18-i*2,views:120-i*9,total:88-i*9}}),by_day:days,by_source:[{source:"tiktok",visits:520,actions:190},{source:"facebook",visits:410,actions:150},{source:"direct",visits:310,actions:134}]}}
+  else r=true;return Promise.resolve(r)}
+
+/* ---------- Start ---------- */
+(function(){
+  load();
+  /* Links from confirmation and password-reset emails arrive with the session in the address. */
+  var h=new URLSearchParams(location.hash.replace(/^#/,""));
+  if(h.get("access_token")){setSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token"),expires_in:+h.get("expires_in")||3600});history.replaceState(null,"",location.pathname);
+    var ty=h.get("type");if(ty==="recovery"){authView("a-new");return}
+    if(ty==="magiclink"||ty==="signup"||ty==="invite"){$("n-title").textContent="Set your password";$("n-sub").hidden=false;authView("a-new");return}}
+  else if(h.get("error_description")){history.replaceState(null,"",location.pathname);authView("a-main");msg("a-msg",h.get("error_description").replace(/\+/g," "),"err");return}
+  if(DEMO){S={email:"you@biyinzika.co.ug",expires_at:Date.now()+1e9};enter();return}
+  if(S)enter();else authView("a-main");
+})();
+</script>
+</body>
+</html>
