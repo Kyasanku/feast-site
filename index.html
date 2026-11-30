@@ -104,6 +104,9 @@ h1 span{display:block;color:var(--yel)}
 .app.picking .picker{transform:none}
 .p-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px}
 .p-head h3{font-size:18px;font-weight:800}
+.pk-note{margin:2px 18px 10px;padding:10px 12px;border-radius:12px;background:#FFF4D1;color:#5C4500;font-size:13px;font-weight:600;line-height:1.35}
+.pk-note a{display:inline-block;margin-top:6px;color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.pk-note small{display:block;margin-top:6px;font-size:12px;font-weight:600}
 .x{width:38px;height:38px;border-radius:99px;background:#F3F4F8;display:grid;place-items:center}
 .x svg{width:18px;height:18px}
 .search{position:relative;margin:6px 18px 8px}
@@ -272,6 +275,7 @@ h1 span{display:block;color:var(--yel)}
   <div class="scrim" id="scrim"></div>
   <section class="picker" id="picker" aria-label="Search for a shop or area" aria-hidden="true">
     <div class="p-head"><h3>Find a shop</h3><button class="x" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="pk-note" id="pk-note" role="status" hidden><span id="pk-note-t"></span><a id="pk-out" href="#" hidden>Open in your browser</a><small id="pk-hint" hidden></small></div>
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       <input id="q" type="search" placeholder="Type your area, e.g. Kololo" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Type your area">
@@ -390,14 +394,14 @@ var VIDEO="feast.mp4";
 function status(msg,ok){var el=$("status");el.hidden=!msg;el.textContent=msg||"";el.className="status"+(ok?" ok":"")}
 $("locate").addEventListener("click",function(){
   track("locate_tap");
-  if(!navigator.geolocation){status("Location isn't available here. Search your area instead.");return}
+  if(!navigator.geolocation){status("Location isn't available here. Search your area instead.");noLocation();return}
   $("locate-t").textContent="Finding your nearest shop…";status("");
   navigator.geolocation.getCurrentPosition(function(p){
     $("locate-t").textContent="Use my location";
     here={lat:p.coords.latitude,lng:p.coords.longitude};
     var s=nearestTo(here.lat,here.lng);
     show(s,km(here.lat,here.lng,s.lat,s.lng)>FAR_KM?"Closest shop to you":"Your nearest shop",here);track("nearest_shown",s.id);
-  },function(){$("locate-t").textContent="Use my location";status("We couldn't get your location. Search your area instead.");track("locate_failed")},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+  },function(){$("locate-t").textContent="Use my location";status("We couldn't get your location. Search your area instead.");track("locate_failed");noLocation()},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
 });
 
 /* Search sheet */
@@ -424,8 +428,17 @@ function render(){
     areas.forEach(function(a){var s=nearestTo(a[1],a[2]);list.appendChild(row(a[0],"Nearest shop: "+s.name,"",true,function(){closePicker();show(s,"Nearest shop to "+a[0],null);track("area_picked",s.id)}))})}
   if(!shops.length&&!areas.length){var e=document.createElement("div");e.className="empty";e.innerHTML="We couldn't find that area. Try a nearby place, or call <a href='tel:+256741445826'>0741 445 826</a> and we'll point you to a shop.";list.appendChild(e);track("search_no_match")}
 }
+/* Location failed: go straight to the area search. Inside a social app's built-in browser, also offer the phone's own browser, where location works. */
+var UA=navigator.userAgent||"",INAPP=/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|trill|Snapchat|Twitter|Line\//i.test(UA),IOS=/iPhone|iPad|iPod/i.test(UA),ANDROID=/Android/i.test(UA);
+function noLocation(){
+  $("pk-note-t").textContent=INAPP?"This app's browser blocks location. Pick your area below, or open the page in your phone's browser to use your location.":"We couldn't get your location. Pick your area below.";
+  $("pk-out").hidden=!(INAPP&&(IOS||ANDROID));$("pk-hint").hidden=true;$("pk-note").hidden=false;openPicker()}
+$("pk-out").addEventListener("click",function(e){e.preventDefault();var u=location.href.replace(/#.*$/,""),bare=u.replace(/^https:\/\//,"");
+  var h=$("pk-hint");h.textContent="Nothing happened? Tap the menu (⋯ or ⋮) at the top of this screen and choose Open in browser.";
+  setTimeout(function(){h.hidden=false},1200);
+  location.href=ANDROID?"intent://"+bare+"#Intent;scheme=https;S.browser_fallback_url="+encodeURIComponent(u)+";end":"x-safari-https://"+bare});
 function openPicker(){app.classList.add("picking");$("picker").setAttribute("aria-hidden","false");$("q").value="";render();setTimeout(function(){try{$("q").focus({preventScroll:true})}catch(e){}},260);track("search_open")}
-function closePicker(){app.classList.remove("picking");$("picker").setAttribute("aria-hidden","true");$("q").blur()}
+function closePicker(){$("pk-note").hidden=true;app.classList.remove("picking");$("picker").setAttribute("aria-hidden","true");$("q").blur()}
 $("open-search").addEventListener("click",openPicker);
 $("change").addEventListener("click",openPicker);
 $("close").addEventListener("click",closePicker);
