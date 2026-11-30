@@ -6,6 +6,8 @@
 <title>Find your Pearl Chicken shop</title>
 <meta name="description" content="Bring Home the Feast. Find the Pearl Chicken shop nearest to you.">
 <meta name="theme-color" content="#C8102E">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -192,7 +194,7 @@ h1 span{display:block;color:var(--yel)}
     <div class="copy">
       <div class="kicker">This December</div>
       <h1>Bring Home <span>the Feast.</span></h1>
-      <div class="prices"><div class="price"><small>Whole chicken</small><span><b>UGX 10,500</b><i>PER KG</i></span></div><div class="price alt"><small>Breast fillet</small><span><b>UGX 17,000</b><i>PER KG</i></span></div></div>
+      <div class="prices"><div class="price"><small>Whole chicken</small><span><b id="p-whole">UGX 10,500</b><i>PER KG</i></span></div><div class="price alt"><small>Breast fillet</small><span><b id="p-fillet">UGX 17,000</b><i>PER KG</i></span></div></div>
     </div>
   </section>
 
@@ -246,8 +248,8 @@ h1 span{display:block;color:var(--yel)}
       <div class="tag"><span>Wholesale festive prices</span></div>
       <p class="wmin">Minimum order 100 kg</p>
       <div class="wrows">
-        <div class="wrow"><div><b>Frozen whole birds</b><span>1.1 to 1.39 kg</span></div><em>UGX 10,200<i>per kg</i></em></div>
-        <div class="wrow"><div><b>Breast fillet</b><span>Fresh and frozen</span></div><em>UGX 16,000<i>per kg</i></em></div>
+        <div class="wrow"><div><b>Frozen whole birds</b><span>1.1 to 1.39 kg</span></div><em><span id="w-whole">UGX 10,200</span><i>per kg</i></em></div>
+        <div class="wrow"><div><b>Breast fillet</b><span>Fresh and frozen</span></div><em><span id="w-fillet">UGX 16,000</span><i>per kg</i></em></div>
       </div>
       <div class="two" style="margin-top:10px">
         <a class="btn b-red" id="w-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>Call</a>
@@ -285,6 +287,8 @@ var HQ={call:"0741445826",wa:"0760628769"};
 /* Wholesale contact: set in the dashboard (Campaign). Falls back to the division lines. */
 var WS={call:HQ.call,wa:HQ.wa};
 var OFFER={whole:{name:"whole chicken",price:"UGX 10,500 per kg"},fillet:{name:"breast fillet",price:"UGX 17,000 per kg"}};
+/* Prices can be changed in the dashboard (Campaign). The figures in this file are the fallback. */
+function setPrices(p){if(!p)return;function u(n){n=+n;return n>0?"UGX "+n.toLocaleString("en-US"):null}var m={"p-whole":u(p.whole),"p-fillet":u(p.fillet),"w-whole":u(p.ws_whole),"w-fillet":u(p.ws_fillet)};for(var k in m){var e=document.getElementById(k);if(e&&m[k])e.textContent=m[k]}if(m["p-whole"])OFFER.whole.price=m["p-whole"]+" per kg";if(m["p-fillet"])OFFER.fillet.price=m["p-fillet"]+" per kg"}
 var SHOPS=[
  {id:"bugolobi",name:"Bugolobi",lat:0.318582,lng:32.622812,phone:"0769443189"},
  {id:"bukoto",name:"Bukoto",lat:0.350798,lng:32.598121,phone:"0792767973"},
@@ -318,7 +322,7 @@ var LIVE=/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1/.t
 var SRC=(function(){try{var q=new URLSearchParams(location.search);return (q.get("utm_source")||q.get("src")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40)||null}catch(e){return null}})();
 var SID=(function(){try{var k="feast_sid",v=sessionStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12);sessionStorage.setItem(k,v)}return v}catch(e){return null}})();
 function track(ev,shop,product){if(!LIVE)return;try{fetch("/api/track",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,shop_id:shop||null,product:product||null,source:SRC,session:SID})}).catch(function(){})}catch(e){}}
-if(LIVE){fetch("/api/shops").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;var list=d.shops||d;if(list&&list.length)SHOPS=list.map(function(x){return {id:x.id,name:x.name,lat:x.lat,lng:x.lng,phone:x.phone||"",pin:x.pin_confirmed}});if(d.wholesale){if(d.wholesale.call)WS.call=d.wholesale.call;if(d.wholesale.wa)WS.wa=d.wholesale.wa}}).catch(function(){});track("visit")}
+if(LIVE){fetch("/api/shops").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;var list=d.shops||d;if(list&&list.length)SHOPS=list.map(function(x){return {id:x.id,name:x.name,lat:x.lat,lng:x.lng,phone:x.phone||"",pin:x.pin_confirmed}});if(d.wholesale){if(d.wholesale.call)WS.call=d.wholesale.call;if(d.wholesale.wa)WS.wa=d.wholesale.wa}setPrices(d.prices)}).catch(function(){});track("visit")}
 
 var $=function(id){return document.getElementById(id)},app=$("app");
 function km(a,b,c,d){var R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}

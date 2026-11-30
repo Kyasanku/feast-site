@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Feast shop finder · Admin</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -77,6 +79,14 @@ main{padding:32px clamp(20px,3vw,44px) 64px;max-width:1280px;width:100%;margin:0
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.grid-a{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:stretch}
+.grid-a>.card{display:flex;flex-direction:column;min-width:0}
+.tscroll{overflow:auto;max-height:420px;margin:10px -8px 0;padding:0 8px;flex:1}
+.tscroll.tall{max-height:max(320px,calc(100vh - 300px));margin-top:0}
+.tscroll th{position:sticky;top:0;background:#fff;z-index:1}
+.tscroll::-webkit-scrollbar{width:8px;height:8px}.tscroll::-webkit-scrollbar-thumb{background:#D5D5DE;border-radius:8px}
+.tight th,.tight td{padding-left:7px;padding-right:7px}.tight .shop-n{font-size:14px}
+.mix{display:flex;height:10px;width:72px;border-radius:5px;background:var(--bg);overflow:hidden}.mix i{display:block;height:100%}
 .stackc{display:grid;gap:16px;grid-template-rows:auto 1fr}
 
 .head-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -101,6 +111,7 @@ main{padding:32px clamp(20px,3vw,44px) 64px;max-width:1280px;width:100%;margin:0
 .kpi span{font-size:12px;color:var(--mute);font-weight:600}
 .kpi.hero{background:var(--blue);border-color:var(--blue);color:#fff}
 .kpi.hero small,.kpi.hero span{color:rgba(255,255,255,.78)}
+.kpi{display:flex;flex-direction:column;min-height:118px}.kpi span{margin-top:auto;padding-top:6px}
 
 .bars{display:grid;gap:11px;margin-top:16px}
 .bar{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:center}
@@ -123,8 +134,10 @@ tr:last-child td{border-bottom:0}
 .empty{color:var(--mute);font-weight:600;padding:18px 4px}
 
 /* Shops */
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.tools .in{max-width:260px;min-height:40px;padding:8px 12px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:6px 0 14px;border-bottom:1px solid var(--line)}
+.tools .in{width:260px;max-width:100%;min-height:42px;padding:8px 12px}
+.tools .sp{flex:1}
+.chip{min-height:42px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{padding:8px 12px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:13px;color:var(--mute)}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
@@ -143,7 +156,7 @@ tr.is-off .shop-n,tr.is-off .ph{color:var(--off)}
 .sw-l span{min-width:52px}
 .sw-l.on span{color:var(--ok)}.sw-l.offl span{color:var(--off)}
 
-dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px));box-shadow:0 30px 80px rgba(20,10,30,.35)}
+dialog{margin:auto;border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px));box-shadow:0 30px 80px rgba(20,10,30,.35)}
 dialog::backdrop{background:rgba(24,10,16,.5)}
 .dlg{padding:24px}
 .dlg h2{font-size:19px;margin-bottom:4px}
@@ -156,7 +169,11 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast.err{background:var(--red-d)}
 
-@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:14px}
+.pf h3{grid-column:1/-1;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:800;margin-top:4px}
+.pf .full{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pre{position:relative}.pre:before{content:"UGX";position:absolute;left:13px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--mute);font-size:13px}.pre .in{padding-left:52px;font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid-a{grid-template-columns:1fr}}
 @media (max-width:820px){
   .auth{grid-template-columns:1fr}.auth-brand{display:none}.auth-form{padding:20px 14px}.auth-logo{display:block}
   .shell{grid-template-columns:1fr}
@@ -246,47 +263,52 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
             <ul class="dd-m" id="dd-m" role="listbox" tabindex="-1" hidden><li role="option" data-v="1">Today</li><li role="option" data-v="7">Last 7 days</li><li role="option" data-v="30" aria-selected="true">Last 30 days</li><li role="option" data-v="90">Last 90 days</li></ul></div>
           <button class="btn ghost icon" id="refresh" type="button" aria-label="Refresh results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button></div></div>
       <div class="kpis" id="kpis"></div>
-      <div class="grid2">
-        <div class="stackc"><div class="card"><h2>Top shops</h2><p class="sub">Customers sent to each shop: calls, WhatsApp chats and directions. Full list in the table below.</p><div class="bars" id="bars"></div>
-          <div class="legend"><span><i class="c-call"></i>Call</span><span><i class="c-wa"></i>WhatsApp</span><span><i class="c-dir"></i>Directions</span></div></div>
-          <div class="card"><h2>What customers asked for</h2><p class="sub">The product a customer picked before calling, chatting or asking for directions.</p><div class="bars" id="prod"></div></div></div>
-        <div class="stackc">
-          <div class="card"><h2>Visits per day</h2><p class="sub">Dark part: visits that led to a call, chat or directions.</p><div class="days" id="daysc"></div><div class="axis" id="axis"></div></div>
-          <div class="card"><h2>Where visitors came from</h2><p class="sub">Use the tracked links under Campaign so each platform shows up here.</p><div id="srcs" style="margin-top:8px"></div></div>
-        </div>
+      <div class="grid-a">
+        <div class="card"><h2>Visits per day</h2><p class="sub">Dark part: visits that led to a call, chat or directions.</p><div class="days" id="daysc"></div><div class="axis" id="axis"></div></div>
+        <div class="card"><h2>What customers asked for</h2><p class="sub">The product picked before calling, chatting or asking for directions.</p><div class="bars" id="prod"></div>
+          <div class="legend" style="margin-top:auto;padding-top:14px"><span><i class="c-call"></i>Call</span><span><i class="c-wa"></i>WhatsApp</span><span><i class="c-dir"></i>Directions</span></div></div>
       </div>
-      <div class="card" style="margin-top:16px">
-        <div class="head" style="margin-bottom:8px;align-items:center"><div><h2>Shop by shop</h2><p class="sub">Action rate: of the customers shown a shop, how many called, chatted or asked for directions.</p></div><button class="btn ghost sm" id="csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div>
-        <div class="scroll"><table><thead><tr><th>Shop</th><th class="num">Shown</th><th class="num">Calls</th><th class="num">WhatsApp</th><th class="num">Directions</th><th class="num">All actions</th><th class="num">Whole chicken</th><th class="num">Breast fillet</th><th class="num">Action rate</th></tr></thead><tbody id="tbl"></tbody></table></div>
+      <div class="grid-a">
+        <div class="card">
+          <div class="head" style="margin-bottom:0;align-items:center"><div><h2>Shop by shop</h2><p class="sub">Busiest first. Rate: of the customers shown a shop, how many called, chatted or asked for directions.</p></div><button class="btn ghost sm" id="csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div>
+          <div class="tscroll"><table class="tight" style="min-width:560px"><thead><tr><th>Shop</th><th>Mix</th><th class="num">Shown</th><th class="num">Calls</th><th class="num">WhatsApp</th><th class="num">Directions</th><th class="num">All</th><th class="num">Rate</th></tr></thead><tbody id="tbl"></tbody></table></div>
+        </div>
+        <div class="card"><h2>Where visitors came from</h2><p class="sub">Each tracked link under Campaign shows up here as its own line.</p><div class="tscroll" id="srcs"></div></div>
       </div>
     </section>
 
     <!-- Shops -->
     <section id="v-shops" hidden>
-      <div class="head"><div><h1>Shops</h1><p class="sub" id="shop-sum"></p></div><button class="btn" id="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add shop</button></div>
-      <div class="tools"><input class="in" id="sq" type="search" placeholder="Search shops" aria-label="Search shops">
-        <div class="chips" id="filters"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="on" aria-pressed="false">Live</button><button class="chip" data-f="off" aria-pressed="false">Switched off</button><button class="chip" data-f="info" aria-pressed="false">Needs info</button></div></div>
-      <div class="card" style="padding:6px 12px"><table><thead><tr><th>Shop</th><th class="hide-m">Phone customers see</th><th>On the live page</th><th></th></tr></thead><tbody id="shop-rows"></tbody></table></div>
+      <div class="head"><div><h1>Shops</h1><p class="sub" id="shop-sum"></p></div></div>
+      <div class="card" style="padding:14px 20px 8px">
+        <div class="tools"><input class="in" id="sq" type="search" placeholder="Search shops" aria-label="Search shops">
+          <div class="chips" id="filters"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="on" aria-pressed="false">Live</button><button class="chip" data-f="off" aria-pressed="false">Switched off</button><button class="chip" data-f="info" aria-pressed="false">Needs info</button></div>
+          <span class="sp"></span><button class="btn" id="add" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add shop</button></div>
+        <div class="tscroll tall"><table><thead><tr><th>Shop</th><th class="hide-m">Phone customers see</th><th>On the live page</th><th></th></tr></thead><tbody id="shop-rows"></tbody></table></div>
+      </div>
     </section>
 
     <!-- Campaign -->
     <section id="v-campaign" hidden>
       <div class="head"><div><h1>Campaign</h1><p class="sub">The offer on the page, where wholesale enquiries go, and the tracked link for each place you post.</p></div></div>
-      <div class="grid2" style="margin-top:0">
-        <div class="stackc">
+      <div class="grid2" style="margin-top:0;align-items:start">
+        <div style="display:grid;gap:16px;min-width:0">
+          <div class="card"><h2>Offer prices</h2><p class="sub">Price per kg shown on the live page, 1 to 31 December. Printed and posted artwork does not change: update that separately.</p>
+            <form id="f-pr" class="pf">
+              <h3>Pearl Chicken shops</h3>
+              <div><label class="f" for="pr-whole">Whole chicken</label><div class="pre"><input class="in" id="pr-whole" inputmode="numeric" required></div></div>
+              <div><label class="f" for="pr-fillet">Breast fillet</label><div class="pre"><input class="in" id="pr-fillet" inputmode="numeric" required></div></div>
+              <h3>Wholesale, 100 kg minimum</h3>
+              <div><label class="f" for="pr-wsw">Frozen whole birds</label><div class="pre"><input class="in" id="pr-wsw" inputmode="numeric" required></div></div>
+              <div><label class="f" for="pr-wsf">Breast fillet</label><div class="pre"><input class="in" id="pr-wsf" inputmode="numeric" required></div></div>
+              <div class="full"><button class="btn" type="submit" id="pr-go">Save prices</button></div>
+            </form></div>
           <div class="card"><h2>Wholesale enquiries go to</h2><p class="sub">The Call and WhatsApp buttons in the wholesale panel. Leave empty to use the division lines.</p>
-            <form id="f-ws" class="fg" style="margin-top:14px"><div><label class="f" for="ws-call">Call number</label><input class="in" id="ws-call" type="tel" inputmode="numeric" placeholder="07XXXXXXXX"></div><div><label class="f" for="ws-wa">WhatsApp number</label><input class="in" id="ws-wa" type="tel" inputmode="numeric" placeholder="07XXXXXXXX"></div><div class="full"><button class="btn" type="submit" id="ws-go">Save numbers</button></div></form></div>
-          <div class="card"><h2>Offer on the page</h2><p class="sub">1 to 31 December.</p>
-            <table style="margin-top:8px"><tbody>
-              <tr><td><div class="shop-n">Whole chicken</div><span class="sub">Shops · fresh and frozen</span></td><td class="num ph">UGX 10,500 / kg</td></tr>
-              <tr><td><div class="shop-n">Breast fillet</div><span class="sub">Shops · was 18,000</span></td><td class="num ph">UGX 17,000 / kg</td></tr>
-              <tr><td><div class="shop-n">Frozen whole birds</div><span class="sub">Wholesale · 1.1 to 1.39 kg · 100 kg minimum</span></td><td class="num ph">UGX 10,200 / kg</td></tr>
-              <tr><td><div class="shop-n">Breast fillet</div><span class="sub">Wholesale · 100 kg minimum</span></td><td class="num ph">UGX 16,000 / kg</td></tr>
-            </tbody></table></div>
+            <form id="f-ws" class="pf"><div><label class="f" for="ws-call">Call number</label><input class="in" id="ws-call" type="tel" inputmode="numeric" placeholder="07XXXXXXXX"></div><div><label class="f" for="ws-wa">WhatsApp number</label><input class="in" id="ws-wa" type="tel" inputmode="numeric" placeholder="07XXXXXXXX"></div><div class="full"><button class="btn" type="submit" id="ws-go">Save numbers</button></div></form></div>
         </div>
         <div class="card"><h2>Tracked links</h2><p class="sub">Use a different link in each place so Results shows where visitors and orders come from. QR codes are for print only.</p>
-          <table style="margin-top:8px"><tbody id="links"></tbody></table>
-          <form id="f-link" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><input class="in" id="l-src" placeholder="Another place, e.g. radio" aria-label="Another source" style="flex:1;min-width:180px" maxlength="40"><button class="btn ghost" type="submit">Make link</button></form></div>
+          <form id="f-link" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><input class="in" id="l-src" placeholder="Another place, e.g. radio" aria-label="Another source" style="flex:1;min-width:180px" maxlength="40"><button class="btn ghost" type="submit">Make link</button></form>
+          <div class="tscroll" style="max-height:max(320px,calc(100vh - 360px))"><table><tbody id="links"></tbody></table></div></div>
       </div>
     </section>
 
@@ -389,21 +411,21 @@ $("csv").onclick=function(){if(!LAST)return;var rows=[["Shop","Shown","Calls","W
   var blob=new Blob([rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="feast-shops-last-"+DAYS+"-days.csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
 function loadStats(){$("v-overview").classList.add("loading");rpc("feast_admin_stats",{p_days:DAYS}).then(function(d){
   LAST=d;$("v-overview").classList.remove("loading");$("upd").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
-  var TB=$("tbl");TB.innerHTML="";(d.by_shop||[]).forEach(function(r){var tr=el("tr");tr.appendChild(el("td","shop-n",r.name));[r.views,r.calls,r.whatsapp,r.directions,r.total,r.whole,r.fillet].forEach(function(v){tr.appendChild(el("td","num",num(v)))});tr.appendChild(el("td","num",r.views?Math.min(100,Math.round(r.total/r.views*100))+"%":"–"));TB.appendChild(tr)});
-  if(!(d.by_shop||[]).length){var tr0=el("tr"),td0=el("td","empty","No shop activity in this period yet.");td0.colSpan=9;tr0.appendChild(td0);TB.appendChild(tr0)}
-  var t=d.totals||{},W=d.wholesale||{},acts=(t.call||0)+(t.whatsapp||0)+(t.directions||0),vis=t.visit||0;
-  var k=[["Customers sent to shops",acts,vis?Math.round(acts/vis*100)+"% of visits":"calls, chats, directions","hero"],["Visits",vis,"people who opened the page"],["Calls",t.call,"tapped Call this shop"],["WhatsApp chats",t.whatsapp,"opened a chat with a shop"],["Directions",t.directions,"opened the map"],["Wholesale leads",(W.calls||0)+(W.whatsapp||0),num(W.opened)+" opened the wholesale prices"],["Found a shop",(t.nearest_shown||0)+(t.shop_picked||0)+(t.area_picked||0),"saw a shop result"],["Division lines",(t.hq_call||0)+(t.hq_whatsapp||0),"taps on the bottom numbers"]];
+  var TB=$("tbl");TB.innerHTML="";(d.by_shop||[]).slice().sort(function(x,y){return (y.total-x.total)||(y.views-x.views)}).forEach(function(r){var tr=el("tr");tr.appendChild(el("td","shop-n",r.name));
+    var mx=el("td"),m=el("div","mix");[["c-call",r.calls],["c-wa",r.whatsapp],["c-dir",r.directions]].forEach(function(p){if(p[1]){var i=el("i",p[0]);i.style.width=(p[1]/r.total*100)+"%";m.appendChild(i)}});m.title=r.calls+" calls, "+r.whatsapp+" WhatsApp, "+r.directions+" directions";mx.appendChild(m);tr.appendChild(mx);
+    [r.views,r.calls,r.whatsapp,r.directions,r.total].forEach(function(v){tr.appendChild(el("td","num",num(v)))});tr.appendChild(el("td","num",r.views?Math.min(100,Math.round(r.total/r.views*100))+"%":"–"));TB.appendChild(tr)});
+  if(!(d.by_shop||[]).length){var tr0=el("tr"),td0=el("td","empty","No shop activity in this period yet.");td0.colSpan=8;tr0.appendChild(td0);TB.appendChild(tr0)}
+  var t=d.totals||{},W=d.wholesale||{},acts=(t.call||0)+(t.whatsapp||0)+(t.directions||0),vis=t.visit||0,found=(t.nearest_shown||0)+(t.shop_picked||0)+(t.area_picked||0);
+  var k=[["Customers sent to shops",acts,num(t.call)+" calls · "+num(t.whatsapp)+" chats · "+num(t.directions)+" directions","hero"],["Visits",vis,num(found)+" saw a shop result"+(vis?" · "+Math.round(acts/vis*100)+"% contacted a shop":"")],["Wholesale leads",(W.calls||0)+(W.whatsapp||0),num(W.opened)+" opened the wholesale prices"],["Division lines",(t.hq_call||0)+(t.hq_whatsapp||0),"taps on the help numbers"]];
   var K=$("kpis");K.innerHTML="";k.forEach(function(x){var c=el("div","kpi"+(x[3]?" "+x[3]:""));c.appendChild(el("small","",x[0]));c.appendChild(el("b","",num(x[1])));c.appendChild(el("span","",x[2]));K.appendChild(c)});
-  var B=$("bars");B.innerHTML="";var rows=(d.by_shop||[]).filter(function(r){return r.total>0}).slice(0,8),max=Math.max.apply(null,rows.map(function(r){return r.total}).concat([1]));
-  rows.forEach(function(r){var w=el("div","bar");w.appendChild(el("div","n",r.name));var tr=el("div","track");[["c-call",r.calls],["c-wa",r.whatsapp],["c-dir",r.directions]].forEach(function(p){if(p[1]){var i=el("i",p[0]);i.style.width=(p[1]/max*100)+"%";i.title=p[1];tr.appendChild(i)}});w.appendChild(tr);w.appendChild(el("div","v",num(r.total)));w.title=r.name+": "+r.calls+" calls, "+r.whatsapp+" WhatsApp, "+r.directions+" directions";B.appendChild(w)});
-  if(!rows.length)B.appendChild(el("p","empty","No calls, chats or directions in this period yet."));
   var P=$("prod");P.innerHTML="";var PN={whole:"Whole chicken",fillet:"Breast fillet",none:"Not specified"},pr=["whole","fillet","none"].map(function(k){return (d.by_product||[]).filter(function(x){return x.product===k})[0]||{product:k,calls:0,whatsapp:0,directions:0,total:0}}),pm=Math.max.apply(null,pr.map(function(x){return x.total}).concat([1]));
   pr.forEach(function(r){var w=el("div","bar");w.appendChild(el("div","n",PN[r.product]));var tr=el("div","track");[["c-call",r.calls],["c-wa",r.whatsapp],["c-dir",r.directions]].forEach(function(p){if(p[1]){var i=el("i",p[0]);i.style.width=(p[1]/pm*100)+"%";tr.appendChild(i)}});w.appendChild(tr);w.appendChild(el("div","v",num(r.total)));P.appendChild(w)});
   var D=$("daysc");D.innerHTML="";var days=d.by_day||[],dm=Math.max.apply(null,days.map(function(x){return x.visits}).concat([1]));
   days.forEach(function(x){var b=el("div");b.style.height=Math.max(3,x.visits/dm*100)+"%";b.title=x.day+": "+x.visits+" visits, "+x.actions+" actions";var i=el("i");i.style.height=(x.visits?Math.min(100,x.actions/x.visits*100):0)+"%";b.appendChild(i);D.appendChild(b)});
   $("axis").innerHTML="";if(days.length){$("axis").appendChild(el("span","",fmtDay(days[0].day)));$("axis").appendChild(el("span","",fmtDay(days[days.length-1].day)))}else D.appendChild(el("p","empty","No visits yet."));
-  var Sx=$("srcs");Sx.innerHTML="";var tb=el("table");var h=el("tr");["Source","Visits","Shop actions","Wholesale"].forEach(function(x,i){var th=el("th",i?"num":"",x);h.appendChild(th)});tb.appendChild(h);
-  (d.by_source||[]).forEach(function(r){var tr=el("tr");tr.appendChild(el("td","",r.source));tr.appendChild(el("td","num",num(r.visits)));tr.appendChild(el("td","num",num(r.actions)));tr.appendChild(el("td","num",num(r.wholesale)));tb.appendChild(tr)});Sx.appendChild(tb);
+  var Sx=$("srcs");Sx.innerHTML="";var tb=el("table");var h=el("tr");["Source","Visits","To shops","Wholesale"].forEach(function(x,i){var th=el("th",i?"num":"",x);h.appendChild(th)});var hd=el("thead");hd.appendChild(h);tb.appendChild(hd);
+  if(!(d.by_source||[]).length){var e0=el("tr"),e1=el("td","empty","No visits in this period yet.");e1.colSpan=4;e0.appendChild(e1);tb.appendChild(e0)}
+  (d.by_source||[]).slice().sort(function(x,y){return y.visits-x.visits}).forEach(function(r){var tr=el("tr");tr.appendChild(el("td","",r.source));tr.appendChild(el("td","num",num(r.visits)));tr.appendChild(el("td","num",num(r.actions)));tr.appendChild(el("td","num",num(r.wholesale)));tb.appendChild(tr)});Sx.appendChild(tb);
 }).catch(function(e){$("v-overview").classList.remove("loading");toast(e.message,true)})}
 function fmtDay(s){var d=new Date(s+"T00:00:00");return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
 
@@ -452,12 +474,19 @@ var PLACES=[["Facebook ad","fb_ad"],["Instagram ad","ig_ad"],["TikTok ad","tikto
 function linkRow(label,src){var url=location.origin+"/?src="+src,tr=el("tr"),td=el("td");td.appendChild(el("div","shop-n",label));var u=el("span","sub",url.replace(/^https?:\/\//,""));u.style.wordBreak="break-all";td.appendChild(u);tr.appendChild(td);
   var x=el("td","num"),b=el("button","btn ghost sm","Copy");b.type="button";b.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){toast("Copied the "+label+" link")}).catch(function(){prompt("Copy this link",url)})};x.appendChild(b);tr.appendChild(x);return tr}
 function loadCampaign(){var L=$("links");if(!L.children.length)PLACES.forEach(function(p){L.appendChild(linkRow(p[0],p[1]))});
-  if(DEMO)return;fetch("/api/shops",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var w=d.wholesale||{};$("ws-call").value=w.call||"";$("ws-wa").value=w.wa||""}).catch(function(){})}
+  if(DEMO){showPrices();return}fetch("/api/shops",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var w=d.wholesale||{};$("ws-call").value=w.call||"";$("ws-wa").value=w.wa||"";showPrices(d.prices)}).catch(function(){})}
+var PRF=[["pr-whole","price_whole","whole",10500],["pr-fillet","price_fillet","fillet",17000],["pr-wsw","price_ws_whole","ws_whole",10200],["pr-wsf","price_ws_fillet","ws_fillet",16000]];
+function showPrices(p){p=p||{};PRF.forEach(function(f){$(f[0]).value=(+p[f[2]]||f[3]).toLocaleString("en-US")})}
+PRF.forEach(function(f){$(f[0]).addEventListener("blur",function(){var n=parseInt(this.value.replace(/\D/g,""),10);if(n)this.value=n.toLocaleString("en-US")})});
+$("f-pr").addEventListener("submit",function(e){e.preventDefault();var vals=PRF.map(function(f){return parseInt($(f[0]).value.replace(/\D/g,""),10)});
+  if(vals.some(function(n){return !(n>=1000&&n<=200000)}))return toast("Each price must be between 1,000 and 200,000",true);
+  $("pr-go").disabled=true;var i=0;(function next(){if(i>=PRF.length){$("pr-go").disabled=false;toast("Prices saved. The page updates within about a minute.");return}
+    rpc("feast_admin_set_setting",{p_key:PRF[i][1],p_value:String(vals[i])}).then(function(){i++;next()}).catch(function(err){$("pr-go").disabled=false;toast("Prices not saved: "+err.message,true)})})()});
 function tidy(v){v=v.replace(/\D/g,"");if(v.indexOf("256")===0&&v.length===12)v="0"+v.slice(3);return v}
 $("f-ws").addEventListener("submit",function(e){e.preventDefault();var c=tidy($("ws-call").value),w=tidy($("ws-wa").value);
   if((c&&!/^0\d{9}$/.test(c))||(w&&!/^0\d{9}$/.test(w)))return toast("Numbers must be 10 digits starting with 0, or empty",true);
   $("ws-go").disabled=true;rpc("feast_admin_set_setting",{p_key:"wholesale_phone",p_value:c}).then(function(){return rpc("feast_admin_set_setting",{p_key:"wholesale_whatsapp",p_value:w})}).then(function(){$("ws-go").disabled=false;$("ws-call").value=c;$("ws-wa").value=w;toast("Saved. The page updates within about a minute.")}).catch(function(err){$("ws-go").disabled=false;toast(err.message,true)})});
-$("f-link").addEventListener("submit",function(e){e.preventDefault();var s=$("l-src").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");if(!s)return;$("links").appendChild(linkRow($("l-src").value.trim(),s));$("l-src").value=""});
+$("f-link").addEventListener("submit",function(e){e.preventDefault();var s=$("l-src").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");if(!s)return;$("links").insertBefore(linkRow($("l-src").value.trim(),s),$("links").firstChild);$("l-src").value=""});
 
 /* ---------- Team ---------- */
 function loadTeam(){rpc("feast_admin_team").then(function(list){var T=$("team-rows");T.innerHTML="";var mine=$("me").textContent;
