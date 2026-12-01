@@ -44,23 +44,13 @@ h1 span{display:block;color:var(--yel)}
 .price small{font-size:clamp(8.5px,2.6vw,10px);letter-spacing:.1em;text-transform:uppercase;font-weight:800}
 .price b{font-size:clamp(14px,min(2.5vh,4.3vw),20px);font-weight:900}
 .price i{font-style:normal;font-size:clamp(8px,2.4vw,9.5px);font-weight:700;letter-spacing:.06em}
-.want{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:clamp(8px,1.4vh,12px);font-size:12.5px;font-weight:700;color:var(--mute)}
-.pick{padding:7px 12px;border-radius:99px;font-weight:800;font-size:12.5px;color:var(--ink);background:#F3F4F8;box-shadow:inset 0 0 0 1.5px var(--line)}
-.pick[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:none}
 .wrows{display:grid;gap:7px;margin-top:8px}
 .wrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#F6F6FA;border-radius:13px;padding:9px 13px}
 .wrow b{display:block;font-size:14.5px;font-weight:800}
 .wrow span{display:block;font-size:12px;font-weight:600;color:var(--mute)}
 .wrow em{font-style:normal;font-weight:900;font-size:17px;color:var(--blue);text-align:right;white-space:nowrap;line-height:1.05}
 .wrow em i{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.wmin{font-size:15px;font-weight:800;color:var(--red);text-align:center;margin-top:5px}
-.wnote{font-size:clamp(9.5px,3vw,12.5px);font-weight:600;color:var(--mute);text-align:center;margin-top:8px;white-space:nowrap}
-.wh{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;white-space:nowrap;font-weight:600;color:var(--mute)}
-.wh b{display:inline-flex;align-items:center;gap:3px;color:var(--blue);font-weight:800}
-.wh svg{width:12px;height:12px}
-.hq{display:none;align-items:center;justify-content:center;gap:6px 12px;white-space:nowrap}
-.app.whole .wh{display:none}
-.app.whole .hq{display:flex}
+.hq{display:flex;align-items:center;justify-content:center;gap:6px 12px;white-space:nowrap}
 .app.has-result h1{font-size:clamp(31px,5.6vh,48px)}
 .app.has-result .prices,.app.has-result .kicker{display:none}
 
@@ -148,12 +138,8 @@ h1 span{display:block;color:var(--yel)}
   .price small{font-size:11.5px}.price i{font-size:11px}
   .price b{font-size:clamp(22px,3.2vh,28px)}
   .app.has-result .prices{display:flex}
-  .want{font-size:14px;gap:9px;margin-top:16px}
-  .pick{font-size:14px;padding:9px 16px}
-  .pick:hover{box-shadow:inset 0 0 0 1.5px var(--blue)}
   .wrows{gap:10px;margin-top:16px}.wrow{padding:13px 16px}.wrow b{font-size:16px}.wrow span{font-size:13px}.wrow em{font-size:20px}
   .wmin{font-size:18px;margin-top:8px}.wnote{font-size:13.5px;margin-top:14px}
-  .wh:hover b{text-decoration:underline;text-underline-offset:3px}
   .app.has-result .kicker{display:block}
   .sheet{flex:0 0 clamp(480px,39vw,640px);border-radius:0;box-shadow:none;background:linear-gradient(180deg,#A30C24 0%,var(--red-d) 45%,#7C0A1D 100%);display:flex;align-items:center;justify-content:center;padding:clamp(24px,4vh,48px) clamp(32px,3.4vw,56px)}
   .sheet-in{position:relative;width:100%;max-width:480px;background:#fff;border-radius:28px;padding:clamp(28px,4.4vh,44px) clamp(28px,2.6vw,40px) clamp(18px,2.6vh,24px);box-shadow:0 30px 70px rgba(40,0,8,.45);display:flex;flex-direction:column;min-height:min(430px,100%)}
@@ -225,7 +211,6 @@ h1 span{display:block;color:var(--yel)}
       <div class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12zm0-9.2a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/></svg><span id="r-tag">Your nearest shop</span></div>
       <div class="shop" id="r-name"></div>
       <div class="meta"><span id="r-dist"></span><b id="r-num"></b></div>
-      <div class="want" role="group" aria-label="What would you like?"><span>I want</span><button type="button" class="pick" data-p="whole" aria-pressed="false">Whole chicken</button><button type="button" class="pick" data-p="fillet" aria-pressed="false">Breast fillet</button></div>
       <div class="stack">
         <a class="btn b-red" id="r-call">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>
@@ -245,24 +230,7 @@ h1 span{display:block;color:var(--yel)}
       <button class="change" id="change">Choose another shop</button>
     </div>
 
-    <!-- Wholesale -->
-    <div class="view" id="v-whole" hidden>
-      <button class="back" id="whole-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="tag"><span>Wholesale festive prices</span></div>
-      <p class="wmin">Minimum order 100 kg</p>
-      <div class="wrows">
-        <div class="wrow"><div><b>Frozen whole birds</b><span>1.1 to 1.39 kg</span></div><em><span id="w-whole">UGX 10,200</span><i>per kg</i></em></div>
-        <div class="wrow"><div><b>Breast fillet</b><span>Fresh and frozen</span></div><em><span id="w-fillet">UGX 16,000</span><i>per kg</i></em></div>
-      </div>
-      <div class="two" style="margin-top:10px">
-        <a class="btn b-red" id="w-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>Call</a>
-        <a class="btn b-wa" id="w-wa" target="_blank" rel="noopener"><img class="wa-i" src="wa.png" alt="">WhatsApp</a>
-      </div>
-      <p class="wnote">Hotels, restaurants, supermarkets, resellers, big events</p>
-    </div>
-
     <div class="foot">
-      <button type="button" class="wh" id="open-whole"><span>Buying 100 kg or more?</span><b>Wholesale prices<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></b></button>
       <div class="hq">
         <span>Need help?</span>
         <a href="tel:+256741445826" data-ev="hq_call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>0741 445 826</a>
@@ -288,11 +256,8 @@ h1 span{display:block;color:var(--yel)}
 /* ---------- Data ----------
    phone "" = use the division lines for now. pin:false = no confirmed pin yet (coordinates approximate, directions search by name). */
 var HQ={call:"0741445826",wa:"0760628769"};
-/* Wholesale contact: set in the dashboard (Campaign). Falls back to the division lines. */
-var WS={call:HQ.call,wa:HQ.wa};
-var OFFER={whole:{name:"whole chicken",price:"UGX 10,500 per kg"},fillet:{name:"breast fillet",price:"UGX 17,000 per kg"}};
 /* Prices can be changed in the dashboard (Campaign). The figures in this file are the fallback. */
-function setPrices(p){if(!p)return;function u(n){n=+n;return n>0?"UGX "+n.toLocaleString("en-US"):null}var m={"p-whole":u(p.whole),"p-fillet":u(p.fillet),"w-whole":u(p.ws_whole),"w-fillet":u(p.ws_fillet)};for(var k in m){var e=document.getElementById(k);if(e&&m[k])e.textContent=m[k]}if(m["p-whole"])OFFER.whole.price=m["p-whole"]+" per kg";if(m["p-fillet"])OFFER.fillet.price=m["p-fillet"]+" per kg"}
+function setPrices(p){if(!p)return;function u(n){n=+n;return n>0?"UGX "+n.toLocaleString("en-US"):null}var m={"p-whole":u(p.whole),"p-fillet":u(p.fillet)};for(var k in m){var e=document.getElementById(k);if(e&&m[k])e.textContent=m[k]}}
 var SHOPS=[
  {id:"bugolobi",name:"Bugolobi",lat:0.318582,lng:32.622812,phone:"0769443189"},
  {id:"bukoto",name:"Bukoto",lat:0.350798,lng:32.598121,phone:"0792767973"},
@@ -326,7 +291,7 @@ var LIVE=/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1/.t
 var SRC=(function(){try{var q=new URLSearchParams(location.search);return (q.get("utm_source")||q.get("src")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40)||null}catch(e){return null}})();
 var SID=(function(){try{var k="feast_sid",v=sessionStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12);sessionStorage.setItem(k,v)}return v}catch(e){return null}})();
 function track(ev,shop,product){if(!LIVE)return;try{fetch("/api/track",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,shop_id:shop||null,product:product||null,source:SRC,session:SID})}).catch(function(){})}catch(e){}}
-if(LIVE){fetch("/api/shops").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;var list=d.shops||d;if(list&&list.length)SHOPS=list.map(function(x){return {id:x.id,name:x.name,lat:x.lat,lng:x.lng,phone:x.phone||"",pin:x.pin_confirmed}});if(d.wholesale){if(d.wholesale.call)WS.call=d.wholesale.call;if(d.wholesale.wa)WS.wa=d.wholesale.wa}setPrices(d.prices)}).catch(function(){});track("visit")}
+if(LIVE){fetch("/api/shops").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;var list=d.shops||d;if(list&&list.length)SHOPS=list.map(function(x){return {id:x.id,name:x.name,lat:x.lat,lng:x.lng,phone:x.phone||"",pin:x.pin_confirmed}});setPrices(d.prices)}).catch(function(){});track("visit")}
 
 var $=function(id){return document.getElementById(id)},app=$("app");
 function km(a,b,c,d){var R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
@@ -337,11 +302,10 @@ function nearestTo(lat,lng){return SHOPS.slice().sort(function(a,b){return km(la
 function byId(id){return SHOPS.filter(function(s){return s.id===id})[0]}
 
 var here=null,CUR=null,PRODUCT=null;
-function waText(shop){var o=PRODUCT&&OFFER[PRODUCT];return o?"Hi, I saw Bring Home the Feast. Is "+o.name+" ("+o.price+") available at the "+shop.name+" shop?":"Hi, I saw Bring Home the Feast. I'd like to order from the "+shop.name+" shop."}
+function waText(shop){return "Hi, I saw Bring Home the Feast. I'd like to order from the "+shop.name+" shop."}
 function setWa(){if(!CUR)return;var wa=CUR.phone||HQ.wa;$("r-wa").href="https://wa.me/"+intl(wa)+"?text="+encodeURIComponent(waText(CUR))}
-[].forEach.call(document.querySelectorAll(".pick"),function(b){b.addEventListener("click",function(){PRODUCT=PRODUCT===b.dataset.p?null:b.dataset.p;[].forEach.call(document.querySelectorAll(".pick"),function(x){x.setAttribute("aria-pressed",x.dataset.p===PRODUCT)});setWa()})});
 function show(shop,tag,from){
-  CUR=shop;app.classList.remove("whole");
+  CUR=shop;
   var d=from?km(from.lat,from.lng,shop.lat,shop.lng):null;
   $("r-tag").textContent=tag;
   $("r-name").textContent=shop.name+" Shop";
@@ -354,18 +318,12 @@ function show(shop,tag,from){
   setWa();
   $("r-dir").href=shop.pin===false?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Pearl Chicken "+shop.name+" Kampala"):"https://www.google.com/maps/dir/?api=1&destination="+shop.lat+","+shop.lng;
   ["r-call","r-wa","r-dir"].forEach(function(id){$(id).dataset.shop=shop.id});
-  $("v-start").hidden=true;$("v-whole").hidden=true;
+  $("v-start").hidden=true;
   var v=$("v-result");v.hidden=true;void v.offsetWidth;v.hidden=false;
   app.classList.add("has-result");
 }
 
-var PREV="start";
-function openWhole(){PREV=!$("v-result").hidden?"result":"start";closePicker();
-  $("w-call").href="tel:+"+intl(WS.call);
-  $("w-wa").href="https://wa.me/"+intl(WS.wa)+"?text="+encodeURIComponent("Hi Pearl Chicken, I'd like the festive wholesale prices (100 kg and above).");
-  $("v-start").hidden=true;$("v-result").hidden=true;var v=$("v-whole");v.hidden=true;void v.offsetWidth;v.hidden=false;app.classList.add("has-result");app.classList.add("whole");track("search_open",null,"wholesale")}
-function closeWhole(){app.classList.remove("whole");$("v-whole").hidden=true;if(PREV==="result"&&CUR){var v=$("v-result");v.hidden=false}else home()}
-function home(){app.classList.remove("whole");$("v-result").hidden=true;$("v-whole").hidden=true;var v=$("v-start");v.hidden=true;void v.offsetWidth;v.hidden=false;app.classList.remove("has-result");status("")}
+function home(){$("v-result").hidden=true;var v=$("v-start");v.hidden=true;void v.offsetWidth;v.hidden=false;app.classList.remove("has-result");status("")}
 $("home").addEventListener("click",function(){closePicker();home()});
 $("back").addEventListener("click",home);
 
@@ -446,13 +404,9 @@ $("scrim").addEventListener("click",closePicker);
 $("q").addEventListener("input",render);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closePicker()});
 
-$("r-call").addEventListener("click",function(){track("call",this.dataset.shop,PRODUCT)});
-$("r-wa").addEventListener("click",function(){track("whatsapp",this.dataset.shop,PRODUCT)});
-$("r-dir").addEventListener("click",function(){track("directions",this.dataset.shop,PRODUCT)});
-$("open-whole").addEventListener("click",openWhole);
-$("whole-back").addEventListener("click",closeWhole);
-$("w-call").addEventListener("click",function(){track("hq_call",null,"wholesale")});
-$("w-wa").addEventListener("click",function(){track("hq_whatsapp",null,"wholesale")});
+$("r-call").addEventListener("click",function(){track("call",this.dataset.shop)});
+$("r-wa").addEventListener("click",function(){track("whatsapp",this.dataset.shop)});
+$("r-dir").addEventListener("click",function(){track("directions",this.dataset.shop)});
 [].forEach.call(document.querySelectorAll("[data-ev]"),function(a){a.addEventListener("click",function(){track(a.dataset.ev)})});
 </script>
 </body>
