@@ -188,6 +188,15 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
 .tiles .kpi{min-height:0}.tiles .kpi b{font-size:26px}
 .cd{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.tx{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:15px;letter-spacing:.04em;white-space:nowrap}
+.cpb{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-left:4px;color:var(--mute)}
+.cpb:hover{background:#EEEEF3;color:var(--ink)}.cpb svg{width:15px;height:15px}
+.tg{display:inline-block;border-radius:99px;padding:2px 8px;font-size:10.5px;font-weight:800;background:var(--yel);color:#5C4500;margin-left:6px;vertical-align:2px}
+.ob td{vertical-align:top}.ob .acts{display:flex;gap:6px;flex-wrap:wrap}
+.cbox{background:var(--bg);border-radius:12px;padding:14px;margin-top:10px;font-weight:700;line-height:1.6}
+.cbox .tx{font-size:24px;display:block;letter-spacing:.06em}
+.cbox .big{font-size:20px;font-weight:900;color:var(--blue)}
+.dlg textarea.in{min-height:84px;resize:vertical}
 .pf{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:14px}
 .pf h3{grid-column:1/-1;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:800;margin-top:4px}
 .pf .full{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -267,6 +276,7 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
     <nav class="nav" aria-label="Sections">
       <button data-v="overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Results</button>
       <button data-v="shops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>Shops</button>
+      <button data-v="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l2 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7zM4 7h16M9 11a3 3 0 0 0 6 0"/></svg>Orders<span class="nbadge" id="o-badge" hidden></span></button>
       <button data-v="vouchers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1zM14 5v14" stroke-dasharray="2 2.6"/></svg>Voucher requests<span class="nbadge" id="v-badge" hidden></span></button>
       <button data-v="redeem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Redeem vouchers</button>
       <button data-v="campaign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2zM16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg>Campaign</button>
@@ -306,6 +316,17 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
       </div>
     </section>
 
+    <!-- Orders -->
+    <section id="v-orders" hidden>
+      <div class="head"><div><h1>Orders</h1><p class="sub" id="o-sum"></p></div>
+        <div class="head-r"><button class="btn ghost sm" id="o-refresh" type="button">Refresh</button><button class="btn sm" id="o-csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div></div>
+      <div class="card" style="padding:14px 20px 8px">
+        <div class="tools"><input class="in" id="oq" type="search" placeholder="Search name, phone or transaction ID" aria-label="Search orders">
+          <div class="chips" id="o-filters"><button class="chip" data-f="pending" aria-pressed="true">Waiting</button><button class="chip" data-f="confirmed" aria-pressed="false">Confirmed</button><button class="chip" data-f="rejected" aria-pressed="false">Rejected</button><button class="chip" data-f="all" aria-pressed="false">All</button></div></div>
+        <div class="tscroll tall"><table class="vt tight ob" style="min-width:980px"><thead><tr><th>Received</th><th>Buyer</th><th>Vouchers</th><th class="num">Total</th><th>Network</th><th>Transaction ID</th><th>Status</th><th>Actions</th></tr></thead><tbody id="o-rows"></tbody></table></div>
+      </div>
+    </section>
+
     <!-- Voucher requests -->
     <section id="v-vouchers" hidden>
       <div class="head"><div><h1>Voucher requests</h1><p class="sub" id="v-sum"></p></div>
@@ -325,11 +346,11 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
         <div id="c-res" role="status" aria-live="polite"></div></div>
       <div class="card" style="margin-top:16px;padding:20px 20px 8px"><h2>All vouchers</h2>
         <div class="tiles" id="c-tiles"></div>
-        <div class="tools"><input class="in" id="cq" type="search" placeholder="Search code or number" aria-label="Search vouchers">
+        <div class="tools"><input class="in" id="cq" type="search" placeholder="Search code or name" aria-label="Search vouchers">
           <div class="chips" id="c-st"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="valid" aria-pressed="false">Valid</button><button class="chip" data-f="used" aria-pressed="false">Redeemed</button></div>
           <div class="chips" id="c-kg"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="1" aria-pressed="false">1 kg</button><button class="chip" data-f="2" aria-pressed="false">2 kg</button><button class="chip" data-f="3" aria-pressed="false">3 kg</button></div>
           <span class="sp"></span><button class="btn ghost sm" id="c-csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div>
-        <div class="tscroll"><table style="min-width:780px"><thead><tr><th>Voucher</th><th>No.</th><th>Code</th><th>Status</th><th>Redeemed</th><th>By</th><th>Shop</th><th></th></tr></thead><tbody id="c-rows"></tbody></table></div>
+        <div class="tscroll"><table style="min-width:780px"><thead><tr><th>Voucher</th><th>Code</th><th>Bought by</th><th>Status</th><th>Redeemed</th><th>By</th><th>Shop</th><th></th></tr></thead><tbody id="c-rows"></tbody></table></div>
       </div>
     </section>
 
@@ -379,6 +400,19 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
   <p class="msg err" id="s-msg" role="alert"></p>
   <div class="dlg-foot"><button class="btn ghost" type="button" id="s-cancel">Cancel</button><button class="btn" type="submit" id="s-save">Save</button></div>
 </form></dialog>
+<dialog id="dlg-c"><div class="dlg">
+  <h2>Confirm this payment?</h2><p class="sub">Check your MoMo statement for:</p>
+  <div class="cbox"><span class="tx" id="oc-txn"></span><span class="big" id="oc-amt"></span><div id="oc-from"></div></div>
+  <p class="sub" id="oc-note" style="margin-top:12px"></p>
+  <p class="msg err" id="oc-msg" role="alert"></p>
+  <div class="dlg-foot"><button class="btn ghost" type="button" id="oc-cancel">Cancel</button><button class="btn" type="button" id="oc-go">Payment received, confirm</button></div>
+</div></dialog>
+<dialog id="dlg-r"><div class="dlg">
+  <h2>Reject this order?</h2><p class="sub" id="or-sub"></p>
+  <div style="margin-top:14px"><label class="f" for="or-reason">Reason (optional)</label><textarea class="in" id="or-reason" maxlength="200" placeholder="e.g. The amount received was UGX 13,800, not UGX 27,600"></textarea></div>
+  <p class="msg err" id="or-msg" role="alert"></p>
+  <div class="dlg-foot"><button class="btn ghost" type="button" id="or-cancel">Cancel</button><button class="btn" type="button" id="or-go">Reject order</button></div>
+</div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -423,14 +457,14 @@ $("out").onclick=signOut;$("d-out").onclick=signOut;
 function enter(){
   rpc("feast_admin_me").then(function(me){
     if(!me||!me.admin){$("d-email").textContent=(me&&me.email)||(S&&S.email)||"This email";authView("a-denied");return}
-    $("me").textContent=me.email;$("auth").hidden=true;$("shell").hidden=false;go("overview");loadShops();loadVouchers(true);
+    $("me").textContent=me.email;$("auth").hidden=true;$("shell").hidden=false;go("overview");loadShops();loadVouchers(true);loadOrders(true);
   }).catch(function(err){authView("a-main");msg("a-msg",err.message,"err")});
 }
 
 /* ---------- Navigation ---------- */
-function go(v){["overview","shops","vouchers","redeem","campaign","team"].forEach(function(n){$("v-"+n).hidden=n!==v});
+function go(v){["overview","shops","orders","vouchers","redeem","campaign","team"].forEach(function(n){$("v-"+n).hidden=n!==v});
   [].forEach.call(document.querySelectorAll(".nav button"),function(b){if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  if(v==="overview")loadStats();if(v==="team")loadTeam();if(v==="vouchers")loadVouchers();if(v==="redeem"){loadCodes();setTimeout(function(){$("c-in").focus()},0)}if(v==="campaign")loadCampaign();window.scrollTo(0,0)}
+  if(v==="overview")loadStats();if(v==="team")loadTeam();if(v==="orders")loadOrders();if(v==="vouchers")loadVouchers();if(v==="redeem"){loadCodes();setTimeout(function(){$("c-in").focus()},0)}if(v==="campaign")loadCampaign();window.scrollTo(0,0)}
 [].forEach.call(document.querySelectorAll(".nav button"),function(b){b.onclick=function(){go(b.dataset.v)}});
 
 /* ---------- Results ---------- */
@@ -544,30 +578,81 @@ $("v-csv").onclick=function(){var rows=[["Received","Company","Contact","Phone",
   var csv=rows.map(function(r){return r.map(function(c){if(c&&typeof c==="object")return '"=""'+String(c.text).replace(/"/g,'""')+'"""';return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
   var blob=new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a"),d=new Date(),pz=function(n){return (n<10?"0":"")+n};a.href=URL.createObjectURL(blob);a.download="feast-voucher-requests-"+d.getFullYear()+"-"+pz(d.getMonth()+1)+"-"+pz(d.getDate())+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
 
+/* ---------- Orders ---------- */
+var OR=[],OF="pending",OL={pending:"Waiting",confirmed:"Confirmed",rejected:"Rejected"};
+function csvT(v){v=v==null?"":String(v);return /^[=+\-@\t\r]/.test(v)?"'"+v:v}
+function dlCsv(rows,base){var csv=rows.map(function(r){return r.map(function(c){if(c&&typeof c==="object")c=c.raw==null?"":String(c.raw);return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
+  var blob=new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a"),d=new Date(),pz=function(n){return (n<10?"0":"")+n};a.href=URL.createObjectURL(blob);a.download=base+"-"+d.getFullYear()+"-"+pz(d.getMonth()+1)+"-"+pz(d.getDate())+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
+function onet(n){return n==="airtel"?"Airtel":"MTN"}
+function ocount(){var real=OR.filter(function(o){return !o.is_test}),w=real.filter(function(o){return o.status==="pending"}).length,c=real.filter(function(o){return o.status==="confirmed"}),sum=0;c.forEach(function(o){sum+=+o.total_ugx||0});
+  $("o-sum").textContent=real.length+(real.length===1?" order":" orders")+" · "+w+" waiting · "+c.length+" confirmed · UGX "+ugx(sum)+" confirmed";
+  var pend=OR.filter(function(o){return o.status==="pending"}).length,b=$("o-badge");b.textContent=pend;b.hidden=!pend}
+function oshown(){var q=$("oq").value.trim().toLowerCase(),qd=q.replace(/[^\d+]/g,"");
+  return OR.filter(function(o){return (OF==="all"||o.status===OF)&&(!q||(o.buyer||"").toLowerCase().indexOf(q)>-1||(o.txn_id||"").toLowerCase().indexOf(q)>-1||(o.phone||"").toLowerCase().indexOf(q)>-1||(qd&&vtel(o.phone).indexOf(qd)>-1))})}
+function loadOrders(quiet){return rpc("feast_admin_orders").then(function(r){OR=r||[];renderOrders()}).catch(function(e){if(!quiet)toast(e.message,true)})}
+function waLink(o){var d=(o.phone||"").replace(/\D/g,"");if(/^0\d{9}$/.test(d))d="256"+d.slice(1);var first=(o.buyer||"").trim().split(/\s+/)[0]||"there";
+  return "https://wa.me/"+d+"?text="+encodeURIComponent("Hi "+first+", your Pearl Chicken vouchers are ready. Download them here: https://feast.pearlchicken.com/order?o="+o.token)}
+function copyBtn(text,label){var b=el("button","cpb");b.type="button";b.setAttribute("aria-label",label);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+  b.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(function(){toast("Copied "+text)}).catch(function(){prompt("Copy this",text)})};return b}
+function renderOrders(){ocount();var T=$("o-rows");T.innerHTML="";var list=oshown();
+  list.forEach(function(o){var tr=el("tr");tr.appendChild(el("td","nw",vwhen(o.created_at)));
+    var by=el("td"),nm=el("div","shop-n",o.buyer||"");nm.style.whiteSpace="normal";if(o.is_test)nm.appendChild(el("span","tg","Test"));by.appendChild(nm);
+    var a=el("a","nw",o.phone||"");a.href="tel:"+vtel(o.phone);a.style.display="block";by.appendChild(a);if(o.recipient)by.appendChild(el("span","mu","For: "+o.recipient));tr.appendChild(by);
+    var vx=el("td");vmix(o).split(" · ").forEach(function(x,i,ar){var sp=el("span","nw",x+(i<ar.length-1?" · ":""));sp.style.display="inline-block";vx.appendChild(sp)});tr.appendChild(vx);
+    tr.appendChild(el("td","num nw","UGX "+ugx(o.total_ugx)));tr.appendChild(el("td","nw",onet(o.network)));
+    var tx=el("td","nw");tx.appendChild(el("span","tx",o.txn_id||""));tx.appendChild(copyBtn(o.txn_id||"","Copy transaction ID"));tr.appendChild(tx);
+    var st=el("td"),pill=el("span","st "+(o.status==="pending"?"st-called":o.status==="confirmed"?"st-confirmed":"st-new"),OL[o.status]||o.status);st.appendChild(pill);
+    if(o.status==="confirmed"&&o.decided_by)st.appendChild(el("span","mu","by "+o.decided_by+(o.decided_at?" · "+vwhen(o.decided_at):"")));
+    if(o.status==="rejected"&&o.reject_reason)st.appendChild(el("span","mu",o.reject_reason));tr.appendChild(st);
+    var ac=el("td"),w=el("div","acts");
+    if(o.status==="pending"){var c=el("button","btn sm","Confirm");c.type="button";c.onclick=function(){openConfirm(o)};var r=el("button","btn ghost sm","Reject");r.type="button";r.onclick=function(){openReject(o)};w.appendChild(c);w.appendChild(r)}
+    else if(o.status==="confirmed"){var wa=el("a","btn sm","Send on WhatsApp");wa.href=waLink(o);wa.target="_blank";wa.rel="noopener";wa.style.color="#fff";var op=el("a","btn ghost sm","Open");op.href="/order?o="+o.token;op.target="_blank";op.rel="noopener";w.appendChild(wa);w.appendChild(op)}
+    ac.appendChild(w);tr.appendChild(ac);T.appendChild(tr)});
+  if(!list.length){var t0=el("tr"),d0=el("td","empty",OR.length?"No orders here.":"No orders yet.");d0.colSpan=8;t0.appendChild(d0);T.appendChild(t0)}}
+$("oq").oninput=renderOrders;
+$("o-refresh").onclick=function(){loadOrders()};
+[].forEach.call(document.querySelectorAll("#o-filters .chip"),function(b){b.onclick=function(){OF=b.dataset.f;[].forEach.call(document.querySelectorAll("#o-filters .chip"),function(x){x.setAttribute("aria-pressed",x===b)});renderOrders()}});
+var ODEC=null;
+function nvouch(o){return (+o.qty_1kg||0)+(+o.qty_2kg||0)+(+o.qty_3kg||0)}
+function openConfirm(o){ODEC=o;$("oc-txn").textContent=o.txn_id||"";$("oc-amt").textContent="UGX "+ugx(o.total_ugx);$("oc-from").textContent=onet(o.network)+" from "+(o.phone||"");
+  var n=nvouch(o);$("oc-note").textContent="Confirming creates "+n+" voucher "+(n===1?"code":"codes")+" and cannot be undone.";msg("oc-msg","");$("oc-go").disabled=false;$("dlg-c").showModal()}
+$("oc-cancel").onclick=function(){$("dlg-c").close()};
+$("oc-go").onclick=function(){var o=ODEC;if(!o)return;$("oc-go").disabled=true;
+  rpc("feast_admin_confirm_order",{p_id:o.id}).then(function(r){$("dlg-c").close();o.status="confirmed";o.decided_by=$("me").textContent;o.decided_at=new Date().toISOString();renderOrders();var n=r&&r.vouchers!=null?r.vouchers:nvouch(o);toast("Order confirmed, "+n+(n===1?" voucher":" vouchers")+" issued");loadCodes()})
+  .catch(function(e){$("dlg-c").close();toast(e.message,true);loadOrders(true)})};
+function openReject(o){ODEC=o;$("or-sub").textContent=(o.buyer||"")+" · UGX "+ugx(o.total_ugx)+" · "+(o.txn_id||"");$("or-reason").value="";msg("or-msg","");$("or-go").disabled=false;$("dlg-r").showModal()}
+$("or-cancel").onclick=function(){$("dlg-r").close()};
+$("or-go").onclick=function(){var o=ODEC;if(!o)return;var reason=$("or-reason").value.trim();$("or-go").disabled=true;
+  rpc("feast_admin_reject_order",{p_id:o.id,p_reason:reason}).then(function(){$("dlg-r").close();o.status="rejected";o.reject_reason=reason||null;o.decided_by=$("me").textContent;o.decided_at=new Date().toISOString();renderOrders();toast("Order rejected")})
+  .catch(function(e){$("dlg-r").close();toast(e.message,true);loadOrders(true)})};
+$("o-csv").onclick=function(){var rows=[["Received","Buyer","Phone","For","1 kg","2 kg","3 kg","Total UGX","Network","Transaction ID","Status","Decided by","Decided at","Reason","Source","Test"]];
+  oshown().forEach(function(o){rows.push([vwhen(o.created_at),csvT(o.buyer),{raw:o.phone},csvT(o.recipient),o.qty_1kg||0,o.qty_2kg||0,o.qty_3kg||0,o.total_ugx||0,onet(o.network),{raw:o.txn_id},OL[o.status]||o.status,csvT(o.decided_by),o.decided_at?vwhen(o.decided_at):"",csvT(o.reject_reason),csvT(o.source),o.is_test?"Yes":"No"])});
+  dlCsv(rows,"feast-orders")};
+
 /* ---------- Redeem vouchers ---------- */
 var CODES=[],CST="all",CKG="all",CODE_RE=/^PC[123]-[A-HJ-NP-Z2-9]{6}$/,KGW=["","one","two","three"];
 function pad3(n){return ("00"+n).slice(-3)}
 function normCode(v){var r=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,9);return r.length>3?r.slice(0,3)+"-"+r.slice(3):r}
 function shopLabel(n){return n?(/shop$/i.test(n)?n:n+" Shop"):""}
 function loadCodes(){return rpc("feast_admin_vouchers").then(function(r){CODES=r||[];renderCodes()}).catch(function(e){toast(e.message,true)})}
-function cshown(){var q=$("cq").value.trim().toLowerCase().replace(/\s/g,"");
-  return CODES.filter(function(c){return (CST==="all"||(CST==="valid"?!c.redeemed_at:!!c.redeemed_at))&&(CKG==="all"||String(c.kg)===CKG)&&(!q||c.code.toLowerCase().indexOf(q)>-1||pad3(c.serial).indexOf(q)>-1||String(c.serial)===q)})}
+function cshown(){var q=$("cq").value.trim().toLowerCase();
+  return CODES.filter(function(c){return (CST==="all"||(CST==="valid"?!c.redeemed_at:!!c.redeemed_at))&&(CKG==="all"||String(c.kg)===CKG)&&(!q||c.code.toLowerCase().indexOf(q)>-1||(c.buyer||"").toLowerCase().indexOf(q)>-1||(c.recipient||"").toLowerCase().indexOf(q)>-1)})}
 function renderCodes(){
-  var used=CODES.filter(function(c){return c.redeemed_at}).length;
-  $("c-sum").textContent=CODES.length+" vouchers · "+used+" redeemed · "+(CODES.length-used)+" still valid";
-  var T=$("c-tiles");T.innerHTML="";[1,2,3].forEach(function(k){var all=CODES.filter(function(c){return c.kg===k}),u=all.filter(function(c){return c.redeemed_at}).length,d=el("div","kpi");d.appendChild(el("small","",k+" kg vouchers"));d.appendChild(el("b","",u));d.appendChild(el("span","","of "+all.length+" redeemed"));T.appendChild(d)});
+  var real=CODES.filter(function(c){return !c.is_test}),used=real.filter(function(c){return c.redeemed_at}).length;
+  $("c-sum").textContent=real.length+" issued · "+used+" redeemed · "+(real.length-used)+" still valid";
+  var T=$("c-tiles");T.innerHTML="";[1,2,3].forEach(function(k){var all=real.filter(function(c){return c.kg===k}),u=all.filter(function(c){return c.redeemed_at}).length,d=el("div","kpi");d.appendChild(el("small","",k+" kg vouchers"));d.appendChild(el("b","",all.length+" issued"));d.appendChild(el("span","",u+" redeemed"));T.appendChild(d)});
   var B=$("c-rows");B.innerHTML="";var list=cshown();
-  list.forEach(function(c){var tr=el("tr");tr.appendChild(el("td","nw",c.kg+" kg"));tr.appendChild(el("td","nw",pad3(c.serial)));tr.appendChild(el("td","cd",c.code));
+  list.forEach(function(c){var tr=el("tr");tr.appendChild(el("td","nw",c.kg+" kg"));tr.appendChild(el("td","cd",c.code));
+    var by=el("td"),bn=el("div","",c.buyer||"");bn.style.fontWeight="700";if(c.is_test)bn.appendChild(el("span","tg","Test"));by.appendChild(bn);if(c.recipient)by.appendChild(el("span","sub","for "+c.recipient));tr.appendChild(by);
     var st=el("td"),sp=el("span","st "+(c.redeemed_at?"st-closed":"st-confirmed"),c.redeemed_at?"Redeemed":"Valid");st.appendChild(sp);tr.appendChild(st);
     tr.appendChild(el("td","nw",c.redeemed_at?vwhen(c.redeemed_at):"–"));tr.appendChild(el("td","",c.redeemed_by||""));tr.appendChild(el("td","",c.shop||""));
     var a=el("td","num");if(!c.redeemed_at){var b=el("button","btn ghost sm","Check");b.type="button";b.setAttribute("aria-label","Check voucher "+c.code);b.onclick=function(){checkCode(c.code);$("c-in").scrollIntoView({behavior:"smooth",block:"center"});$("c-in").focus()};a.appendChild(b)}tr.appendChild(a);B.appendChild(tr)});
-  if(!list.length){var t0=el("tr"),d0=el("td","empty",CODES.length?"No vouchers match.":"No vouchers loaded.");d0.colSpan=8;t0.appendChild(d0);B.appendChild(t0)}}
+  if(!list.length){var t0=el("tr"),d0=el("td","empty",CODES.length?"No vouchers match.":"No vouchers issued yet. They appear here when an order is confirmed.");d0.colSpan=8;t0.appendChild(d0);B.appendChild(t0)}}
 $("cq").oninput=renderCodes;
 [["c-st","CST"],["c-kg","CKG"]].forEach(function(g){[].forEach.call(document.querySelectorAll("#"+g[0]+" .chip"),function(b){b.onclick=function(){if(g[1]==="CST")CST=b.dataset.f;else CKG=b.dataset.f;[].forEach.call(document.querySelectorAll("#"+g[0]+" .chip"),function(x){x.setAttribute("aria-pressed",x===b)});renderCodes()}})});
-$("c-csv").onclick=function(){var rows=[["Voucher","No.","Code","Status","Redeemed","Redeemed by","Shop"]];
-  cshown().forEach(function(c){rows.push([c.kg+" kg",pad3(c.serial),c.code,c.redeemed_at?"Redeemed":"Valid",c.redeemed_at?vwhen(c.redeemed_at):"",c.redeemed_by||"",c.shop||""])});
-  var csv=rows.map(function(r){return r.map(function(x){if(x&&typeof x==="object")return '"=""'+x.text+'"""';return '"'+String(x).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
-  var blob=new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a"),d=new Date(),pz=function(n){return (n<10?"0":"")+n};a.href=URL.createObjectURL(blob);a.download="feast-voucher-codes-"+d.getFullYear()+"-"+pz(d.getMonth()+1)+"-"+pz(d.getDate())+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+$("c-csv").onclick=function(){var rows=[["Voucher","Code","Bought by","For","Phone","Issued","Status","Redeemed","Redeemed by","Shop"]];
+  cshown().forEach(function(c){rows.push([c.kg+" kg",c.code,csvT(c.buyer),csvT(c.recipient),{raw:c.phone},c.issued_at?vwhen(c.issued_at):"",c.redeemed_at?"Redeemed":"Valid",c.redeemed_at?vwhen(c.redeemed_at):"",csvT(c.redeemed_by),csvT(c.shop)])});
+  dlCsv(rows,"feast-voucher-codes")};
 
 /* Styled dropdown for the shop picker: same look as the days dropdown. opts = [[value,label],...] */
 function makeDD(opts,labelId,onpick){
@@ -583,16 +668,17 @@ function makeDD(opts,labelId,onpick){
   w.appendChild(b);w.appendChild(m);return w}
 document.addEventListener("click",function(e){[].forEach.call(document.querySelectorAll(".sdd"),function(w){if(!w.contains(e.target)){w.querySelector(".dd-m").hidden=true;w.querySelector(".dd-b").setAttribute("aria-expanded","false")}})});
 
+function vmeta(box,d){if(d.buyer)box.appendChild(el("p","","Bought by "+d.buyer+(d.recipient?" for "+d.recipient:"")));else if(d.recipient)box.appendChild(el("p","","For "+d.recipient));if(d.is_test){var t=el("p");t.appendChild(el("span","tg","Test voucher"));t.firstChild.style.marginLeft="0";box.appendChild(t)}}
 function showRes(kind,d,note){var P=$("c-res");P.innerHTML="";var box=el("div","rp rp-"+(kind==="ok"?"ok":kind==="used"?"bad":"none"));
-  if(kind==="ok"||kind==="used"){var line=d.kg+" kg voucher · No. "+pad3(d.serial)+" · "+d.code;
-    if(kind==="ok"){box.appendChild(el("h3","","Valid · "+d.kg+" kg voucher"));box.appendChild(el("p","","No. "+pad3(d.serial)+" · "+d.code));
+  if(kind==="ok"||kind==="used"){var line=d.kg+" kg voucher · "+d.code;
+    if(kind==="ok"){box.appendChild(el("h3","","Valid · "+d.kg+" kg voucher"));box.appendChild(el("p","",d.code));vmeta(box,d);
       box.appendChild(el("p","","Hand over "+KGW[d.kg]+" 1 kg "+(d.kg===1?"pack":"packs")+" of mixed portions."));
       var lb=el("label","f","Shop redeeming it (optional)");lb.id="c-shop-l";box.appendChild(lb);var pickd="";
       box.appendChild(makeDD([["","Not stated"]].concat((SHOPS||[]).map(function(s){return [s.id,s.name]})),"c-shop-l",function(v){pickd=v}));
       var rb=el("button","btn","Redeem and void");rb.type="button";
       rb.onclick=function(){rb.disabled=true;$("c-go").disabled=true;rpc("feast_admin_redeem_voucher",{p_code:d.code,p_shop:pickd}).then(function(r){$("c-go").disabled=false;toast(r.code+" redeemed");showRes("used",r);loadCodes();$("c-in").focus();$("c-in").select()}).catch(function(e){$("c-go").disabled=false;checkCode(d.code,e.message)})};
       box.appendChild(rb)}
-    else{box.appendChild(el("h3","","Already redeemed. Do not honour it again."));box.appendChild(el("p","",line));
+    else{box.appendChild(el("h3","","Already redeemed. Do not honour it again."));box.appendChild(el("p","",line));vmeta(box,d);
       box.appendChild(el("p","","Redeemed "+vwhen(d.redeemed_at)+" by "+(d.redeemed_by||"unknown")+(d.shop?" at "+shopLabel(d.shop):"")))}}
   else{box.appendChild(el("h3","",kind==="err"?"Could not check the voucher":"No voucher with that code"));box.appendChild(el("p","",kind==="err"?(note||"Try again."):"Check the code on the voucher and type it again."));note=null}
   if(note)box.appendChild(el("p","msg err",note));
@@ -644,13 +730,26 @@ function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala",
     {id:1,created_at:T(2,"07:30:00"),company:"Pearl Dental Clinic",contact:"Dr. Ruth Kyomuhendo",phone:"0772 600 600",email:"ruth@pearldental.ug",qty_1kg:5,qty_2kg:5,qty_3kg:5,total_ugx:30*13800,needed_by:"2026-12-24",note:null,source:null,status:"called"}]}
     r=demo.v.slice()}
   else if(fn==="feast_admin_set_voucher_status"){(demo.v||[]).forEach(function(v){if(v.id===a.p_id)v.status=a.p_status});r={}}
-  else if(fn==="feast_admin_vouchers"||fn==="feast_admin_check_voucher"||fn==="feast_admin_redeem_voucher"){
-    if(!demo.c){var AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",st=12345,used={3:["2026-12-02T08:15:00Z","a.nakato@biyinzika.co.ug","Ntinda"],17:["2026-12-07T11:05:00Z","name@biyinzika.co.ug","Ntinda"],41:["2026-12-06T14:40:00Z","you@biyinzika.co.ug","Bukoto"]};demo.c=[];
-      [1,2,3].forEach(function(k){for(var n=1;n<=50;n++){var cd="";for(var j=0;j<6;j++){st=(st*1103515245+12345)%2147483648;cd+=AL.charAt(Math.floor(st/65536)%32)}
-        var u=(k===2&&n===17)||(k===1&&n===3)||(k===3&&(n===41||n===5))?(k===2?used[17]:k===1?used[3]:(n===5?["2026-12-04T09:30:00Z","a.nakato@biyinzika.co.ug",null]:used[41])):null;
-        demo.c.push({code:"PC"+k+"-"+cd,kg:k,serial:n,redeemed_at:u?u[0]:null,redeemed_by:u?u[1]:null,shop:u?u[2]:null})}})}
-    var cc=String(a&&a.p_code||"").replace(/\s/g,"").toUpperCase(),row=demo.c.filter(function(x){return x.code===cc})[0];
-    if(fn==="feast_admin_vouchers")r=demo.c.map(function(x){return Object.assign({},x)});
+  else if(/^feast_admin_(orders|confirm_order|reject_order|vouchers|check_voucher|redeem_voucher)$/.test(fn)){
+    if(!demo.o){var AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",st=12345,sn={1:0,2:0,3:0};
+      function gen(){var cd="";for(var j=0;j<6;j++){st=(st*1103515245+12345)%2147483648;cd+=AL.charAt(Math.floor(st/65536)%32)}return cd}
+      function iso(d,h,m){return "2026-12-0"+d+"T"+(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":00Z"}
+      function mk(id,at,buyer,phone,q,net,txn,rec,msg,src,test,status,extra){var o={id:id,token:("demo"+id+"0000000000000000000000000000").slice(0,32),created_at:at,buyer:buyer,phone:phone,qty_1kg:q[0],qty_2kg:q[1],qty_3kg:q[2],total_ugx:(q[0]+2*q[1]+3*q[2])*13800,network:net,txn_id:txn,recipient:rec,message:msg,source:src,is_test:test,status:status,decided_at:null,decided_by:null,reject_reason:null};for(var k in extra)o[k]=extra[k];return o}
+      demo.o=[mk(7,iso(7,12,40),"Grace Atim","0772 345 678",[2,1,0],"mtn","MP261207AB12","Mum","Happy Christmas, Mum!","tiktok_ad",false,"pending"),
+        mk(6,iso(7,10,5),"Peter Okello","+256 701 223 344",[0,0,2],"airtel","AIR9X4K7P2",null,null,null,false,"pending"),
+        mk(5,iso(7,9,30),"Charles N","0750 000 111",[1,0,0],"mtn","TEST000001","Me","Testing","direct",true,"pending"),
+        mk(4,iso(6,16,20),"Sarah Namubiru","0782 456 100",[2,1,0],"mtn","MP261206QW88","Team","Thanks for the year","fb_ad",false,"confirmed",{decided_at:iso(6,17,2),decided_by:"you@biyinzika.co.ug"}),
+        mk(3,iso(5,11,10),"David Ssemakula","0700 998 877",[0,2,1],"airtel","AIR7731XZ09","Brother",null,"wa_status",false,"confirmed",{decided_at:iso(5,12,0),decided_by:"you@biyinzika.co.ug"}),
+        mk(2,iso(4,8,45),"Ruth Kyomuhendo","0772 600 600",[2,0,1],"mtn","MP26120499ZZ","Staff",null,"qr_print",false,"confirmed",{decided_at:iso(4,9,20),decided_by:"a.nakato@biyinzika.co.ug"}),
+        mk(1,iso(3,15,0),"Agnes Nakato","0752 111 909",[0,1,0],"mtn","MP26120311AA","Aunt",null,null,false,"rejected",{decided_at:iso(3,16,0),decided_by:"you@biyinzika.co.ug",reject_reason:"The amount received was UGX 13,800, not UGX 27,600."})];
+      demo.c=[];demo.issue=function(o){var out=0;[1,2,3].forEach(function(k){for(var i=0;i<o["qty_"+k+"kg"];i++){sn[k]++;demo.c.unshift({code:"PC"+k+"-"+gen(),kg:k,serial:sn[k],redeemed_at:null,redeemed_by:null,shop:null,buyer:o.buyer,recipient:o.recipient,phone:o.phone,issued_at:o.decided_at,is_test:o.is_test});out++}});return out};
+      demo.o.slice().reverse().forEach(function(o){if(o.status==="confirmed")demo.issue(o)});
+      var ci=demo.c.filter(function(x){return !x.is_test});ci[7].redeemed_at=iso(6,18,15);ci[7].redeemed_by="name@biyinzika.co.ug";ci[7].shop="Ntinda";ci[2].redeemed_at=iso(7,11,5);ci[2].redeemed_by="you@biyinzika.co.ug";ci[2].shop="Bukoto"}
+    var cc=String(a&&a.p_code||"").replace(/\s/g,"").toUpperCase(),row=demo.c.filter(function(x){return x.code===cc})[0],od=demo.o.filter(function(x){return x.id===(a&&a.p_id)})[0];
+    if(fn==="feast_admin_orders")r=demo.o.map(function(x){return Object.assign({},x)});
+    else if(fn==="feast_admin_confirm_order"){if(!od)return Promise.reject(new Error("Order not found"));if(od.status!=="pending")return Promise.reject(new Error("This order was already "+od.status));od.status="confirmed";od.decided_by="you@biyinzika.co.ug";od.decided_at=new Date().toISOString();r={token:od.token,vouchers:demo.issue(od)}}
+    else if(fn==="feast_admin_reject_order"){if(!od)return Promise.reject(new Error("Order not found"));if(od.status!=="pending")return Promise.reject(new Error("This order was already "+od.status));od.status="rejected";od.decided_by="you@biyinzika.co.ug";od.decided_at=new Date().toISOString();od.reject_reason=a.p_reason||null;r={}}
+    else if(fn==="feast_admin_vouchers")r=demo.c.map(function(x){return Object.assign({},x)});
     else if(fn==="feast_admin_check_voucher")r=row?Object.assign({found:true},row):{found:false};
     else{if(!row)return Promise.reject(new Error("Voucher not found"));if(row.redeemed_at)return Promise.reject(new Error("This voucher was already redeemed"));
       var sh=demo.s&&demo.s.filter(function(x){return x.id===a.p_shop})[0];row.redeemed_at=new Date().toISOString();row.redeemed_by="you@biyinzika.co.ug";row.shop=sh?sh.name:null;r=Object.assign({found:true},row)}}

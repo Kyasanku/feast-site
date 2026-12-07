@@ -1,0 +1,49 @@
+// Public voucher orders paid by mobile money.
+//   GET  /api/order?config=1   -> where to pay and whether sales are open
+//   GET  /api/order?o=<token>  -> the order's status, and its vouchers once the payment is confirmed
+//   POST /api/order            -> place an order after paying
+const sb = require("./_sb");
+const PRICE = 13800, NAME = "Biyinzika Poultry International Limited";
+const text = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "");
+const qty = (v) => { const n = parseInt(v, 10); return n >= 0 && n <= 100 ? n : 0; };
+const tag = (v) => (typeof v === "string" && v ? v.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || null : null);
+async function config() {
+  const r = await sb("feast_settings?select=key,value&key=in.(momo_mtn,momo_airtel)");
+  const set = {}; (r.ok && Array.isArray(r.data) ? r.data : []).forEach((x) => { set[x.key] = x.value || ""; });
+  return { open: !!(set.momo_mtn || set.momo_airtel), mtn: set.momo_mtn || "", airtel: set.momo_airtel || "", name: NAME, price: PRICE };
+}
+module.exports = async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  if (req.method === "GET") {
+    const q = req.query || {};
+    if (q.config) return res.status(200).json(await config());
+    const token = typeof q.o === "string" && /^[a-f0-9]{32}$/.test(q.o) ? q.o : null;
+    if (!token) return res.status(404).json({ found: false });
+    const r = await sb("rpc/feast_order_status", { method: "POST", body: { p_token: token } });
+    if (!r.ok || !r.data) return res.status(502).json({ message: "We could not load this order. Please try again." });
+    return res.status(r.data.found ? 200 : 404).json(r.data);
+  }
+  if (req.method !== "POST") return res.status(405).end();
+  const b = sb.body(req);
+  if (b.website) return res.status(200).json({ ok: true, token: null }); // filled only by bots
+  const test = b.test === true, cfg = await config();
+  if (!cfg.open && !test) return res.status(403).json({ message: "Voucher sales are not open yet." });
+  const buyer = text(b.buyer, 80), recipient = text(b.recipient, 80), message = text(b.message, 200);
+  let phone = text(b.phone, 24).replace(/[^0-9+]/g, "");
+  if (/^0[0-9]{9}$/.test(phone)) phone = "+256" + phone.slice(1);
+  const q1 = qty(b.qty_1kg), q2 = qty(b.qty_2kg), q3 = qty(b.qty_3kg);
+  const network = b.network === "airtel" ? "airtel" : "mtn";
+  const txn = text(b.txn_id, 40).replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  if (q1 + q2 + q3 < 1) return res.status(400).json({ message: "Choose at least one voucher" });
+  if (buyer.length < 2) return res.status(400).json({ message: "Add your name" });
+  if (!/^\+?[0-9]{9,15}$/.test(phone)) return res.status(400).json({ message: "Check the phone number" });
+  if (!/^[A-Z0-9]{6,24}$/.test(txn)) return res.status(400).json({ message: "Check the transaction ID from your payment message" });
+  const r = await sb("rpc/feast_order_create", { method: "POST", body: {
+    p_buyer: buyer, p_phone: phone, p_qty_1kg: q1, p_qty_2kg: q2, p_qty_3kg: q3, p_network: network, p_txn_id: txn,
+    p_recipient: recipient || null, p_message: message || null, p_source: tag(b.source), p_session: tag(b.session), p_test: test } });
+  if (r.ok && typeof r.data === "string") return res.status(200).json({ ok: true, token: r.data });
+  const m = (r.data && r.data.message) || "";
+  if (/already been used/i.test(m)) return res.status(409).json({ message: "This transaction ID has already been used. Check it, or call us if you need help." });
+  if (/Too many/i.test(m)) return res.status(429).json({ message: "You already have orders waiting for confirmation. We will confirm them shortly." });
+  res.status(502).json({ message: "We could not save your order. Please try again." });
+};

@@ -1,6 +1,6 @@
 // Admin actions. Every call carries the signed-in user's token; the database checks it against the admin list.
 const sb = require("./_sb");
-const FNS = ["feast_admin_me","feast_admin_shops","feast_admin_save_shop","feast_admin_set_active","feast_admin_stats","feast_admin_team","feast_admin_add","feast_admin_set_access","feast_admin_set_setting","feast_admin_voucher_requests","feast_admin_set_voucher_status","feast_admin_vouchers","feast_admin_check_voucher","feast_admin_redeem_voucher","feast_admin_generate_vouchers"];
+const FNS = ["feast_admin_me","feast_admin_shops","feast_admin_save_shop","feast_admin_set_active","feast_admin_stats","feast_admin_team","feast_admin_add","feast_admin_set_access","feast_admin_set_setting","feast_admin_voucher_requests","feast_admin_set_voucher_status","feast_admin_vouchers","feast_admin_check_voucher","feast_admin_redeem_voucher","feast_admin_orders","feast_admin_confirm_order","feast_admin_reject_order"];
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).end();
   res.setHeader("Cache-Control", "no-store");

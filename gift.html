@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift a voucher · Pearl Chicken</title>
+<meta name="description" content="Send someone the Feast. Gift a Pearl Chicken voucher they can redeem for 1 kg packs of mixed chicken portions at any Pearl Chicken shop.">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C8102E;--red-d:#9E0B22;--blue:#003399;--yel:#FFCC00;--ink:#18181C;--mute:#6A6A75;--line:#E9E9EF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#fff;-webkit-text-size-adjust:100%}
+body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.35;background:#fff;min-height:100vh;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(0,51,153,.55);outline-offset:2px}
+.band button:focus-visible,.band a:focus-visible{outline-color:rgba(255,204,0,.9)}
+
+/* Red header band */
+.band{background:var(--red);color:#fff;padding:14px 16px 52px}
+.band-in{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{height:84px;width:auto;display:block}
+.endorse{text-align:right;font-size:9.5px;font-weight:700;letter-spacing:.02em;line-height:1}
+.endorse img{display:block;height:34px;width:auto;margin:3px 0 0 auto}
+.copy{margin-top:18px;text-align:center}
+.kicker{font-weight:700;font-size:14px;letter-spacing:.02em}
+h1{font-weight:900;font-size:clamp(34px,10vw,46px);line-height:.98;letter-spacing:-.025em;margin-top:4px}
+h1 span{display:block;color:var(--yel);font-weight:900}
+.lead{font-weight:600;font-size:14.5px;line-height:1.45;margin:14px auto 0;max-width:46ch;color:rgba(255,255,255,.95)}
+
+/* Card */
+.card{position:relative;max-width:560px;margin:-26px auto 0;background:#fff;border-radius:26px 26px 0 0;padding:24px 18px 8px}
+h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sec+.sec{margin-top:26px}
+.items{display:grid;gap:9px;margin-top:12px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#F6F6FA;border-radius:14px;padding:10px 10px 10px 13px}
+.item .t{min-width:0}
+.item b{display:block;font-size:15px;font-weight:800}
+.item .d{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:1px}
+.item .p{display:block;font-size:13px;font-weight:800;color:var(--blue);margin-top:3px;white-space:nowrap}
+.step{display:flex;align-items:center;gap:4px;flex:none}
+.step button{width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.6px var(--line);display:grid;place-items:center;color:var(--blue);transition:transform .12s}
+.step button:active{transform:scale(.94)}
+.step button svg{width:18px;height:18px}
+.step input{width:56px;height:44px;border:1.6px solid var(--line);border-radius:12px;text-align:center;font-weight:800;font-size:16px;background:#fff;-moz-appearance:textfield;appearance:textfield;padding:0 2px}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step input:focus{outline:0;border-color:var(--blue)}
+.total{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--yel);color:var(--blue);border-radius:14px;padding:13px 14px;margin-top:10px;font-weight:800;font-size:14.5px}
+.total #t-r{font-size:17px;font-weight:900;white-space:nowrap}
+.fields{display:grid;gap:13px;margin-top:12px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:5px}
+label small{font-weight:600}
+.in{width:100%;min-height:48px;border:1.6px solid var(--line);border-radius:13px;padding:11px 13px;font-size:16px;font-weight:600;color:var(--ink);background:#FAFAFC}
+.in:focus{outline:0;border-color:var(--blue);background:#fff}
+.in[aria-invalid=true]{border-color:var(--red)}
+textarea.in{min-height:92px;resize:vertical;line-height:1.4}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.err{color:var(--red-d);font-weight:700;font-size:13.5px;text-align:center;margin-top:18px;min-height:0}
+.err:empty{display:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border-radius:14px;font-weight:800;font-size:16px;padding:10px 14px;transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.65;cursor:default}
+.b-red{background:var(--red);color:#fff}
+.b-blue{background:var(--blue);color:#fff}
+#go{margin-top:16px}
+.fine{font-size:12.5px;font-weight:600;color:var(--mute);text-align:center;margin-top:12px;line-height:1.45}
+.done{padding:10px 0 18px;text-align:center}
+.done .tick{width:56px;height:56px;border-radius:50%;background:#E6F6EC;color:#0A7A3C;display:grid;place-items:center;margin:4px auto 14px}
+.done .tick svg{width:28px;height:28px}
+.done h2{font-size:26px;font-weight:900;letter-spacing:-.02em}
+.done h2:focus{outline:0}
+.done p{font-weight:600;font-size:15px;line-height:1.5;margin-top:10px}
+.sum{background:#F6F6FA;border-radius:14px;padding:13px 14px;margin:18px 0 20px;font-size:13.5px;font-weight:700;color:var(--blue);line-height:1.5}
+.sum b{display:block;color:var(--ink);font-weight:800}
+a.btn{text-align:center}
+
+/* Footer */
+.foot{max-width:560px;margin:0 auto;padding:12px 18px calc(28px + env(safe-area-inset-bottom,0px))}
+.hq{display:flex;align-items:center;justify-content:center;gap:6px 12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.hq a{color:var(--ink);font-weight:800;display:inline-flex;align-items:center;gap:5px;padding:6px 2px}
+.hq svg{width:14px;height:14px}
+.wa-i{width:16px;height:16px;display:block;flex:none}
+
+@media (min-width:600px){
+  body{background:#F4F4F8}
+  .band{padding:26px 28px 96px}
+  .logo{height:120px}
+  .endorse{font-size:12px}
+  .endorse img{height:52px;margin-top:5px}
+  .copy{margin-top:22px;text-align:left}
+  .kicker{font-size:16px}
+  h1{font-size:56px}
+  .lead{margin-left:0;font-size:16px}
+  .card{margin:-60px auto 0;border-radius:26px;padding:32px 30px 14px;box-shadow:0 24px 60px rgba(40,0,8,.16)}
+  .item{padding:12px 12px 12px 16px}
+  .btn:hover{filter:brightness(1.07)}
+  .step button:hover{box-shadow:inset 0 0 0 1.6px var(--blue)}
+  .foot{padding-top:20px}
+  .hq{border-top:0}
+}
+@media (max-width:359px){.item{flex-wrap:wrap}.step{margin-left:auto}}
+
+
+.tbanner{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--yel);color:var(--blue);text-align:center;font-weight:800;font-size:13px;padding:8px 12px;line-height:1.3}
+body.tm{padding-top:36px}
+.prog{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--mute);margin-bottom:18px}
+.prog span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.prog i{width:22px;height:22px;border-radius:50%;background:#ECECF1;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:800}
+.prog .on{color:var(--ink)}.prog .on i{background:var(--red);color:#fff}.prog .ok i{background:#0A7A3C;color:#fff}
+.prog b{width:18px;height:2px;background:var(--line);border-radius:2px}
+.nets{display:flex;gap:8px;margin-top:12px}
+.net{flex:1;min-height:48px;border-radius:99px;box-shadow:inset 0 0 0 1.6px var(--line);font-weight:800;font-size:14.5px;background:#fff}
+.net[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.pay{background:var(--yel);color:var(--blue);border-radius:16px;padding:16px 14px;text-align:center;margin-top:12px}
+.pay .sm{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pay .amt{font-size:clamp(28px,8vw,34px);font-weight:900;line-height:1.1;margin-top:2px}
+.pay .mc{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(36px,12vw,52px);font-weight:900;letter-spacing:.08em;line-height:1.1;margin-top:4px;color:var(--ink);word-break:break-all}
+.pay .cp{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;background:#fff;color:var(--blue);font-weight:800;font-size:13.5px;margin-top:8px}
+.pay .nm{font-size:13px;font-weight:700;margin-top:12px;line-height:1.35}
+.stp{margin:14px 0 0 20px;display:grid;gap:7px;font-weight:600;font-size:14.5px;line-height:1.4}
+.stp b{font-weight:800}
+.row2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px}
+.row2 .btn{margin-top:0}
+.b-ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.6px var(--line)}
+.fine.pin{font-weight:700;color:var(--ink);margin-top:10px}
+.soon{margin-top:16px}
+.soon .btn{background:#ECECF1;color:var(--mute)}
+.soon p{font-size:13.5px;font-weight:600;color:var(--mute);text-align:center;margin-top:10px;line-height:1.45}
+.soon a,.biz a{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.biz{font-size:12.5px;font-weight:600;color:var(--mute);text-align:center;margin:18px 0 14px;line-height:1.45}
+.h-s{font-size:18px;font-weight:800}.h-s:focus{outline:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="tbanner" id="tb" hidden>Test mode: this order is not real. Do not pay.</div>
+
+<header class="band">
+  <div class="band-in">
+    <div class="top">
+      <a href="/" aria-label="Pearl Chicken, home"><img class="logo" src="logo.png" alt="Pearl Chicken"></a>
+      <div class="endorse">A product of:<img src="bpul.png" alt="Biyinzika Poultry Uganda Limited"></div>
+    </div>
+    <div class="copy">
+      <div class="kicker">This December</div>
+      <h1>Send someone <span>the Feast.</span></h1>
+      <p class="lead">Gift a Pearl Chicken voucher. They show it at any Pearl Chicken shop and take home 1 kg packs of mixed chicken portions.</p>
+    </div>
+  </div>
+</header>
+
+<main class="card" id="card">
+  <div class="prog" id="prog" aria-label="Progress"><span class="on" id="p1"><i>1</i>Choose</span><b></b><span id="p2"><i>2</i>Pay</span><b></b><span id="p3"><i>3</i>Confirm</span></div>
+
+  <form id="f1" novalidate autocomplete="on">
+    <section class="sec" aria-labelledby="h-choose">
+      <h2 id="h-choose">Choose your vouchers</h2>
+      <div class="items">
+        <div class="item">
+          <div class="t"><b id="n1">1 kg voucher</b><span class="d">One 1 kg pack</span><span class="p">UGX 13,800</span></div>
+          <div class="step">
+            <button type="button" data-k="1" data-d="-1" aria-label="One fewer 1 kg voucher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+            <input id="q1" type="number" inputmode="numeric" min="0" max="100" step="1" value="0" aria-labelledby="n1">
+            <button type="button" data-k="1" data-d="1" aria-label="One more 1 kg voucher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </div>
+        <div class="item">
+          <div class="t"><b id="n2">2 kg voucher</b><span class="d">Two 1 kg packs</span><span class="p">UGX 27,600</span></div>
+          <div class="step">
+            <button type="button" data-k="2" data-d="-1" aria-label="One fewer 2 kg voucher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+            <input id="q2" type="number" inputmode="numeric" min="0" max="100" step="1" value="0" aria-labelledby="n2">
+            <button type="button" data-k="2" data-d="1" aria-label="One more 2 kg voucher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </div>
+        <div class="item">
+          <div class="t"><b id="n3">3 kg voucher</b><span class="d">Three 1 kg packs</span><span class="p">UGX 41,400</span></div>
+          <div class="step">
+            <button type="button" data-k="3" data-d="-1" aria-label="One fewer 3 kg voucher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+            <input id="q3" type="number" inputmode="numeric" min="0" max="100" step="1" value="0" aria-labelledby="n3">
+            <button type="button" data-k="3" data-d="1" aria-label="One more 3 kg voucher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="total" role="status" aria-live="polite"><span id="t-l">No vouchers chosen yet</span><span id="t-r">UGX 0</span></div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-details">
+      <h2 id="h-details">Your details</h2>
+      <div class="fields">
+        <div><label for="buyer">Your name</label><input class="in" id="buyer" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+        <div><label for="phone">Your phone number</label><input class="in" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" maxlength="30" required></div>
+        <div><label for="recipient">Who is it for? <small>(optional)</small></label><input class="in" id="recipient" type="text" placeholder="Their name" maxlength="80" autocomplete="off"></div>
+        <div><label for="message">Add a short message <small>(optional)</small></label><textarea class="in" id="message" maxlength="200" rows="3" autocomplete="off"></textarea></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    </section>
+
+    <p class="err" id="err1" role="alert"></p>
+    <button class="btn b-red" id="go1" type="submit">Continue to payment</button>
+    <div class="soon" id="soon" hidden><button class="btn" type="button" disabled>Opening soon</button><p>Voucher sales open shortly. Buying 20 or more for a company? <a href="/vouchers">Request them here.</a></p></div>
+  </form>
+
+  <form id="f2" novalidate hidden autocomplete="off">
+    <h2 class="h-s" id="h-pay" tabindex="-1">Pay with Mobile Money</h2>
+    <div class="nets" id="nets" role="group" aria-label="Mobile money network"></div>
+    <div class="pay">
+      <div class="sm">Pay</div><div class="amt" id="pay-amt">UGX 0</div>
+      <div class="sm" style="margin-top:14px">Merchant code</div>
+      <div class="mc" id="pay-code">000000</div>
+      <button type="button" class="cp" id="cp">Copy</button>
+      <div class="nm">Name shown: Biyinzika Poultry International Limited</div>
+    </div>
+    <ol class="stp" id="stp"></ol>
+    <div class="fields" style="margin-top:16px">
+      <div><label for="txn">Transaction ID <small>(from the payment message you receive)</small></label><input class="in" id="txn" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="40" required></div>
+    </div>
+    <p class="err" id="err2" role="alert"></p>
+    <div class="row2"><button class="btn b-ghost" id="back" type="button">Back</button><button class="btn b-red" id="go2" type="submit">I have paid</button></div>
+    <p class="fine pin">We never ask for your PIN.</p>
+  </form>
+
+  <p class="biz" id="biz">Buying 20 or more for a company? <a href="/vouchers">Request them here</a></p>
+</main>
+
+<footer class="foot">
+  <div class="hq">
+    <span>Need help?</span>
+    <a href="tel:+256741445826"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>0741 445 826</a>
+    <a href="https://wa.me/256760628769" target="_blank" rel="noopener"><img class="wa-i" src="wa.png" alt="WhatsApp">0760 628 769</a>
+  </div>
+</footer>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+var PRICE=13800,MAXQ=100,FILE=location.protocol==="file:";
+var QS=(function(){try{return new URLSearchParams(location.search)}catch(e){return {get:function(){return null}}}})();
+var TEST=FILE||QS.get("test")==="1";
+var CFG={open:FILE,mtn:FILE?"000000":"",airtel:FILE?"111111":""},NET="mtn",ST={};
+var SRC=(function(){try{return (QS.get("utm_source")||QS.get("src")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40)||null}catch(e){return null}})();
+var SID=(function(){try{var k="feast_sid",v=sessionStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12);sessionStorage.setItem(k,v)}return v}catch(e){return null}})();
+function fmt(n){return n.toLocaleString("en-US")}
+function qty(k){var n=parseInt($("q"+k).value,10);if(isNaN(n)||n<0)n=0;if(n>MAXQ)n=MAXQ;return n}
+function calc(){var a=qty(1),b=qty(2),c=qty(3),kg=a+2*b+3*c;return {a:a,b:b,c:c,n:a+b+c,kg:kg,t:kg*PRICE}}
+function update(){var s=calc();
+  $("t-l").textContent=s.n?s.n+(s.n===1?" voucher":" vouchers")+" · "+s.kg+" kg":"No vouchers chosen yet";
+  $("t-r").textContent="UGX "+fmt(s.t)}
+function setQ(k,v){v=Math.max(0,Math.min(MAXQ,v||0));$("q"+k).value=v;update()}
+[].forEach.call(document.querySelectorAll(".step button"),function(b){
+  b.addEventListener("click",function(){var k=b.getAttribute("data-k");setQ(k,qty(k)+parseInt(b.getAttribute("data-d"),10))})});
+[1,2,3].forEach(function(k){var i=$("q"+k);
+  i.addEventListener("input",function(){var n=parseInt(i.value,10);if(!isNaN(n)&&n>MAXQ)i.value=MAXQ;update()});
+  i.addEventListener("change",function(){setQ(k,qty(k))});
+  i.addEventListener("focus",function(){try{i.select()}catch(e){}})});
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function bad(id,node,msg){var e=$(id);e.textContent=msg;[].forEach.call(document.querySelectorAll("[aria-invalid]"),function(x){x.removeAttribute("aria-invalid")});if(node){node.setAttribute("aria-invalid","true");try{node.focus()}catch(x){}}return false}
+
+/* Test banner and config */
+if(TEST){$("tb").hidden=false;document.body.className="tm"}
+function applyConfig(){
+  var closed=!CFG.open&&!TEST;$("go1").hidden=closed;$("soon").hidden=!closed;$("biz").hidden=closed;
+  if(TEST&&!CFG.mtn)CFG.mtn="000000";
+  if(!CFG.mtn&&CFG.airtel)NET="airtel"}
+if(!FILE){fetch("/api/order?config=1",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d){CFG.open=!!d.open;CFG.mtn=d.mtn||"";CFG.airtel=d.airtel||""}applyConfig()}).catch(function(){applyConfig()});
+  $("go1").hidden=!TEST;$("soon").hidden=true}
+else applyConfig();
+
+/* Steps */
+function setStep(n){
+  $("f1").hidden=n!==1;$("f2").hidden=n!==2;
+  ["p1","p2","p3"].forEach(function(id,i){$(id).className=i+1===n?"on":i+1<n?"ok":""});
+  $("p1").firstChild.textContent=n>1?"✓":"1";
+  window.scrollTo(0,0)}
+function validate1(){
+  $("err1").textContent="";var s=calc();
+  if(s.n<1)return bad("err1",$("q1"),"Choose at least one voucher.");
+  if($("buyer").value.trim().length<2)return bad("err1",$("buyer"),"Please enter your name.");
+  var digits=$("phone").value.replace(/[\s-]/g,"").replace(/^\+/,"");
+  if(!/^\d{9,15}$/.test(digits))return bad("err1",$("phone"),"Please enter a phone number we can call, 9 to 15 digits.");
+  bad("err1",null,"");return true}
+function codeFor(n){return n==="airtel"?CFG.airtel:CFG.mtn}
+function renderPay(){
+  var s=calc(),t="UGX "+fmt(s.t);ST.total=s.t;
+  var avail=["mtn","airtel"].filter(function(n){return codeFor(n)});if(avail.indexOf(NET)<0&&avail.length)NET=avail[0];
+  var N=$("nets");N.innerHTML="";avail.forEach(function(n){var b=el("button","net",n==="mtn"?"MTN MoMo":"Airtel Money");b.type="button";b.setAttribute("aria-pressed",n===NET);b.onclick=function(){NET=n;renderPay()};N.appendChild(b)});
+  N.hidden=avail.length<2;
+  var code=codeFor(NET)||"";$("pay-amt").textContent=t;$("pay-code").textContent=code;$("cp").textContent="Copy";
+  var L=$("stp");L.innerHTML="";
+  var dial=NET==="airtel"?"*185*9#":"*165*3#";
+  [["Dial ",dial],["Enter merchant code ",code],["Enter amount ",String(s.t)],["Confirm with your PIN",""]].forEach(function(p){var li=el("li","",p[0]);if(p[1])li.appendChild(el("b","",p[1]));L.appendChild(li)})}
+$("f1").addEventListener("submit",function(e){e.preventDefault();if(!validate1())return;renderPay();setStep(2);$("h-pay").focus()});
+$("back").addEventListener("click",function(){$("err2").textContent="";setStep(1)});
+$("cp").addEventListener("click",function(){var c=$("pay-code").textContent,b=$("cp");
+  function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1800)}
+  function fb(){try{var t=document.createElement("textarea");t.value=c;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);ok()}catch(x){}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(ok,fb);else fb()});
+
+function post(body){
+  if(FILE)return new Promise(function(res){setTimeout(function(){res({ok:true,token:"demo-pending"})},400)});
+  return fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){
+    return r.json().catch(function(){return {}}).then(function(j){
+      if(r.ok&&j.ok&&j.token)return j;
+      var e=new Error(j.message||"Something went wrong. Please try again.");e.api=true;throw e})})}
+$("f2").addEventListener("submit",function(e){e.preventDefault();
+  if($("go2").disabled)return;$("err2").textContent="";
+  var txn=$("txn").value.replace(/[\s-]/g,"").toUpperCase();
+  if(!/^[A-Z0-9]{6,24}$/.test(txn))return bad("err2",$("txn"),"Enter the transaction ID from your payment message, 6 to 24 letters or numbers.");
+  bad("err2",null,"");
+  var s=calc(),body={buyer:$("buyer").value.trim(),phone:$("phone").value.trim(),qty_1kg:s.a,qty_2kg:s.b,qty_3kg:s.c,network:NET,txn_id:txn,recipient:$("recipient").value.trim(),message:$("message").value.trim(),source:SRC,session:SID,website:$("website").value,test:TEST};
+  var g=$("go2");g.disabled=true;g.textContent="Sending…";
+  post(body).then(function(d){location.href=FILE?"order.html?o=demo-pending":"/order?o="+encodeURIComponent(d.token)}).catch(function(err){
+    g.disabled=false;g.textContent="I have paid";
+    $("err2").textContent=err&&err.api?err.message:"We could not send your request. Check your connection and try again."})});
+</script>
+</body>
+</html>
