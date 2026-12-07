@@ -168,6 +168,38 @@ body.tm{padding-top:36px}
 .hlp{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .hlp a{display:inline-flex;align-items:center;gap:6px;font-weight:800;padding:10px 14px;border-radius:12px;background:#F6F6FA}
 @media (min-width:600px){.vact{grid-template-columns:1fr 1fr}.vact .btn:hover{filter:brightness(1.05)}}
+
+.stk{position:relative;height:150px;margin:6px auto 18px;max-width:300px}
+.stk span{position:absolute;left:50%;top:8px;width:270px;height:127px;margin-left:-135px;border-radius:12px;background:#B00D26;box-shadow:0 10px 24px rgba(40,0,8,.18)}
+.stk .s3{transform:rotate(7deg) translate(10px,4px);background:#003399}.stk .s2{transform:rotate(-6deg) translate(-8px,3px);background:var(--yel)}
+.stk .s1{overflow:hidden;transform:rotate(-1.5deg);animation:bob 3.2s ease-in-out infinite}
+.stk .s1 img{width:100%;height:100%;object-fit:cover;display:block}
+.stk .s1:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-120%);animation:shine 2.8s ease-in-out infinite}
+.stk em{position:absolute;right:8px;bottom:8px;z-index:1;font-style:normal;font-weight:800;font-size:11.5px;background:#fff;color:var(--ink);border-radius:999px;padding:4px 10px}
+@keyframes bob{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(-1.5deg) translateY(-5px)}}
+@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.st-h.big{font-size:25px;font-weight:900;letter-spacing:-.02em;line-height:1.1;text-align:center}
+.sub.ctr{text-align:center;max-width:40ch;margin-left:auto;margin-right:auto}
+.trk{list-style:none;display:flex;margin:22px 0 20px;padding:0}
+.trk li{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:11.5px;font-weight:800;color:var(--mute)}
+.trk li:before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:4px;border-radius:2px;background:var(--line)}
+.trk li:first-child:before{display:none}
+.trk li.now:before{background:linear-gradient(90deg,#1E9E5A,var(--red))}
+.trk i{position:relative;z-index:1;display:grid;place-items:center;flex:none;box-sizing:border-box;width:34px;height:34px;margin:0 0 7px;line-height:1;border-radius:50%;background:#fff;border:3px solid var(--line);font-style:normal;font-weight:900;font-size:13px;color:var(--mute)}
+.trk i svg{width:16px;height:16px}
+.trk .done{color:#14804A}.trk .done i{background:#1E9E5A;border-color:#1E9E5A;color:#fff}
+.trk .now{color:var(--red)}.trk .now i{border-color:var(--red);color:var(--red);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,16,46,.45)}100%{box-shadow:0 0 0 14px rgba(200,16,46,0)}}
+.tkt{border:2px dashed #D9D9E3;border-radius:18px;padding:16px;margin:0 0 14px;background:#FAFAFD}
+.tk-t{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.tk-l{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tk-n{display:block;font-size:19px;font-weight:900;letter-spacing:-.01em;line-height:1.15;margin-top:2px}
+.tk-f{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin-top:2px}
+.tk-r{text-align:right;flex:none}.tk-a{display:block;font-size:19px;font-weight:900;color:var(--blue);margin-top:2px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.chp{background:var(--yel);color:var(--blue);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}.chp b{font-weight:900}
+.tk-m{margin-top:12px;font-size:13.5px;font-weight:600;font-style:italic;color:#44444E;line-height:1.45}
+.keep{font-size:12.5px;font-weight:600;color:var(--mute);text-align:center;margin:0 0 12px;line-height:1.45}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dots i{opacity:.7;transform:none}}
 </style>
 </head>
@@ -259,11 +291,22 @@ function testBanner(d,out){if(d&&d.is_test)out.push(el("div","tb2","Test order")
 function summary(d){var s=el("div","sumo");s.appendChild(el("b","",d.buyer||""));s.appendChild(el("div","",mix(d)));var t=el("span","tt","UGX "+fmt(d.total_ugx));s.appendChild(t);if(d.recipient)s.appendChild(el("div","","For: "+d.recipient));return s}
 function helpRow(){var r=el("div","hlp"),a=el("a","","Call 0741 445 826");a.href="tel:+256741445826";var w=el("a","","WhatsApp 0760 628 769");w.href="https://wa.me/256760628769";w.target="_blank";w.rel="noopener";r.appendChild(a);r.appendChild(w);return r}
 
+function poss(n){n=(n||"").split(" ")[0];return n?n+(/s$/i.test(n)?"’":"’s"):""}
+function chips(d){var w=el("div","chips");[[1,d.qty_1kg],[2,d.qty_2kg],[3,d.qty_3kg]].forEach(function(x){if(x[1]){var c=el("span","chp");c.appendChild(el("b","",x[0]+" kg"));c.appendChild(document.createTextNode(" × "+x[1]));w.appendChild(c)}});return w}
+function ticket(d){var s=el("div","tkt"),top=el("div","tk-t");
+  var l=el("div");l.appendChild(el("span","tk-l",d.recipient?"A gift for":"Ordered by"));l.appendChild(el("b","tk-n",d.recipient||d.buyer||""));if(d.recipient)l.appendChild(el("span","tk-f","from "+(d.buyer||"")));top.appendChild(l);
+  var r=el("div","tk-r");r.appendChild(el("span","tk-l","Paid"));r.appendChild(el("b","tk-a","UGX "+fmt(d.total_ugx)));top.appendChild(r);s.appendChild(top);
+  s.appendChild(chips(d));if(d.message){s.appendChild(el("p","tk-m","“"+d.message+"”"))}return s}
+function track(){var w=el("ol","trk");[["Paid","done"],["Confirming","now"],["Vouchers ready",""]].forEach(function(x,i){var li=el("li",x[1]),dot=el("i");if(x[1]==="done")dot.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';else dot.textContent=i+1;li.appendChild(dot);li.appendChild(el("span","",x[0]));w.appendChild(li)});w.setAttribute("aria-label","Step 2 of 3: confirming your payment");return w}
 function viewPending(d,first){
-  var n=[];testBanner(d,n);n.push(head("We are confirming your payment"));
-  n.push(el("p","sub","This usually takes under an hour between 8am and 8pm. Keep this page: your vouchers will appear here."));
-  var dots=el("div","dots");dots.setAttribute("role","img");dots.setAttribute("aria-label","Waiting for confirmation");dots.appendChild(el("i"));dots.appendChild(el("i"));dots.appendChild(el("i"));n.push(dots);
-  n.push(summary(d));
+  var n=[];testBanner(d,n);
+  var total=(d.qty_1kg||0)+(d.qty_2kg||0)+(d.qty_3kg||0);
+  var st=el("div","stk");st.setAttribute("aria-hidden","true");if(total>2)st.appendChild(el("span","s3"));if(total>1)st.appendChild(el("span","s2"));
+  var c=el("span","s1"),im=el("img");im.src="voucher-front.jpg";im.alt="";c.appendChild(im);c.appendChild(el("em","",total+(total===1?" voucher":" vouchers")));st.appendChild(c);n.push(st);
+  var h=head((d.recipient?poss(d.recipient)+" Feast":"Your Feast")+" is almost ready");h.className="st-h big";n.push(h);
+  n.push(el("p","sub ctr","We are confirming your payment. This usually takes under an hour between 8am and 8pm."));
+  n.push(track());n.push(ticket(d));
+  n.push(el("p","keep","Keep this page open or save the link. Your vouchers appear here by themselves."));
   var b=el("button","btn b-ghost","Copy link to this page");b.type="button";
   b.onclick=function(){var u=location.href;function ok(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link to this page"},1800)}
     function fb(){try{var t=document.createElement("textarea");t.value=u;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);ok()}catch(e){}}
@@ -278,7 +321,7 @@ function viewError(){var b=el("button","btn b-red","Try again");b.type="button";
 function loader(){var d=el("div","dots");d.appendChild(el("i"));d.appendChild(el("i"));d.appendChild(el("i"));return d}
 
 function viewConfirmed(d,first){
-  var n=[];testBanner(d,n);n.push(head("Your vouchers are ready"));
+  var n=[];testBanner(d,n);n.push(head(d.recipient?poss(d.recipient)+" Feast is ready":"Your vouchers are ready"));
   n.push(el("p","sub","Download each voucher and send it to the person you are gifting. They show it at any Pearl Chicken shop."));
   var list=d.vouchers||[],all=null;
   if(list.length>1){all=el("button","btn b-red sec-btn","Download all");all.type="button";all.onclick=function(){var i=0;(function nx(){if(i>=list.length)return;download(list[i].code);i++;setTimeout(nx,300)})()};all.disabled=true;n.push(all)}

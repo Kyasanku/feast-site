@@ -192,6 +192,23 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
 .cpb{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-left:4px;color:var(--mute)}
 .cpb:hover{background:#EEEEF3;color:var(--ink)}.cpb svg{width:15px;height:15px}
 .tg{display:inline-block;border-radius:99px;padding:2px 8px;font-size:10.5px;font-weight:800;background:var(--yel);color:#5C4500;margin-left:6px;vertical-align:2px}
+.olist{display:grid;gap:12px;margin-top:6px}
+.oc{display:grid;grid-template-columns:minmax(200px,1.25fr) minmax(150px,.9fr) minmax(230px,1.2fr) minmax(170px,auto);gap:18px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff}
+.oc-pending{border-color:#F3D98A;background:#FFFDF5}
+.oc-n{font-weight:800;font-size:16px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.oc-m{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--mute);margin-top:3px}.oc-m a{font-weight:700}
+.oc-g{font-size:13px;font-weight:600;color:var(--mute);margin-top:6px}.oc-g b{color:var(--ink);font-weight:800}
+.oc-q{font-size:12.5px;font-style:italic;font-weight:600;color:var(--mute);margin-top:2px}
+.oc-l{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.oc-ch{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.oc-c{background:#FFF1B8;color:#5A4500;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;white-space:nowrap}.oc-c b{font-weight:900}
+.oc-p{background:#F4F5FA;border-radius:12px;padding:11px 13px}.oc-pending .oc-p{background:#fff;border:1.5px solid #F3D98A}
+.oc-a{font-size:20px;font-weight:900;color:var(--blue);letter-spacing:-.01em;margin-top:2px}
+.oc-t{display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap}
+.net{font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:3px 7px}.net-m{background:#FFCC00;color:#18181C}.net-a{background:#E4002B;color:#fff}
+.oc-x{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}.oc-x .mu{max-width:240px}.oc-x .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:1100px){.oc{grid-template-columns:1fr 1fr}.oc-x{align-items:flex-start;text-align:left}.oc-x .acts{justify-content:flex-start}}
+@media (max-width:640px){.oc{grid-template-columns:1fr}}
 .ob td{vertical-align:top}.ob .acts{display:flex;gap:6px;flex-wrap:wrap}
 .cbox{background:var(--bg);border-radius:12px;padding:14px;margin-top:10px;font-weight:700;line-height:1.6}
 .cbox .tx{font-size:24px;display:block;letter-spacing:.06em}
@@ -320,10 +337,10 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
     <section id="v-orders" hidden>
       <div class="head"><div><h1>Orders</h1><p class="sub" id="o-sum"></p></div>
         <div class="head-r"><button class="btn ghost sm" id="o-refresh" type="button">Refresh</button><button class="btn sm" id="o-csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div></div>
-      <div class="card" style="padding:14px 20px 8px">
+      <div class="card" style="padding:14px 20px 16px">
         <div class="tools"><input class="in" id="oq" type="search" placeholder="Search name, phone or transaction ID" aria-label="Search orders">
           <div class="chips" id="o-filters"><button class="chip" data-f="pending" aria-pressed="true">Waiting</button><button class="chip" data-f="confirmed" aria-pressed="false">Confirmed</button><button class="chip" data-f="rejected" aria-pressed="false">Rejected</button><button class="chip" data-f="all" aria-pressed="false">All</button></div></div>
-        <div class="tscroll tall"><table class="vt tight ob" style="min-width:980px"><thead><tr><th>Received</th><th>Buyer</th><th>Vouchers</th><th class="num">Total</th><th>Network</th><th>Transaction ID</th><th>Status</th><th>Actions</th></tr></thead><tbody id="o-rows"></tbody></table></div>
+        <div class="olist" id="o-rows"></div>
       </div>
     </section>
 
@@ -595,20 +612,23 @@ function waLink(o){var d=(o.phone||"").replace(/\D/g,"");if(/^0\d{9}$/.test(d))d
 function copyBtn(text,label){var b=el("button","cpb");b.type="button";b.setAttribute("aria-label",label);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
   b.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(function(){toast("Copied "+text)}).catch(function(){prompt("Copy this",text)})};return b}
 function renderOrders(){ocount();var T=$("o-rows");T.innerHTML="";var list=oshown();
-  list.forEach(function(o){var tr=el("tr");tr.appendChild(el("td","nw",vwhen(o.created_at)));
-    var by=el("td"),nm=el("div","shop-n",o.buyer||"");nm.style.whiteSpace="normal";if(o.is_test)nm.appendChild(el("span","tg","Test"));by.appendChild(nm);
-    var a=el("a","nw",o.phone||"");a.href="tel:"+vtel(o.phone);a.style.display="block";by.appendChild(a);if(o.recipient)by.appendChild(el("span","mu","For: "+o.recipient));tr.appendChild(by);
-    var vx=el("td");vmix(o).split(" · ").forEach(function(x,i,ar){var sp=el("span","nw",x+(i<ar.length-1?" · ":""));sp.style.display="inline-block";vx.appendChild(sp)});tr.appendChild(vx);
-    tr.appendChild(el("td","num nw","UGX "+ugx(o.total_ugx)));tr.appendChild(el("td","nw",onet(o.network)));
-    var tx=el("td","nw");tx.appendChild(el("span","tx",o.txn_id||""));tx.appendChild(copyBtn(o.txn_id||"","Copy transaction ID"));tr.appendChild(tx);
-    var st=el("td"),pill=el("span","st "+(o.status==="pending"?"st-called":o.status==="confirmed"?"st-confirmed":"st-new"),OL[o.status]||o.status);st.appendChild(pill);
-    if(o.status==="confirmed"&&o.decided_by)st.appendChild(el("span","mu","by "+o.decided_by+(o.decided_at?" · "+vwhen(o.decided_at):"")));
-    if(o.status==="rejected"&&o.reject_reason)st.appendChild(el("span","mu",o.reject_reason));tr.appendChild(st);
-    var ac=el("td"),w=el("div","acts");
-    if(o.status==="pending"){var c=el("button","btn sm","Confirm");c.type="button";c.onclick=function(){openConfirm(o)};var r=el("button","btn ghost sm","Reject");r.type="button";r.onclick=function(){openReject(o)};w.appendChild(c);w.appendChild(r)}
+  list.forEach(function(o){var c=el("article","oc oc-"+o.status);
+    var who=el("div","oc-who"),nm=el("div","oc-n",o.buyer||"");if(o.is_test)nm.appendChild(el("span","tg","Test"));who.appendChild(nm);
+    var meta=el("div","oc-m"),a=el("a","",o.phone||"");a.href="tel:"+vtel(o.phone);meta.appendChild(a);meta.appendChild(el("span","",vwhen(o.created_at)));who.appendChild(meta);
+    if(o.recipient){var g=el("div","oc-g");g.appendChild(el("span","","Gift for "));g.appendChild(el("b","",o.recipient));who.appendChild(g)}
+    if(o.message)who.appendChild(el("div","oc-q","“"+o.message+"”"));c.appendChild(who);
+    var vx=el("div","oc-v"),n=nvouch(o),kg=(+o.qty_1kg||0)+2*(+o.qty_2kg||0)+3*(+o.qty_3kg||0);vx.appendChild(el("div","oc-l",n+(n===1?" voucher":" vouchers")+" · "+kg+" kg"));
+    var ch=el("div","oc-ch");[[1,o.qty_1kg],[2,o.qty_2kg],[3,o.qty_3kg]].forEach(function(x){if(+x[1]){var s=el("span","oc-c");s.appendChild(el("b","",x[0]+" kg"));s.appendChild(document.createTextNode(" × "+x[1]));ch.appendChild(s)}});vx.appendChild(ch);c.appendChild(vx);
+    var pay=el("div","oc-p");pay.appendChild(el("div","oc-l",o.status==="pending"?"Check on the statement":"Payment"));pay.appendChild(el("div","oc-a","UGX "+ugx(o.total_ugx)));
+    var tx=el("div","oc-t");tx.appendChild(el("span","net net-"+(o.network==="airtel"?"a":"m"),onet(o.network)));tx.appendChild(el("span","tx",o.txn_id||""));tx.appendChild(copyBtn(o.txn_id||"","Copy transaction ID"));pay.appendChild(tx);c.appendChild(pay);
+    var ac=el("div","oc-x"),pill=el("span","st "+(o.status==="pending"?"st-called":o.status==="confirmed"?"st-confirmed":"st-new"),OL[o.status]||o.status);ac.appendChild(pill);
+    if(o.status==="confirmed"&&o.decided_by)ac.appendChild(el("span","mu","by "+o.decided_by+(o.decided_at?" · "+vwhen(o.decided_at):"")));
+    if(o.status==="rejected"&&o.reject_reason)ac.appendChild(el("span","mu",o.reject_reason));
+    var w=el("div","acts");
+    if(o.status==="pending"){var cf=el("button","btn sm","Confirm payment");cf.type="button";cf.onclick=function(){openConfirm(o)};var r=el("button","btn ghost sm","Reject");r.type="button";r.onclick=function(){openReject(o)};w.appendChild(cf);w.appendChild(r)}
     else if(o.status==="confirmed"){var wa=el("a","btn sm","Send on WhatsApp");wa.href=waLink(o);wa.target="_blank";wa.rel="noopener";wa.style.color="#fff";var op=el("a","btn ghost sm","Open");op.href="/order?o="+o.token;op.target="_blank";op.rel="noopener";w.appendChild(wa);w.appendChild(op)}
-    ac.appendChild(w);tr.appendChild(ac);T.appendChild(tr)});
-  if(!list.length){var t0=el("tr"),d0=el("td","empty",OR.length?"No orders here.":"No orders yet.");d0.colSpan=8;t0.appendChild(d0);T.appendChild(t0)}}
+    if(w.childNodes.length)ac.appendChild(w);c.appendChild(ac);T.appendChild(c)});
+  if(!list.length)T.appendChild(el("div","empty",OR.length?"No orders here.":"No orders yet. They appear here as soon as someone pays and submits a transaction ID."))}
 $("oq").oninput=renderOrders;
 $("o-refresh").onclick=function(){loadOrders()};
 [].forEach.call(document.querySelectorAll("#o-filters .chip"),function(b){b.onclick=function(){OF=b.dataset.f;[].forEach.call(document.querySelectorAll("#o-filters .chip"),function(x){x.setAttribute("aria-pressed",x===b)});renderOrders()}});
