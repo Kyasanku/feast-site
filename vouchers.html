@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff vouchers · Pearl Chicken</title>
+<meta name="description" content="Treat your team to the Feast. Request Pearl Chicken staff vouchers for your company and we will call you back within 24 hours.">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C8102E;--red-d:#9E0B22;--blue:#003399;--yel:#FFCC00;--ink:#18181C;--mute:#6A6A75;--line:#E9E9EF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#fff;-webkit-text-size-adjust:100%}
+body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.35;background:#fff;min-height:100vh;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(0,51,153,.55);outline-offset:2px}
+.band button:focus-visible,.band a:focus-visible{outline-color:rgba(255,204,0,.9)}
+
+/* Red header band */
+.band{background:var(--red);color:#fff;padding:14px 16px 52px}
+.band-in{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{height:84px;width:auto;display:block}
+.endorse{text-align:right;font-size:9.5px;font-weight:700;letter-spacing:.02em;line-height:1}
+.endorse img{display:block;height:34px;width:auto;margin:3px 0 0 auto}
+.copy{margin-top:18px;text-align:center}
+.kicker{font-weight:700;font-size:14px;letter-spacing:.02em}
+h1{font-weight:900;font-size:clamp(34px,10vw,46px);line-height:.98;letter-spacing:-.025em;margin-top:4px}
+h1 span{display:block;color:var(--yel);font-weight:900}
+.lead{font-weight:600;font-size:14.5px;line-height:1.45;margin:14px auto 0;max-width:46ch;color:rgba(255,255,255,.95)}
+
+/* Card */
+.card{position:relative;max-width:560px;margin:-26px auto 0;background:#fff;border-radius:26px 26px 0 0;padding:24px 18px 8px}
+h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sec+.sec{margin-top:26px}
+.items{display:grid;gap:9px;margin-top:12px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#F6F6FA;border-radius:14px;padding:10px 10px 10px 13px}
+.item .t{min-width:0}
+.item b{display:block;font-size:15px;font-weight:800}
+.item .d{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:1px}
+.item .p{display:block;font-size:13px;font-weight:800;color:var(--blue);margin-top:3px;white-space:nowrap}
+.step{display:flex;align-items:center;gap:4px;flex:none}
+.step button{width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.6px var(--line);display:grid;place-items:center;color:var(--blue);transition:transform .12s}
+.step button:active{transform:scale(.94)}
+.step button svg{width:18px;height:18px}
+.step input{width:56px;height:44px;border:1.6px solid var(--line);border-radius:12px;text-align:center;font-weight:800;font-size:16px;background:#fff;-moz-appearance:textfield;appearance:textfield;padding:0 2px}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step input:focus{outline:0;border-color:var(--blue)}
+.total{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--yel);color:var(--blue);border-radius:14px;padding:13px 14px;margin-top:10px;font-weight:800;font-size:14.5px}
+.total #t-r{font-size:17px;font-weight:900;white-space:nowrap}
+.fields{display:grid;gap:13px;margin-top:12px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:5px}
+label small{font-weight:600}
+.in{width:100%;min-height:48px;border:1.6px solid var(--line);border-radius:13px;padding:11px 13px;font-size:16px;font-weight:600;color:var(--ink);background:#FAFAFC}
+.in:focus{outline:0;border-color:var(--blue);background:#fff}
+.in[aria-invalid=true]{border-color:var(--red)}
+textarea.in{min-height:92px;resize:vertical;line-height:1.4}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.err{color:var(--red-d);font-weight:700;font-size:13.5px;text-align:center;margin-top:18px;min-height:0}
+.err:empty{display:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border-radius:14px;font-weight:800;font-size:16px;padding:10px 14px;transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.65;cursor:default}
+.b-red{background:var(--red);color:#fff}
+.b-blue{background:var(--blue);color:#fff}
+#go{margin-top:16px}
+.fine{font-size:12.5px;font-weight:600;color:var(--mute);text-align:center;margin-top:12px;line-height:1.45}
+.done{padding:10px 0 18px;text-align:center}
+.done .tick{width:56px;height:56px;border-radius:50%;background:#E6F6EC;color:#0A7A3C;display:grid;place-items:center;margin:4px auto 14px}
+.done .tick svg{width:28px;height:28px}
+.done h2{font-size:26px;font-weight:900;letter-spacing:-.02em}
+.done h2:focus{outline:0}
+.done p{font-weight:600;font-size:15px;line-height:1.5;margin-top:10px}
+.sum{background:#F6F6FA;border-radius:14px;padding:13px 14px;margin:18px 0 20px;font-size:13.5px;font-weight:700;color:var(--blue);line-height:1.5}
+.sum b{display:block;color:var(--ink);font-weight:800}
+a.btn{text-align:center}
+
+/* Footer */
+.foot{max-width:560px;margin:0 auto;padding:12px 18px calc(28px + env(safe-area-inset-bottom,0px))}
+.hq{display:flex;align-items:center;justify-content:center;gap:6px 12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.hq a{color:var(--ink);font-weight:800;display:inline-flex;align-items:center;gap:5px;padding:6px 2px}
+.hq svg{width:14px;height:14px}
+.wa-i{width:16px;height:16px;display:block;flex:none}
+
+@media (min-width:600px){
+  body{background:#F4F4F8}
+  .band{padding:26px 28px 96px}
+  .logo{height:120px}
+  .endorse{font-size:12px}
+  .endorse img{height:52px;margin-top:5px}
+  .copy{margin-top:22px;text-align:left}
+  .kicker{font-size:16px}
+  h1{font-size:56px}
+  .lead{margin-left:0;font-size:16px}
+  .card{margin:-60px auto 0;border-radius:26px;padding:32px 30px 14px;box-shadow:0 24px 60px rgba(40,0,8,.16)}
+  .item{padding:12px 12px 12px 16px}
+  .btn:hover{filter:brightness(1.07)}
+  .step button:hover{box-shadow:inset 0 0 0 1.6px var(--blue)}
+  .foot{padding-top:20px}
+  .hq{border-top:0}
+}
+@media (max-width:359px){.item{flex-wrap:wrap}.step{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="band-in">
+    <div class="top">
+      <a href="/" aria-label="Pearl Chicken, home"><img class="logo" src="logo.png" alt="Pearl Chicken"></a>
+      <div class="endorse">A product of:<img src="bpul.png" alt="Biyinzika Poultry Uganda Limited"></div>
+    </div>
+    <div class="copy">
+      <div class="kicker">This December</div>
+      <h1>Treat your team <span>to the Feast.</span></h1>
+      <p class="lead">Pearl Chicken staff vouchers. Each voucher is redeemed for 1 kg packs of mixed chicken portions at a Pearl Chicken shop.</p>
+    </div>
+  </div>
+</header>
+
+<main class="card" id="card">
+  <form id="form" novalidate autocomplete="on">
+    <section class="sec" aria-labelledby="h-choose">
+      <h2 id="h-choose">Choose your vouchers</h2>
+      <div class="items">
+        <div class="item">
+          <div class="t"><b id="n1">1 kg voucher</b><span class="d">One 1 kg pack</span><span class="p">UGX 13,800</span></div>
+          <div class="step">
+            <button type="button" data-k="1" data-d="-1" aria-label="One fewer 1 kg voucher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+            <input id="q1" type="number" inputmode="numeric" min="0" max="5000" step="1" value="0" aria-labelledby="n1">
+            <button type="button" data-k="1" data-d="1" aria-label="One more 1 kg voucher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </div>
+        <div class="item">
+          <div class="t"><b id="n2">2 kg voucher</b><span class="d">Two 1 kg packs</span><span class="p">UGX 27,600</span></div>
+          <div class="step">
+            <button type="button" data-k="2" data-d="-1" aria-label="One fewer 2 kg voucher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+            <input id="q2" type="number" inputmode="numeric" min="0" max="5000" step="1" value="0" aria-labelledby="n2">
+            <button type="button" data-k="2" data-d="1" aria-label="One more 2 kg voucher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </div>
+        <div class="item">
+          <div class="t"><b id="n3">3 kg voucher</b><span class="d">Three 1 kg packs</span><span class="p">UGX 41,400</span></div>
+          <div class="step">
+            <button type="button" data-k="3" data-d="-1" aria-label="One fewer 3 kg voucher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+            <input id="q3" type="number" inputmode="numeric" min="0" max="5000" step="1" value="0" aria-labelledby="n3">
+            <button type="button" data-k="3" data-d="1" aria-label="One more 3 kg voucher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="total" role="status" aria-live="polite"><span id="t-l">No vouchers chosen yet</span><span id="t-r">UGX 0</span></div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-details">
+      <h2 id="h-details">Your details</h2>
+      <div class="fields">
+        <div><label for="company">Company name</label><input class="in" id="company" name="company" type="text" autocomplete="organization" maxlength="120" required></div>
+        <div><label for="contact">Your name</label><input class="in" id="contact" name="contact" type="text" autocomplete="name" maxlength="100" required></div>
+        <div><label for="phone">Phone number</label><input class="in" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" maxlength="30" required></div>
+        <div><label for="email">Email <small>(optional)</small></label><input class="in" id="email" name="email" type="email" autocomplete="email" maxlength="160"></div>
+        <div><label for="needed">When do you need them? <small>(optional)</small></label><input class="in" id="needed" name="needed" type="date"></div>
+        <div><label for="note">Anything we should know? <small>(optional)</small></label><textarea class="in" id="note" name="note" maxlength="500" rows="3"></textarea></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    </section>
+
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn b-red" id="go" type="submit">Request vouchers</button>
+    <p class="fine">We will call you back within 24 hours to confirm your order. Nothing is paid on this page.</p>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2 id="done-h" tabindex="-1">Request received</h2>
+    <p id="done-p"></p>
+    <div class="sum" id="done-s"></div>
+    <a class="btn b-blue" href="/">Find a Pearl Chicken shop</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="hq">
+    <span>Need help?</span>
+    <a href="tel:+256741445826"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>0741 445 826</a>
+    <a href="https://wa.me/256760628769" target="_blank" rel="noopener"><img class="wa-i" src="wa.png" alt="WhatsApp">0760 628 769</a>
+  </div>
+</footer>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+var PRICE=13800,MAXQ=5000;
+var SRC=(function(){try{var q=new URLSearchParams(location.search);return (q.get("utm_source")||q.get("src")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40)||null}catch(e){return null}})();
+var SID=(function(){try{var k="feast_sid",v=sessionStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12);sessionStorage.setItem(k,v)}return v}catch(e){return null}})();
+function fmt(n){return n.toLocaleString("en-US")}
+function qty(k){var n=parseInt($("q"+k).value,10);if(isNaN(n)||n<0)n=0;if(n>MAXQ)n=MAXQ;return n}
+function calc(){var a=qty(1),b=qty(2),c=qty(3),kg=a+2*b+3*c;return {a:a,b:b,c:c,n:a+b+c,kg:kg,t:kg*PRICE}}
+function update(){var s=calc();
+  $("t-l").textContent=s.n?s.n+(s.n===1?" voucher":" vouchers")+" · "+s.kg+" kg":"No vouchers chosen yet";
+  $("t-r").textContent="UGX "+fmt(s.t)}
+function setQ(k,v){v=Math.max(0,Math.min(MAXQ,v||0));$("q"+k).value=v;update()}
+[].forEach.call(document.querySelectorAll(".step button"),function(b){
+  b.addEventListener("click",function(){var k=b.getAttribute("data-k");setQ(k,qty(k)+parseInt(b.getAttribute("data-d"),10))})});
+[1,2,3].forEach(function(k){var i=$("q"+k);
+  i.addEventListener("input",function(){var n=parseInt(i.value,10);if(!isNaN(n)&&n>MAXQ)i.value=MAXQ;update()});
+  i.addEventListener("change",function(){setQ(k,qty(k))});
+  i.addEventListener("focus",function(){try{i.select()}catch(e){}})});
+
+/* Earliest date = today (local) */
+(function(){var d=new Date(),p=function(n){return (n<10?"0":"")+n};$("needed").min=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())})();
+
+function bad(el,msg){var e=$("err");e.textContent=msg;[].forEach.call(document.querySelectorAll("[aria-invalid]"),function(x){x.removeAttribute("aria-invalid")});if(el){el.setAttribute("aria-invalid","true");try{el.focus()}catch(x){}}return false}
+function validate(){
+  var s=calc();$("err").textContent="";
+  if(s.n<1)return bad($("q1"),"Choose at least one voucher.");
+  if($("company").value.trim().length<2)return bad($("company"),"Please enter your company name.");
+  if($("contact").value.trim().length<2)return bad($("contact"),"Please enter your name.");
+  var digits=$("phone").value.replace(/[\s-]/g,"").replace(/^\+/,"");
+  if(!/^\d{9,15}$/.test(digits))return bad($("phone"),"Please enter a phone number we can call, 9 to 15 digits.");
+  var em=$("email").value.trim();
+  if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return bad($("email"),"That email does not look right. Check it or leave it empty.");
+  bad(null,"");return true}
+
+function post(body){
+  if(location.protocol==="file:")return new Promise(function(res){setTimeout(function(){res({ok:true})},400)});
+  return fetch("/api/vouchers",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){
+    return r.json().catch(function(){return {}}).then(function(j){
+      if(r.ok&&j.ok)return j;
+      var e=new Error(j.message||"Something went wrong. Please try again.");e.api=true;throw e})})}
+
+function success(s,contact,phone){
+  var parts=[];if(s.a)parts.push("1 kg × "+s.a);if(s.b)parts.push("2 kg × "+s.b);if(s.c)parts.push("3 kg × "+s.c);
+  $("done-p").textContent="Thank you, "+contact+". We will call you on "+phone+" within 24 hours to confirm your order.";
+  var sm=$("done-s");sm.textContent="";var b=document.createElement("b");b.textContent=s.n+(s.n===1?" voucher":" vouchers")+" · "+s.kg+" kg · UGX "+fmt(s.t);sm.appendChild(b);sm.appendChild(document.createTextNode(parts.join(" · ")));
+  $("form").hidden=true;$("done").hidden=false;
+  window.scrollTo(0,0);$("done-h").focus()}
+
+$("form").addEventListener("submit",function(e){e.preventDefault();
+  if($("go").disabled||!validate())return;
+  var s=calc(),contact=$("contact").value.trim(),phone=$("phone").value.trim();
+  var body={company:$("company").value.trim(),contact:contact,phone:phone,email:$("email").value.trim(),qty_1kg:s.a,qty_2kg:s.b,qty_3kg:s.c,needed_by:$("needed").value||null,note:$("note").value.trim(),source:SRC,session:SID,website:$("website").value};
+  var go=$("go");go.disabled=true;go.textContent="Sending…";
+  post(body).then(function(){success(s,contact,phone)}).catch(function(err){
+    go.disabled=false;go.textContent="Request vouchers";
+    $("err").textContent=err&&err.api?err.message:"We could not send your request. Check your connection and try again."})});
+</script>
+</body>
+</html>
