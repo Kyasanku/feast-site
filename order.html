@@ -200,7 +200,21 @@ body.tm{padding-top:36px}
 .chp{background:var(--yel);color:var(--blue);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}.chp b{font-weight:900}
 .tk-m{margin-top:12px;font-size:13.5px;font-weight:600;font-style:italic;color:#44444E;line-height:1.45}
 .keep{font-size:12.5px;font-weight:600;color:var(--mute);text-align:center;margin:0 0 12px;line-height:1.45}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dots i{opacity:.7;transform:none}}
+.vsk{width:100%;aspect-ratio:1600/1510;border-radius:12px;background:linear-gradient(100deg,#F1F1F6 30%,#FAFAFD 50%,#F1F1F6 70%);background-size:220% 100%;animation:shim 1.4s linear infinite;display:grid;place-items:center;color:var(--mute);font-weight:700;font-size:13px}
+@keyframes shim{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.vbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;margin:14px -18px 0;padding:10px 18px;border-bottom:1px solid var(--line);box-shadow:0 8px 14px -12px rgba(24,24,28,.35)}
+body.tm .vbar{top:36px}
+.vbar b{font-size:15px;font-weight:900;white-space:nowrap}
+.vbar .vbg{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.vbar .btn{width:auto;min-height:42px;font-size:14px;padding:0 15px;margin:0;border-radius:12px;white-space:nowrap}
+.vbar+.vb{border-top:0;padding-top:0;margin-top:16px}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 18px;margin-top:18px}
+.vgrid .vb{margin:0;padding:0;border:0;min-width:0}
+.vt2{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-top:9px}
+.vt2 .vcode{font-size:15px}.vt2 .tag{margin-left:0}
+.vgrid .vact .btn{min-height:46px;font-size:14px}
+@media (min-width:600px){.vbar{margin:14px -30px 0;padding:10px 30px}.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#card.wide{max-width:900px}body:has(#card.wide) .band-in{max-width:900px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dots i{opacity:.7;transform:none}.vsk{animation:none}}
 </style>
 </head>
 <body>
@@ -239,6 +253,8 @@ var DEMO_V=[{code:"PC1-7K4M9Q",kg:1,redeemed:false},{code:"PC2-ABCDEF",kg:2,rede
 function demoOrder(){
   var base={found:true,created_at:new Date().toISOString(),buyer:"Grace Atim",qty_1kg:1,qty_2kg:1,qty_3kg:1,total_ugx:6*PRICE,recipient:"Mum",message:"Happy Christmas",is_test:true,reject_reason:null,vouchers:[]};
   if(TOKEN==="demo-pending"){if(Date.now()-T0>6000){base.status="confirmed";base.vouchers=DEMO_V}else base.status="pending";return base}
+  if(TOKEN==="demo-many"){var kgs=[1,2,3,1,1,2,3,2,1,3,1,2],AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",st=777,vs=kgs.map(function(k,i){var c="";for(var j=0;j<6;j++){st=(st*1103515245+12345)%2147483648;c+=AL.charAt(Math.floor(st/65536)%32)}return {code:"PC"+k+"-"+c,kg:k,redeemed:i===3||i===8}});
+    base.status="confirmed";base.vouchers=vs;base.qty_1kg=5;base.qty_2kg=4;base.qty_3kg=3;base.total_ugx=22*PRICE;return base}
   if(TOKEN==="demo-confirmed"){base.status="confirmed";base.vouchers=DEMO_V;return base}
   if(TOKEN==="demo-rejected"){base.status="rejected";base.qty_1kg=0;base.qty_2kg=1;base.qty_3kg=0;base.total_ugx=2*PRICE;base.reject_reason="The amount received was UGX 13,800, not UGX 27,600.";return base}
   return null}
@@ -251,15 +267,17 @@ function load(){
     return r.json().then(function(d){return d&&d.found?{state:"ok",d:d}:{state:"missing"}})}).catch(function(){return {state:"error"}})}
 
 /* ---------- Voucher image ---------- */
-var IMG={},BLOBS={};
+var IMG={},BLOBS={},BASE=null,FONTP=null,JPG="image/jpeg";
 function loadImg(src){if(IMG[src])return IMG[src];IMG[src]=new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){rej(new Error("image"))};i.src=src});return IMG[src]}
-function fonts(){var f=document.fonts;if(!f||!f.load)return Promise.resolve();
-  return Promise.all(["500 128px Montserrat","900 128px Montserrat","800 26px Montserrat"].map(function(x){return f.load(x,"UGX 0123456789 PC-")})).catch(function(){})}
+function fonts(){if(FONTP)return FONTP;var f=document.fonts;if(!f||!f.load)return FONTP=Promise.resolve();
+  return FONTP=Promise.all(["500 128px Montserrat","900 128px Montserrat","800 26px Montserrat"].map(function(x){return f.load(x,"UGX 0123456789 PC-")})).catch(function(){})}
+/* the two base pictures and the fonts are loaded once and shared by every voucher */
+function base(){return BASE||(BASE=Promise.all([loadImg("voucher-front.jpg"),loadImg("voucher-back.jpg"),fonts()]))}
 function spaced(ctx,text,cx,cy,gap){var w=0,i,ws=[];for(i=0;i<text.length;i++){ws.push(ctx.measureText(text[i]).width);w+=ws[i]}w+=gap*(text.length-1);var x=cx-w/2;
   for(i=0;i<text.length;i++){ctx.fillText(text[i],x,cy);x+=ws[i]+gap}return w}
 function spacedW(ctx,text,gap){var w=0;for(var i=0;i<text.length;i++)w+=ctx.measureText(text[i]).width;return w+gap*(text.length-1)}
 function drawVoucher(code,kg){
-  return Promise.all([loadImg("voucher-front.jpg"),loadImg("voucher-back.jpg"),fonts()]).then(function(a){
+  return base().then(function(a){
     var c=document.createElement("canvas");c.width=1600;c.height=1510;var x=c.getContext("2d");
     x.drawImage(a[0],0,0,1600,755);x.drawImage(a[1],0,755,1600,755);
     var OY=755;x.textBaseline="middle";x.textAlign="left";x.fillStyle="#C6001E";
@@ -277,11 +295,15 @@ function drawVoucher(code,kg){
     while(spacedW(x,code,gap)>540&&cs>40){cs-=2;x.font="900 "+cs+"px Montserrat, sans-serif"}
     x.fillStyle="#18181C";spaced(x,code,0,18,gap);
     x.restore();
-    return new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej(new Error("blob"))},"image/png")})})}
-function fname(code){return "Pearl-Chicken-voucher-"+code+".png"}
+    return new Promise(function(res,rej){c.toBlob(function(b){c.width=c.height=0;b?res(b):rej(new Error("blob"))},JPG,0.9)})})}
+function fname(code){return "Pearl-Chicken-voucher-"+code+".jpg"}
 function download(code){var b=BLOBS[code];if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fname(code);document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
-function canShareFile(code){try{var f=new File([BLOBS[code]],fname(code),{type:"image/png"});return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]}))}catch(e){return false}}
-function share(code){var f=new File([BLOBS[code]],fname(code),{type:"image/png"});navigator.share({files:[f],title:"Pearl Chicken voucher"}).catch(function(){})}
+function canShareN(n){try{var fs=[];for(var i=0;i<Math.max(1,n);i++)fs.push(new File(["x"],"voucher-"+i+".jpg",{type:JPG}));return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:fs}))}catch(e){return false}}
+function fileOf(code){return new File([BLOBS[code]],fname(code),{type:JPG})}
+/* one at a time: renders are queued so the phone never draws several 1600 px canvases at once */
+var RP={},QP=Promise.resolve();
+function ensure(v){if(RP[v.code])return RP[v.code];
+  RP[v.code]=new Promise(function(res,rej){QP=QP.then(function(){return drawVoucher(v.code,v.kg)}).then(function(b){BLOBS[v.code]=b;res(b)},function(e){delete RP[v.code];rej(e)})});return RP[v.code]}
 
 /* ---------- Views ---------- */
 function setView(nodes,focusHeading){V.innerHTML="";nodes.forEach(function(n){V.appendChild(n)});if(focusHeading){var h=V.querySelector(".st-h");if(h){h.tabIndex=-1;h.focus()}}}
@@ -323,21 +345,39 @@ function loader(){var d=el("div","dots");d.appendChild(el("i"));d.appendChild(el
 function viewConfirmed(d,first){
   var n=[];testBanner(d,n);n.push(head(d.recipient?poss(d.recipient)+" Feast is ready":"Your vouchers are ready"));
   n.push(el("p","sub","Download each voucher and send it to the person you are gifting. They show it at any Pearl Chicken shop."));
-  var list=d.vouchers||[],all=null;
-  if(list.length>1){all=el("button","btn b-red sec-btn","Download all");all.type="button";all.onclick=function(){var i=0;(function nx(){if(i>=list.length)return;download(list[i].code);i++;setTimeout(nx,300)})()};all.disabled=true;n.push(all)}
-  var ready=0;
-  list.forEach(function(v){var blk=el("div","vb"),ph=el("div","vph","Preparing your voucher…");blk.appendChild(ph);
-    var meta=el("div","vmeta"),l=el("div"),cd=el("span","vcode",v.code);l.appendChild(cd);if(v.redeemed)l.appendChild(el("span","tag","Already redeemed"));meta.appendChild(l);meta.appendChild(el("span","vkg",v.kg+" kg voucher"));
-    var act=el("div","vact");blk.appendChild(meta);blk.appendChild(act);n.push(blk);
-    drawVoucher(v.code,v.kg).then(function(blob){BLOBS[v.code]=blob;var img=el("img","vimg");img.alt="Pearl Chicken "+v.kg+" kg voucher "+v.code;img.src=URL.createObjectURL(blob);img.width=1600;img.height=1510;blk.replaceChild(img,ph);
-      var dl=el("button","btn b-blue","Download image");dl.type="button";dl.onclick=function(){download(v.code)};act.appendChild(dl);
-      if(canShareFile(v.code)){var sh=el("button","btn b-ghost","Share");sh.type="button";sh.onclick=function(){share(v.code)};act.appendChild(sh)}
-      ready++;if(all&&ready===list.length)all.disabled=false;
-      img.setAttribute("data-ready","1")}).catch(function(){ph.textContent="We could not prepare this voucher. Please reload the page."})});
-  setView(n,first)}
+  var list=d.vouchers||[],N=list.length,grid=N>3,tiles=[],io=null,busy=false,bar=null,bAll=null,bShare=null;
+  $("card").className=grid?"card wide":"card";
+  function nready(){var c=0;list.forEach(function(v){if(BLOBS[v.code])c++});return c}
+  function paint(t){if(t.done)return;t.done=true;ensure(t.v).then(function(b){var img=el("img","vimg");img.alt="Pearl Chicken "+t.v.kg+" kg voucher "+t.v.code;img.width=1600;img.height=1510;img.src=URL.createObjectURL(b);img.setAttribute("data-ready","1");t.blk.replaceChild(img,t.ph)}).catch(function(){t.done=false;t.ph.className="vph";t.ph.textContent="We could not prepare this voucher. Please reload the page."})}
+  function busyUi(on,label){busy=on;[bAll,bShare].forEach(function(b){if(b)b.disabled=on});if(bAll)bAll.textContent=label||"Download all"}
+  function prepAll(){return Promise.all(list.map(function(v){return ensure(v).then(function(){if(bAll&&busy)bAll.textContent="Preparing "+nready()+" of "+N+"…"})}))}
+  function dlAll(){if(busy)return;busyUi(true,"Preparing "+nready()+" of "+N+"…");
+    prepAll().then(function(){var i=0;(function nx(){if(i>=N){busyUi(false);return}bAll.textContent="Saving "+(i+1)+" of "+N+"…";download(list[i].code);i++;setTimeout(nx,350)})()}).catch(function(){busyUi(false);if(bAll)bAll.textContent="Try again"})}
+  function shAll(){if(busy)return;var ready=nready()===N;if(!ready)busyUi(true,"Download all");if(bShare)bShare.textContent=ready?"Share all":"Preparing "+nready()+" of "+N+"…";
+    function go(){navigator.share({files:list.map(function(v){return fileOf(v.code)}),title:"Pearl Chicken vouchers"}).catch(function(e){if(e&&e.name!=="AbortError")bShare.textContent="Tap again to share"})}
+    if(ready){go();return}
+    prepAll().then(function(){busyUi(false);bShare.textContent="Share all";try{go()}catch(e){bShare.textContent="Tap again to share"}}).catch(function(){busyUi(false);bShare.textContent="Share all"})}
+  if(N>1){bar=el("div","vbar");bar.appendChild(el("b","",N+" vouchers"));var g=el("div","vbg");
+    if(canShareN(N)){bShare=el("button","btn b-ghost","Share all");bShare.type="button";bShare.onclick=function(){shAll()};g.appendChild(bShare)}
+    bAll=el("button","btn b-red","Download all");bAll.type="button";bAll.onclick=dlAll;g.appendChild(bAll);bar.appendChild(g);n.push(bar)}
+  var host=n;if(grid){host=el("div","vgrid");n.push(host)}
+  var shareOk=canShareN(1);
+  list.forEach(function(v,i){var blk=el("div","vb"),ph=el("div","vsk","Preparing your voucher…");blk.appendChild(ph);
+    var act=el("div","vact");
+    if(grid){var m=el("div","vt2");m.appendChild(el("span","vcode",v.code));m.appendChild(el("span","vkg","· "+v.kg+" kg voucher"));if(v.redeemed)m.appendChild(el("span","tag","Already redeemed"));blk.appendChild(m)}
+    else{var meta=el("div","vmeta"),l=el("div");l.appendChild(el("span","vcode",v.code));if(v.redeemed)l.appendChild(el("span","tag","Already redeemed"));meta.appendChild(l);meta.appendChild(el("span","vkg",v.kg+" kg voucher"));blk.appendChild(meta)}
+    var dl=el("button","btn b-blue",grid?"Download":"Download image");dl.type="button";dl.onclick=function(){ensure(v).then(function(){download(v.code)})};act.appendChild(dl);
+    if(shareOk){var sh=el("button","btn b-ghost","Share");sh.type="button";sh.onclick=function(){ensure(v).then(function(){navigator.share({files:[fileOf(v.code)],title:"Pearl Chicken voucher"}).catch(function(){})})};act.appendChild(sh)}
+    blk.appendChild(act);host===n?n.push(blk):host.appendChild(blk);tiles.push({v:v,blk:blk,ph:ph,done:false})});
+  setView(n,first);
+  /* first two straight away, the rest as they come near the screen (or when a button needs them) */
+  if(window.IntersectionObserver){io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);paint(e.target._t)}})},{rootMargin:"300px 0px"});
+    tiles.forEach(function(t,i){if(i<2||N<=3)paint(t);else{t.blk._t=t;io.observe(t.blk)}})}
+  else tiles.forEach(paint)}
 
 /* ---------- Flow ---------- */
 function show(r,first){
+  if(r.state==="ok"&&r.d.status!=="confirmed")$("card").className="card";
   if(r.state==="missing"){stop();viewMissing();return}
   if(r.state==="error"){if(CUR&&CUR.status==="pending")return;stop();viewError();return}
   var d=r.d,prev=CUR&&CUR.status;CUR=d;
