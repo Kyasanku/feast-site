@@ -61,6 +61,29 @@ label small{font-weight:600}
 .in:focus{outline:0;border-color:var(--blue);background:#fff}
 .in[aria-invalid=true]{border-color:var(--red)}
 textarea.in{min-height:92px;resize:vertical;line-height:1.4}
+.dp-r{position:relative}
+.dp-f{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer;padding-right:14px}
+.dp-f svg{width:20px;height:20px;flex:none;color:var(--mute)}
+.dp-f .ph{color:var(--mute);font-weight:600}
+.dp-f[aria-expanded=true]{border-color:var(--blue);background:#fff}
+.dp-x{position:absolute;right:40px;top:6px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.dp-x svg{width:16px;height:16px}
+.dp-x:hover{background:#EEEEF3;color:var(--ink)}
+.dp-p{margin-top:6px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 8px 10px;box-shadow:0 16px 40px rgba(20,10,30,.16)}
+.dp-h{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 6px}
+.dp-h b{font-size:15px;font-weight:800}
+.dp-n{width:44px;height:44px;border-radius:50%;background:#F3F4F8;display:grid;place-items:center;color:var(--blue)}
+.dp-n svg{width:18px;height:18px}
+.dp-n:disabled{opacity:.35;cursor:default}
+.dp-w,.dp-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dp-w span{text-align:center;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:4px 0 6px}
+.dp-g>*{height:40px;min-width:0}
+.dp-d{border-radius:50%;font-weight:700;font-size:14.5px;display:grid;place-items:center;margin:1px auto;width:40px;max-width:100%}
+.dp-d:hover:not(:disabled){background:#F3F4F8}
+.dp-d:focus-visible{outline-offset:-2px}
+.dp-d.today{box-shadow:inset 0 0 0 2px var(--blue)}
+.dp-d[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:none}
+.dp-d:disabled{color:#B9B9C4;cursor:default}
 .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .err{color:var(--red-d);font-weight:700;font-size:13.5px;text-align:center;margin-top:18px;min-height:0}
 .err:empty{display:none}
@@ -165,7 +188,14 @@ a.btn{text-align:center}
         <div><label for="contact">Your name</label><input class="in" id="contact" name="contact" type="text" autocomplete="name" maxlength="100" required></div>
         <div><label for="phone">Phone number</label><input class="in" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" maxlength="30" required></div>
         <div><label for="email">Email <small>(optional)</small></label><input class="in" id="email" name="email" type="email" autocomplete="email" maxlength="160"></div>
-        <div><label for="needed">When do you need them? <small>(optional)</small></label><input class="in" id="needed" name="needed" type="date"></div>
+        <div class="dp" id="dp-wrap"><label for="needed">When do you need them? <small>(optional)</small></label>
+          <div class="dp-r"><button class="in dp-f" id="needed" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="dp"><span id="needed-t" class="ph">Choose a date</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+          <button class="dp-x" id="needed-x" type="button" aria-label="Clear date" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+          <div class="dp-p" id="dp" role="dialog" aria-label="Choose a date" hidden>
+            <div class="dp-h"><button type="button" class="dp-n" id="dp-p" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="dp-t" aria-live="polite"></b><button type="button" class="dp-n" id="dp-nx" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+            <div class="dp-w" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+            <div class="dp-g" id="dp-g"></div>
+          </div></div>
         <div><label for="note">Anything we should know? <small>(optional)</small></label><textarea class="in" id="note" name="note" maxlength="500" rows="3"></textarea></div>
       </div>
       <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -212,8 +242,46 @@ function setQ(k,v){v=Math.max(0,Math.min(MAXQ,v||0));$("q"+k).value=v;update()}
   i.addEventListener("change",function(){setQ(k,qty(k))});
   i.addEventListener("focus",function(){try{i.select()}catch(e){}})});
 
-/* Earliest date = today (local) */
-(function(){var d=new Date(),p=function(n){return (n<10?"0":"")+n};$("needed").min=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())})();
+/* Date picker: styled calendar, today to 6 months ahead. The chosen day is kept as YYYY-MM-DD (local parts) in data-value on the field. */
+(function(){
+  var f=$("needed"),ft=$("needed-t"),clr=$("needed-x"),panel=$("dp"),grid=$("dp-g"),ttl=$("dp-t"),prv=$("dp-p"),nxt=$("dp-nx"),wrap=$("dp-wrap");
+  var MON=["January","February","March","April","May","June","July","August","September","October","November","December"],DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function p2(n){return (n<10?"0":"")+n}
+  function ymd(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+  var n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  var mm=today.getMonth()+6,max=new Date(today.getFullYear(),mm,Math.min(today.getDate(),new Date(today.getFullYear(),mm+1,0).getDate()));
+  var sel=null,fd=today,vy=today.getFullYear(),vm=today.getMonth();
+  function mi(y,m){return y*12+m}
+  function same(a,b){return a.getTime()===b.getTime()}
+  function clamp(d){return d<today?today:d>max?max:d}
+  function render(focus){
+    ttl.textContent=MON[vm]+" "+vy;prv.disabled=mi(vy,vm)<=mi(today.getFullYear(),today.getMonth());nxt.disabled=mi(vy,vm)>=mi(max.getFullYear(),max.getMonth());
+    grid.innerHTML="";var off=(new Date(vy,vm,1).getDay()+6)%7,days=new Date(vy,vm+1,0).getDate(),i,fb=null;
+    for(i=0;i<off;i++)grid.appendChild(document.createElement("span"));
+    for(i=1;i<=days;i++){var d=new Date(vy,vm,i),b=document.createElement("button");b.type="button";b.className="dp-d"+(same(d,today)?" today":"");b.textContent=i;
+      b.setAttribute("aria-label",i+" "+MON[vm]+" "+vy);b.setAttribute("aria-pressed",!!(sel&&same(d,sel)));
+      if(d<today||d>max)b.disabled=true;b.tabIndex=same(d,fd)?0:-1;(function(d){b.onclick=function(){pick(d)}})(d);grid.appendChild(b);if(same(d,fd))fb=b}
+    if(focus&&fb)fb.focus()}
+  function openP(){fd=clamp(sel||today);vy=fd.getFullYear();vm=fd.getMonth();panel.hidden=false;f.setAttribute("aria-expanded","true");render(true)}
+  function closeP(back){if(panel.hidden)return;panel.hidden=true;f.setAttribute("aria-expanded","false");if(back)f.focus()}
+  function setVal(d){sel=d;if(d){f.setAttribute("data-value",ymd(d));ft.textContent=DOW[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()].slice(0,3)+" "+d.getFullYear();ft.className=""}
+    else{f.removeAttribute("data-value");ft.textContent="Choose a date";ft.className="ph"}clr.hidden=!d}
+  function pick(d){setVal(d);closeP(true)}
+  function move(d){d=clamp(d);fd=d;vy=d.getFullYear();vm=d.getMonth();render(true)}
+  function shiftMonth(k){var t=new Date(vy,vm+k,1),dim=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();move(new Date(t.getFullYear(),t.getMonth(),Math.min(fd.getDate(),dim)))}
+  f.addEventListener("click",function(){panel.hidden?openP():closeP(false)});
+  f.addEventListener("keydown",function(e){if(e.key==="ArrowDown"&&panel.hidden){e.preventDefault();openP()}});
+  clr.addEventListener("click",function(){setVal(null);closeP(false);f.focus()});
+  prv.addEventListener("click",function(){if(!prv.disabled)shiftMonth(-1)});
+  nxt.addEventListener("click",function(){if(!nxt.disabled)shiftMonth(1)});
+  panel.addEventListener("keydown",function(e){var k=e.key,t=e.target.classList&&e.target.classList.contains("dp-d");
+    if(k==="Escape"){e.preventDefault();e.stopPropagation();closeP(true);return}
+    if(k==="PageUp"||k==="PageDown"){e.preventDefault();var up=k==="PageUp";if(up?!prv.disabled:!nxt.disabled)shiftMonth(up?-1:1);return}
+    if(!t)return;var dd={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[k];
+    if(dd){e.preventDefault();move(new Date(fd.getFullYear(),fd.getMonth(),fd.getDate()+dd))}});
+  document.addEventListener("click",function(e){if(!wrap.contains(e.target))closeP(false)});
+  wrap.addEventListener("focusout",function(e){if(e.relatedTarget&&!wrap.contains(e.relatedTarget))closeP(false)});
+})();
 
 function bad(el,msg){var e=$("err");e.textContent=msg;[].forEach.call(document.querySelectorAll("[aria-invalid]"),function(x){x.removeAttribute("aria-invalid")});if(el){el.setAttribute("aria-invalid","true");try{el.focus()}catch(x){}}return false}
 function validate(){
@@ -244,7 +312,7 @@ function success(s,contact,phone){
 $("form").addEventListener("submit",function(e){e.preventDefault();
   if($("go").disabled||!validate())return;
   var s=calc(),contact=$("contact").value.trim(),phone=$("phone").value.trim();
-  var body={company:$("company").value.trim(),contact:contact,phone:phone,email:$("email").value.trim(),qty_1kg:s.a,qty_2kg:s.b,qty_3kg:s.c,needed_by:$("needed").value||null,note:$("note").value.trim(),source:SRC,session:SID,website:$("website").value};
+  var body={company:$("company").value.trim(),contact:contact,phone:phone,email:$("email").value.trim(),qty_1kg:s.a,qty_2kg:s.b,qty_3kg:s.c,needed_by:$("needed").getAttribute("data-value")||null,note:$("note").value.trim(),source:SRC,session:SID,website:$("website").value};
   var go=$("go");go.disabled=true;go.textContent="Sending…";
   post(body).then(function(){success(s,contact,phone)}).catch(function(err){
     go.disabled=false;go.textContent="Request vouchers";
