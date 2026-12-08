@@ -594,7 +594,7 @@ $("f-shop").addEventListener("submit",function(e){e.preventDefault();
 
 /* ---------- Bulk requests (caterers, restaurants, events) ---------- */
 var VR=[],VF="all",VNEXT={"new":"called",called:"quoted",quoted:"won",won:"lost",lost:"new"},VLAB={"new":"New",called:"Called",quoted:"Quoted",won:"Won",lost:"Lost"};
-var BT={caterer:"Caterer",restaurant:"Restaurant",hotel:"Hotel",event:"Wedding or event",reseller:"Reseller",other:"Other"},BK={"100-250":"100–250 kg","250-500":"250–500 kg","500-1000":"500 kg–1 t","1000+":"Over 1 t"},BP={whole:"Whole chicken",fillet:"Breast fillet",other:"Other",mixed:"Mixed portions"},BS={"0.9-1.19":"0.9–1.19 kg","1.2-1.49":"1.2–1.49 kg","1.5-1.99":"1.5–1.99 kg",other:"size to agree"};
+var BT={caterer:"Caterer",restaurant:"Restaurant",hotel:"Hotel",event:"Wedding or event",reseller:"Reseller",other:"Other"},BK={"100-250":"100–250 kg","250-500":"250–500 kg","500-1000":"500 kg–1 t","1000+":"Over 1 t"},BP={whole:"Whole chicken",fillet:"Breast fillet",other:"Other",mixed:"Mixed portions"},BS={"0.9-1.19":"0.9–1.2 kg","1.2-1.49":"1.2–1.5 kg","1.5-1.99":"1.5–2 kg",other:"size to agree"};
 function btype(r){return r.business_type==="other"&&r.business_other?r.business_other:BT[r.business_type]}
 function ugx(n){return (+n||0).toLocaleString("en-US")}
 function vwhen(iso){var d=new Date(iso);if(isNaN(d))return "";var o={};new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Kampala",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d).forEach(function(p){o[p.type]=p.value});return o.day+" "+o.month+", "+o.hour+":"+o.minute}
