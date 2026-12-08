@@ -7,6 +7,7 @@
 <meta name="description" content="Bring Home the Feast. Find the Pearl Chicken shop nearest to you.">
 <meta name="theme-color" content="#C8102E">
 <link rel="icon" type="image/png" href="/favicon.png">
+<script src="/px.js"></script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -287,7 +288,7 @@ var FAR_KM=40;
 var LIVE=/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1/.test(location.hostname);
 var SRC=(function(){try{var q=new URLSearchParams(location.search);return (q.get("utm_source")||q.get("src")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40)||null}catch(e){return null}})();
 var SID=(function(){try{var k="feast_sid",v=sessionStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12);sessionStorage.setItem(k,v)}return v}catch(e){return null}})();
-function track(ev,shop,product){if(!LIVE)return;try{fetch("/api/track",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,shop_id:shop||null,product:product||null,source:SRC,session:SID})}).catch(function(){})}catch(e){}}
+function track(ev,shop,product){if(window.px){if(ev==="nearest_shown"||ev==="shop_picked"||ev==="area_picked")px("FindLocation");else if(ev==="call"||ev==="whatsapp"||ev==="directions"||ev==="hq_call"||ev==="hq_whatsapp")px("Contact",{content_name:ev})}if(!LIVE)return;try{fetch("/api/track",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,shop_id:shop||null,product:product||null,source:SRC,session:SID})}).catch(function(){})}catch(e){}}
 if(LIVE){fetch("/api/shops").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;var list=d.shops||d;if(list&&list.length)SHOPS=list.map(function(x){return {id:x.id,name:x.name,lat:x.lat,lng:x.lng,phone:x.phone||"",pin:x.pin_confirmed}});setPrices(d.prices)}).catch(function(){});track("visit")}
 
 var $=function(id){return document.getElementById(id)},app=$("app");

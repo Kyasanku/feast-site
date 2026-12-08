@@ -7,6 +7,7 @@
 <meta name="description" content="Send someone the Feast. Gift a Pearl Chicken voucher they can redeem for 1 kg packs of mixed chicken portions at any Pearl Chicken shop.">
 <meta name="theme-color" content="#C8102E">
 <link rel="icon" type="image/png" href="/favicon.png">
+<script src="/px.js"></script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -205,7 +206,7 @@ body.tm{padding-top:36px}
 
     <p class="err" id="err1" role="alert"></p>
     <button class="btn b-red" id="go1" type="submit">Continue to payment</button>
-    <div class="soon" id="soon" hidden><button class="btn" type="button" disabled>Opening soon</button><p>Voucher sales open shortly. Buying 20 or more for a company? <a href="/vouchers">Request them here.</a></p></div>
+    <div class="soon" id="soon" hidden><button class="btn" type="button" disabled>Opening soon</button><p>Voucher sales open shortly.</p></div>
   </form>
 
   <form id="f2" novalidate hidden autocomplete="off">
@@ -227,7 +228,7 @@ body.tm{padding-top:36px}
     <p class="fine pin">We never ask for your PIN.</p>
   </form>
 
-  <p class="biz" id="biz">Buying 20 or more for a company? <a href="/vouchers">Request them here</a></p>
+  <p class="biz" id="biz">Treating your team? Choose a voucher for each person, up to 100 of each type, and share them after payment.</p>
 </main>
 
 <footer class="foot">
@@ -296,7 +297,7 @@ function renderPay(){
   var L=$("stp");L.innerHTML="";
   var dial=NET==="airtel"?"*185*9#":"*165*3#";
   [["Dial ",dial],["Enter merchant code ",code],["Enter amount ",String(s.t)],["Confirm with your PIN",""]].forEach(function(p){var li=el("li","",p[0]);if(p[1])li.appendChild(el("b","",p[1]));L.appendChild(li)})}
-$("f1").addEventListener("submit",function(e){e.preventDefault();if(!validate1())return;renderPay();setStep(2);$("h-pay").focus()});
+$("f1").addEventListener("submit",function(e){e.preventDefault();if(!validate1())return;var s=calc();if(window.px)px("InitiateCheckout",{value:s.t,currency:"UGX",num_items:s.n,content_name:"gift_voucher"});renderPay();setStep(2);$("h-pay").focus()});
 $("back").addEventListener("click",function(){$("err2").textContent="";setStep(1)});
 $("cp").addEventListener("click",function(){var c=$("pay-code").textContent,b=$("cp");
   function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1800)}
@@ -316,7 +317,7 @@ $("f2").addEventListener("submit",function(e){e.preventDefault();
   bad("err2",null,"");
   var s=calc(),body={buyer:$("buyer").value.trim(),phone:$("phone").value.trim(),qty_1kg:s.a,qty_2kg:s.b,qty_3kg:s.c,network:NET,txn_id:txn,recipient:$("recipient").value.trim(),message:$("message").value.trim(),source:SRC,session:SID,website:$("website").value,test:TEST};
   var g=$("go2");g.disabled=true;g.textContent="Sending…";
-  post(body).then(function(d){location.href=FILE?"order.html?o=demo-pending":"/order?o="+encodeURIComponent(d.token)}).catch(function(err){
+  post(body).then(function(d){var to=FILE?"order.html?o=demo-pending":"/order?o="+encodeURIComponent(d.token);if(window.px&&!TEST){px("Purchase",{value:s.t,currency:"UGX",num_items:s.n,content_name:"gift_voucher"});setTimeout(function(){location.href=to},350)}else location.href=to}).catch(function(err){
     g.disabled=false;g.textContent="I have paid";
     $("err2").textContent=err&&err.api?err.message:"We could not send your request. Check your connection and try again."})});
 </script>
