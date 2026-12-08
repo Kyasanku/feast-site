@@ -594,10 +594,11 @@ $("f-shop").addEventListener("submit",function(e){e.preventDefault();
 
 /* ---------- Bulk requests (caterers, restaurants, events) ---------- */
 var VR=[],VF="all",VNEXT={"new":"called",called:"quoted",quoted:"won",won:"lost",lost:"new"},VLAB={"new":"New",called:"Called",quoted:"Quoted",won:"Won",lost:"Lost"};
-var BT={caterer:"Caterer",restaurant:"Restaurant",hotel:"Hotel",event:"Wedding or event",reseller:"Reseller",other:"Other"},BK={"100-250":"100–250 kg","250-500":"250–500 kg","500-1000":"500 kg–1 t","1000+":"Over 1 t"},BP={whole:"Whole chicken",fillet:"Breast fillet",mixed:"Mixed portions"};
+var BT={caterer:"Caterer",restaurant:"Restaurant",hotel:"Hotel",event:"Wedding or event",reseller:"Reseller",other:"Other"},BK={"100-250":"100–250 kg","250-500":"250–500 kg","500-1000":"500 kg–1 t","1000+":"Over 1 t"},BP={whole:"Whole chicken",fillet:"Breast fillet",other:"Other",mixed:"Mixed portions"},BS={"1.0-1.2":"1.0–1.2 kg","1.2-1.4":"1.2–1.4 kg","1.4-1.6":"1.4–1.6 kg","1.6+":"1.6 kg+",other:"size to agree"};
+function btype(r){return r.business_type==="other"&&r.business_other?r.business_other:BT[r.business_type]}
 function ugx(n){return (+n||0).toLocaleString("en-US")}
 function vwhen(iso){var d=new Date(iso);if(isNaN(d))return "";var o={};new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Kampala",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d).forEach(function(p){o[p.type]=p.value});return o.day+" "+o.month+", "+o.hour+":"+o.minute}
-function vprod(r){return (r.products||[]).map(function(x){return BP[x]||x}).join(", ")}
+function vprod(r){return (r.products||[]).map(function(x){return x==="whole"&&r.bird_size?BP[x]+" ("+BS[r.bird_size]+")":BP[x]||x}).join(", ")}
 function vtel(p){return (p||"").replace(/[^\d+]/g,"")}
 function vcounts(){var n=0,nw=0,won=0;VR.forEach(function(r){n++;if(r.status==="new")nw++;if(r.status==="won")won++});
   $("v-sum").textContent=n+(n===1?" request":" requests")+" · "+nw+" new · "+won+" won";
@@ -611,7 +612,7 @@ function vpill(r){var b=el("button","st st-"+r.status,VLAB[r.status]||r.status);
 function renderVouchers(){vcounts();var T=$("v-rows");T.innerHTML="";var list=vshown();
   list.forEach(function(r){var tr=el("tr");
     tr.appendChild(el("td","nw",vwhen(r.created_at)));
-    var c=el("td");c.appendChild(el("div","shop-n",r.business||""));c.appendChild(el("span","mu",[r.contact,BT[r.business_type],r.area].filter(Boolean).join(" · ")));tr.appendChild(c);
+    var c=el("td");c.appendChild(el("div","shop-n",r.business||""));c.appendChild(el("span","mu",[r.contact,btype(r),r.area].filter(Boolean).join(" · ")));tr.appendChild(c);
     var p=el("td","ph"),a=el("a","nw",r.phone||"");a.href="tel:"+vtel(r.phone);p.appendChild(a);tr.appendChild(p);
     tr.appendChild(el("td","nw",BK[r.kg_band]||r.kg_band||""));
     tr.appendChild(el("td","",vprod(r)||"–"));
@@ -625,7 +626,7 @@ $("v-refresh").onclick=function(){loadVouchers()};
 [].forEach.call(document.querySelectorAll("#v-filters .chip"),function(b){b.onclick=function(){VF=b.dataset.f;[].forEach.call(document.querySelectorAll("#v-filters .chip"),function(x){x.setAttribute("aria-pressed",x===b)});renderVouchers()}});
 $("v-csv").onclick=function(){var rows=[["Received","Business","Contact","Phone","Business type","Area","Quantity","Products","Needed by","Source","Note","Status"]];
   function t(v){v=v==null?"":String(v);return /^[=+\-@\t\r]/.test(v)?"'"+v:v}
-  vshown().forEach(function(r){rows.push([t(vwhen(r.created_at)),t(r.business),t(r.contact),{text:r.phone||""},BT[r.business_type]||"",t(r.area),BK[r.kg_band]||"",vprod(r),r.needed_by?String(r.needed_by).slice(0,10):"",t(r.source||"direct"),t(r.note),VLAB[r.status]||r.status])});
+  vshown().forEach(function(r){rows.push([t(vwhen(r.created_at)),t(r.business),t(r.contact),{text:r.phone||""},t(btype(r)||""),t(r.area),BK[r.kg_band]||"",vprod(r),r.needed_by?String(r.needed_by).slice(0,10):"",t(r.source||"direct"),t(r.note),VLAB[r.status]||r.status])});
   var csv=rows.map(function(r){return r.map(function(c){if(c&&typeof c==="object")return '"=""'+String(c.text).replace(/"/g,'""')+'"""';return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
   var blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a"),d=new Date(),pz=function(n){return (n<10?"0":"")+n};a.href=URL.createObjectURL(blob);a.download="feast-bulk-requests-"+d.getFullYear()+"-"+pz(d.getMonth()+1)+"-"+pz(d.getDate())+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
 
@@ -797,10 +798,10 @@ function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala",
   else if(fn==="feast_admin_shops")r=demo.s.slice();
   else if(fn==="feast_admin_set_active"){demo.s.forEach(function(s){if(s.id===a.p_id)s.active=a.p_active});r={}}
   else if(fn==="feast_admin_bulk_requests"){if(!demo.v){var T=function(h,m){return "2026-12-0"+h+"T"+m+"Z"};demo.v=[
-    {id:4,created_at:T(8,"10:05:00"),business:"Tasty Bites Catering",contact:"Sarah Namubiru",phone:"+256772345678",business_type:"caterer",area:"Ntinda",kg_band:"250-500",products:["whole","fillet"],needed_by:"2026-12-20",note:"Two weddings on the same weekend.",source:"facebook",status:"new"},
+    {id:4,created_at:T(8,"10:05:00"),business:"Tasty Bites Catering",contact:"Sarah Namubiru",phone:"+256772345678",business_type:"caterer",area:"Ntinda",kg_band:"250-500",products:["whole","fillet"],bird_size:"1.2-1.4",needed_by:"2026-12-20",note:"Two weddings on the same weekend.",source:"facebook",status:"new"},
     {id:3,created_at:T(7,"15:42:00"),business:"Kololo Grill House",contact:"Peter Okello",phone:"+256701223344",business_type:"restaurant",area:"Kololo",kg_band:"100-250",products:["fillet"],needed_by:null,note:null,source:"tiktok",status:"called"},
-    {id:2,created_at:T(6,"09:20:00"),business:"Nakato & Sons Events",contact:"Grace Atim",phone:"+256752111909",business_type:"event",area:"Mukono",kg_band:"500-1000",products:["whole","mixed"],needed_by:"2026-12-26",note:null,source:"instagram",status:"quoted"},
-    {id:1,created_at:T(5,"07:30:00"),business:"Lakeview Hotel",contact:"David Ssemakula",phone:"+256700998877",business_type:"hotel",area:"Entebbe",kg_band:"1000+",products:["whole","fillet","mixed"],needed_by:"2026-12-23",note:"Monthly supply after the season too.",source:null,status:"won"}]}
+    {id:2,created_at:T(6,"09:20:00"),business:"Nakato & Sons Events",contact:"Grace Atim",phone:"+256752111909",business_type:"event",area:"Mukono",kg_band:"500-1000",products:["whole","other"],bird_size:"other",needed_by:"2026-12-26",note:null,source:"instagram",status:"quoted"},
+    {id:1,created_at:T(5,"07:30:00"),business:"Lakeview Hotel",contact:"David Ssemakula",phone:"+256700998877",business_type:"hotel",area:"Entebbe",kg_band:"1000+",products:["whole","fillet"],bird_size:"1.4-1.6",needed_by:"2026-12-23",note:"Monthly supply after the season too.",source:null,status:"won"}]}
     r=demo.v.slice()}
   else if(fn==="feast_admin_set_bulk_status"){(demo.v||[]).forEach(function(v){if(v.id===a.p_id)v.status=a.p_status});r={}}
   else if(/^feast_admin_(orders|confirm_order|reject_order|vouchers|check_voucher|redeem_voucher)$/.test(fn)){

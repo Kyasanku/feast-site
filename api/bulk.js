@@ -4,7 +4,8 @@ const text = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f<>]/g, 
 const tag = (v) => (typeof v === "string" && v ? v.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || null : null);
 const TYPES = ["caterer", "restaurant", "hotel", "event", "reseller", "other"];
 const BANDS = ["100-250", "250-500", "500-1000", "1000+"];
-const PRODUCTS = ["whole", "fillet", "mixed"];
+const PRODUCTS = ["whole", "fillet", "other"];
+const SIZES = ["1.0-1.2", "1.2-1.4", "1.4-1.6", "1.6+", "other"];
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).end();
   res.setHeader("Cache-Control", "no-store");
@@ -16,15 +17,21 @@ module.exports = async (req, res) => {
   const type = TYPES.indexOf(b.business_type) > -1 ? b.business_type : null;
   const band = BANDS.indexOf(b.kg_band) > -1 ? b.kg_band : null;
   const products = Array.isArray(b.products) ? b.products.filter((p, i, a) => PRODUCTS.indexOf(p) > -1 && a.indexOf(p) === i) : [];
+  const other = type === "other" ? text(b.business_other, 80) : "";
+  const size = products.indexOf("whole") > -1 && SIZES.indexOf(b.bird_size) > -1 ? b.bird_size : null;
   const day = /^\d{4}-\d{2}-\d{2}$/.test(b.needed_by || "") ? b.needed_by : null;
   if (!type) return res.status(400).json({ message: "Tell us what kind of business you are" });
+  if (type === "other" && other.length < 2) return res.status(400).json({ message: "Tell us what kind of business you are" });
   if (!band) return res.status(400).json({ message: "Choose roughly how much you need" });
   if (business.length < 2) return res.status(400).json({ message: "Add your business name" });
   if (contact.length < 2) return res.status(400).json({ message: "Add your name" });
   if (!/^\+?[0-9]{9,15}$/.test(phone)) return res.status(400).json({ message: "Check the phone number" });
-  const r = await sb("rpc/feast_bulk_request", { method: "POST", body: {
-    p_business: business, p_contact: contact, p_phone: phone, p_business_type: type, p_area: area || null,
-    p_kg_band: band, p_products: products, p_needed_by: day, p_note: note || null,
+  if (area.length < 2) return res.status(400).json({ message: "Tell us where you are based" });
+  if (!products.length) return res.status(400).json({ message: "Choose the products you need" });
+  if (products.indexOf("whole") > -1 && !size) return res.status(400).json({ message: "Choose a size range for the whole chicken" });
+  const r = await sb("rpc/feast_bulk_request_v2", { method: "POST", body: {
+    p_business: business, p_contact: contact, p_phone: phone, p_business_type: type, p_business_other: other || null, p_area: area,
+    p_kg_band: band, p_products: products, p_bird_size: size, p_needed_by: day, p_note: note || null,
     p_source: tag(b.source), p_session: tag(b.session) } });
   if (r.ok) return res.status(200).json({ ok: true });
   const many = r.data && /Too many/i.test(r.data.message || "");
