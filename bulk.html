@@ -40,15 +40,25 @@ h1 span{display:block;color:var(--yel);font-weight:900}
 .card{position:relative;max-width:560px;margin:-26px auto 0;background:#fff;border-radius:26px 26px 0 0;padding:24px 18px 8px}
 h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
 .sec+.sec{margin-top:26px}
-.q+.q{margin-top:16px}
-.ql{font-size:12.5px;font-weight:700;color:var(--mute);margin:12px 0 7px}
+.ql{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:5px}
 .ql small{font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:44px;padding:9px 15px;border-radius:999px;background:#F6F6FA;box-shadow:inset 0 0 0 1.6px var(--line);font-weight:700;font-size:14px;color:var(--ink);transition:transform .12s}
-.chips button:active{transform:scale(.96)}
-.chips button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:none}
-.chips.bad button{box-shadow:inset 0 0 0 1.6px var(--red)}
-.hint{font-size:12.5px;font-weight:600;color:var(--mute);margin-top:9px;line-height:1.45}
+.dd{position:relative}
+.dd-f{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer;padding-right:14px}
+.dd-f span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-f .ph{color:var(--mute);font-weight:600}
+.dd-f svg{width:20px;height:20px;flex:none;color:var(--mute);transition:transform .15s}
+.dd-f[aria-expanded=true]{border-color:var(--blue);background:#fff}
+.dd-f[aria-expanded=true] svg{transform:rotate(180deg)}
+.dd.bad .dd-f{border-color:var(--red)}
+.dd-p{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 16px 40px rgba(20,10,30,.16);display:grid;gap:2px}
+.dd-p button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:10px 12px;border-radius:11px;text-align:left;font-weight:700;font-size:15px;color:var(--ink)}
+.dd-p button:hover,.dd-p button:focus-visible{background:#F3F4F8;outline:0}
+.dd-p button[aria-selected=true]{color:var(--blue);background:#EEF2FB}
+.dd-p .ck{width:18px;height:18px;flex:none;opacity:0}
+.dd-p button[aria-selected=true] .ck{opacity:1}
+.dd-p .dd-done{justify-content:center;margin-top:4px;background:var(--blue);color:#fff;font-weight:800}
+.dd-p .dd-done:hover,.dd-p .dd-done:focus-visible{background:var(--blue);filter:brightness(1.1)}
+.hint{font-size:12.5px;font-weight:600;color:var(--mute);margin-top:8px;line-height:1.45}
 .hint a,.fine a.tel{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .fields{display:grid;gap:13px;margin-top:12px}
 label{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:5px}
@@ -119,7 +129,6 @@ a.btn{text-align:center}
   .lead{margin-left:0;font-size:16px}
   .card{margin:-60px auto 0;border-radius:26px;padding:32px 30px 14px;box-shadow:0 24px 60px rgba(40,0,8,.16)}
   .btn:hover{filter:brightness(1.07)}
-  .chips button:hover{box-shadow:inset 0 0 0 1.6px var(--blue)}
   .foot{padding-top:20px}
   .hq{border-top:0}
 }
@@ -146,19 +155,18 @@ a.btn{text-align:center}
   <form id="form" novalidate autocomplete="on">
     <section class="sec" aria-labelledby="h-need">
       <h2 id="h-need">What do you need?</h2>
-      <div class="q" role="group" aria-labelledby="l-type"><p class="ql" id="l-type">Your business</p>
-        <div class="chips" data-name="type" data-one="1">
-          <button type="button" data-v="caterer">Caterer</button><button type="button" data-v="restaurant">Restaurant</button><button type="button" data-v="hotel">Hotel</button><button type="button" data-v="event">Wedding or event</button><button type="button" data-v="reseller">Reseller</button><button type="button" data-v="other">Other</button>
-        </div></div>
-      <div class="q" role="group" aria-labelledby="l-kg"><p class="ql" id="l-kg">About how much?</p>
-        <div class="chips" data-name="kg" data-one="1">
-          <button type="button" data-v="100-250">100 to 250 kg</button><button type="button" data-v="250-500">250 to 500 kg</button><button type="button" data-v="500-1000">500 kg to 1 tonne</button><button type="button" data-v="1000+">Over 1 tonne</button>
-        </div>
+      <div class="fields">
+      <div class="q"><label class="ql" id="l-type" for="dd-type">Your business</label>
+        <div class="dd" data-name="type" data-one="1"><button class="in dd-f" id="dd-type" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="ph" data-ph="Choose your business">Choose your business</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="dd-p" role="listbox" aria-labelledby="l-type" hidden><button type="button" role="option" aria-selected="false" data-v="caterer"><span>Caterer</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" role="option" aria-selected="false" data-v="restaurant"><span>Restaurant</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" role="option" aria-selected="false" data-v="hotel"><span>Hotel</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" role="option" aria-selected="false" data-v="event"><span>Wedding or event</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" role="option" aria-selected="false" data-v="reseller"><span>Reseller</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" role="option" aria-selected="false" data-v="other"><span>Other</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div></div>
+      <div class="q"><label class="ql" id="l-kg" for="dd-kg">About how much?</label>
+        <div class="dd" data-name="kg" data-one="1"><button class="in dd-f" id="dd-kg" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="ph" data-ph="Choose a quantity">Choose a quantity</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="dd-p" role="listbox" aria-labelledby="l-kg" hidden><button type="button" role="option" aria-selected="false" data-v="100-250"><span>100 to 250 kg</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" role="option" aria-selected="false" data-v="250-500"><span>250 to 500 kg</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" role="option" aria-selected="false" data-v="500-1000"><span>500 kg to 1 tonne</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" role="option" aria-selected="false" data-v="1000+"><span>Over 1 tonne</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>
         <p class="hint">Need less than 100 kg? <a href="/">Find your nearest Pearl Chicken shop</a> for this season's offer.</p></div>
-      <div class="q" role="group" aria-labelledby="l-pr"><p class="ql" id="l-pr">Which products? <small>(choose any)</small></p>
-        <div class="chips" data-name="products">
-          <button type="button" data-v="whole">Whole chicken</button><button type="button" data-v="fillet">Breast fillet</button><button type="button" data-v="mixed">Mixed portions</button>
-        </div></div>
+      <div class="q"><label class="ql" id="l-pr" for="dd-products">Which products? <small>(choose any)</small></label>
+        <div class="dd" data-name="products"><button class="in dd-f" id="dd-products" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="ph" data-ph="Choose products">Choose products</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="dd-p" role="listbox" aria-labelledby="l-pr" aria-multiselectable="true" hidden><button type="button" role="option" aria-selected="false" data-v="whole"><span>Whole chicken</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" role="option" aria-selected="false" data-v="fillet"><span>Breast fillet</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" role="option" aria-selected="false" data-v="mixed"><span>Mixed portions</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div></div>
+      </div>
     </section>
 
     <section class="sec" aria-labelledby="h-details">
@@ -208,13 +216,30 @@ var $=function(id){return document.getElementById(id)};
 var SRC=(function(){try{var q=new URLSearchParams(location.search);return (q.get("utm_source")||q.get("src")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40)||null}catch(e){return null}})();
 var SID=(function(){try{var k="feast_sid",v=sessionStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12);sessionStorage.setItem(k,v)}return v}catch(e){return null}})();
 var LBL={caterer:"Caterer",restaurant:"Restaurant",hotel:"Hotel",event:"Wedding or event",reseller:"Reseller",other:"Other","100-250":"100 to 250 kg","250-500":"250 to 500 kg","500-1000":"500 kg to 1 tonne","1000+":"Over 1 tonne",whole:"Whole chicken",fillet:"Breast fillet",mixed:"Mixed portions"};
-function chips(name){return document.querySelector('.chips[data-name="'+name+'"]')}
-function picked(name){return [].map.call(chips(name).querySelectorAll('button[aria-pressed=true]'),function(b){return b.getAttribute("data-v")})}
-[].forEach.call(document.querySelectorAll(".chips"),function(g){var one=g.hasAttribute("data-one");
-  [].forEach.call(g.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed","false");
-    b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")==="true";
-      if(one)[].forEach.call(g.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed","false")});
-      b.setAttribute("aria-pressed",one?"true":String(!on));g.classList.remove("bad")})})});
+/* Styled dropdowns. Single choice closes on pick; "Which products?" allows several and closes with Done. */
+function chips(name){return document.querySelector('.dd[data-name="'+name+'"]')}
+function picked(name){return [].map.call(chips(name).querySelectorAll('[aria-selected=true]'),function(b){return b.getAttribute("data-v")})}
+[].forEach.call(document.querySelectorAll(".dd"),function(d){
+  var one=d.hasAttribute("data-one"),f=d.querySelector(".dd-f"),lab=f.querySelector("span"),P=d.querySelector(".dd-p"),opts=[].slice.call(P.querySelectorAll("[role=option]"));
+  if(!one){var dn=document.createElement("button");dn.type="button";dn.className="dd-done";dn.textContent="Done";P.appendChild(dn);dn.onclick=function(){close(true)}}
+  function show(){var v=opts.filter(function(o){return o.getAttribute("aria-selected")==="true"}).map(function(o){return o.textContent});
+    if(v.length){lab.textContent=v.join(", ");lab.className=""}else{lab.textContent=lab.getAttribute("data-ph");lab.className="ph"}}
+  function open(){[].forEach.call(document.querySelectorAll(".dd"),function(x){if(x!==d&&x._close)x._close(false)});P.hidden=false;f.setAttribute("aria-expanded","true");
+    var s0=opts.filter(function(o){return o.getAttribute("aria-selected")==="true"})[0]||opts[0];s0.focus()}
+  function close(back){if(P.hidden)return;P.hidden=true;f.setAttribute("aria-expanded","false");if(back)f.focus()}
+  d._close=close;
+  f.addEventListener("click",function(){P.hidden?open():close(false)});
+  f.addEventListener("keydown",function(e){if((e.key==="ArrowDown"||e.key==="ArrowUp")&&P.hidden){e.preventDefault();open()}});
+  opts.forEach(function(o){o.addEventListener("click",function(){
+    if(one){opts.forEach(function(x){x.setAttribute("aria-selected","false")});o.setAttribute("aria-selected","true")}
+    else o.setAttribute("aria-selected",String(o.getAttribute("aria-selected")!=="true"));
+    d.classList.remove("bad");show();if(one)close(true)})});
+  P.addEventListener("keydown",function(e){var all=[].slice.call(P.querySelectorAll("button")),i=all.indexOf(document.activeElement);
+    if(e.key==="Escape"){e.preventDefault();close(true)}
+    else if(e.key==="ArrowDown"){e.preventDefault();all[Math.min(all.length-1,i+1)].focus()}
+    else if(e.key==="ArrowUp"){e.preventDefault();all[Math.max(0,i-1)].focus()}});
+  document.addEventListener("click",function(e){if(!d.contains(e.target))close(false)});
+  d.addEventListener("focusout",function(e){if(e.relatedTarget&&!d.contains(e.relatedTarget))close(false)})});
 
 /* Date picker: styled calendar, today to 6 months ahead. The chosen day is kept as YYYY-MM-DD (local parts) in data-value on the field. */
 (function(){
@@ -257,8 +282,8 @@ function picked(name){return [].map.call(chips(name).querySelectorAll('button[ar
   wrap.addEventListener("focusout",function(e){if(e.relatedTarget&&!wrap.contains(e.relatedTarget))closeP(false)});
 })();
 
-function bad(el,msg){var e=$("err");e.textContent=msg;[].forEach.call(document.querySelectorAll("[aria-invalid]"),function(x){x.removeAttribute("aria-invalid")});[].forEach.call(document.querySelectorAll(".chips.bad"),function(x){x.classList.remove("bad")});
-  if(el){if(el.classList.contains("chips")){el.classList.add("bad");el=el.querySelector("button")}else el.setAttribute("aria-invalid","true");try{el.focus()}catch(x){}}return false}
+function bad(el,msg){var e=$("err");e.textContent=msg;[].forEach.call(document.querySelectorAll("[aria-invalid]"),function(x){x.removeAttribute("aria-invalid")});[].forEach.call(document.querySelectorAll(".dd.bad"),function(x){x.classList.remove("bad")});
+  if(el){if(el.classList.contains("dd")){el.classList.add("bad");el=el.querySelector(".dd-f")}else el.setAttribute("aria-invalid","true");try{el.focus()}catch(x){}}return false}
 function validate(){
   $("err").textContent="";
   if(!picked("type").length)return bad(chips("type"),"Tell us what kind of business you are.");
