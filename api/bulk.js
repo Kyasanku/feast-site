@@ -5,7 +5,7 @@ const tag = (v) => (typeof v === "string" && v ? v.replace(/[^a-zA-Z0-9_-]/g, ""
 const TYPES = ["caterer", "restaurant", "hotel", "event", "reseller", "other"];
 const BANDS = ["100-250", "250-500", "500-1000", "1000+"];
 const PRODUCTS = ["whole", "fillet", "other"];
-const SIZES = ["1.0-1.2", "1.2-1.4", "1.4-1.6", "1.6+", "other"];
+const SIZES = ["0.9-1.19", "1.2-1.49", "1.5-1.99", "other"];
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).end();
   res.setHeader("Cache-Control", "no-store");

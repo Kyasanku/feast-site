@@ -594,7 +594,7 @@ $("f-shop").addEventListener("submit",function(e){e.preventDefault();
 
 /* ---------- Bulk requests (caterers, restaurants, events) ---------- */
 var VR=[],VF="all",VNEXT={"new":"called",called:"quoted",quoted:"won",won:"lost",lost:"new"},VLAB={"new":"New",called:"Called",quoted:"Quoted",won:"Won",lost:"Lost"};
-var BT={caterer:"Caterer",restaurant:"Restaurant",hotel:"Hotel",event:"Wedding or event",reseller:"Reseller",other:"Other"},BK={"100-250":"100–250 kg","250-500":"250–500 kg","500-1000":"500 kg–1 t","1000+":"Over 1 t"},BP={whole:"Whole chicken",fillet:"Breast fillet",other:"Other",mixed:"Mixed portions"},BS={"1.0-1.2":"1.0–1.2 kg","1.2-1.4":"1.2–1.4 kg","1.4-1.6":"1.4–1.6 kg","1.6+":"1.6 kg+",other:"size to agree"};
+var BT={caterer:"Caterer",restaurant:"Restaurant",hotel:"Hotel",event:"Wedding or event",reseller:"Reseller",other:"Other"},BK={"100-250":"100–250 kg","250-500":"250–500 kg","500-1000":"500 kg–1 t","1000+":"Over 1 t"},BP={whole:"Whole chicken",fillet:"Breast fillet",other:"Other",mixed:"Mixed portions"},BS={"0.9-1.19":"0.9–1.19 kg","1.2-1.49":"1.2–1.49 kg","1.5-1.99":"1.5–1.99 kg",other:"size to agree"};
 function btype(r){return r.business_type==="other"&&r.business_other?r.business_other:BT[r.business_type]}
 function ugx(n){return (+n||0).toLocaleString("en-US")}
 function vwhen(iso){var d=new Date(iso);if(isNaN(d))return "";var o={};new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Kampala",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d).forEach(function(p){o[p.type]=p.value});return o.day+" "+o.month+", "+o.hour+":"+o.minute}
@@ -798,10 +798,10 @@ function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala",
   else if(fn==="feast_admin_shops")r=demo.s.slice();
   else if(fn==="feast_admin_set_active"){demo.s.forEach(function(s){if(s.id===a.p_id)s.active=a.p_active});r={}}
   else if(fn==="feast_admin_bulk_requests"){if(!demo.v){var T=function(h,m){return "2026-12-0"+h+"T"+m+"Z"};demo.v=[
-    {id:4,created_at:T(8,"10:05:00"),business:"Tasty Bites Catering",contact:"Sarah Namubiru",phone:"+256772345678",business_type:"caterer",area:"Ntinda",kg_band:"250-500",products:["whole","fillet"],bird_size:"1.2-1.4",needed_by:"2026-12-20",note:"Two weddings on the same weekend.",source:"facebook",status:"new"},
+    {id:4,created_at:T(8,"10:05:00"),business:"Tasty Bites Catering",contact:"Sarah Namubiru",phone:"+256772345678",business_type:"caterer",area:"Ntinda",kg_band:"250-500",products:["whole","fillet"],bird_size:"1.2-1.49",needed_by:"2026-12-20",note:"Two weddings on the same weekend.",source:"facebook",status:"new"},
     {id:3,created_at:T(7,"15:42:00"),business:"Kololo Grill House",contact:"Peter Okello",phone:"+256701223344",business_type:"restaurant",area:"Kololo",kg_band:"100-250",products:["fillet"],needed_by:null,note:null,source:"tiktok",status:"called"},
     {id:2,created_at:T(6,"09:20:00"),business:"Nakato & Sons Events",contact:"Grace Atim",phone:"+256752111909",business_type:"event",area:"Mukono",kg_band:"500-1000",products:["whole","other"],bird_size:"other",needed_by:"2026-12-26",note:null,source:"instagram",status:"quoted"},
-    {id:1,created_at:T(5,"07:30:00"),business:"Lakeview Hotel",contact:"David Ssemakula",phone:"+256700998877",business_type:"hotel",area:"Entebbe",kg_band:"1000+",products:["whole","fillet"],bird_size:"1.4-1.6",needed_by:"2026-12-23",note:"Monthly supply after the season too.",source:null,status:"won"}]}
+    {id:1,created_at:T(5,"07:30:00"),business:"Lakeview Hotel",contact:"David Ssemakula",phone:"+256700998877",business_type:"hotel",area:"Entebbe",kg_band:"1000+",products:["whole","fillet"],bird_size:"1.5-1.99",needed_by:"2026-12-23",note:"Monthly supply after the season too.",source:null,status:"won"}]}
     r=demo.v.slice()}
   else if(fn==="feast_admin_set_bulk_status"){(demo.v||[]).forEach(function(v){if(v.id===a.p_id)v.status=a.p_status});r={}}
   else if(/^feast_admin_(orders|confirm_order|reject_order|vouchers|check_voucher|redeem_voucher)$/.test(fn)){
