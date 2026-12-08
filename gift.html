@@ -116,15 +116,31 @@ body.tm{padding-top:36px}
 .prog i{width:22px;height:22px;border-radius:50%;background:#ECECF1;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:800}
 .prog .on{color:var(--ink)}.prog .on i{background:var(--red);color:#fff}.prog .ok i{background:#0A7A3C;color:#fff}
 .prog b{width:18px;height:2px;background:var(--line);border-radius:2px}
-.nets{display:flex;gap:8px;margin-top:12px}
-.net{flex:1;min-height:48px;border-radius:99px;box-shadow:inset 0 0 0 1.6px var(--line);font-weight:800;font-size:14.5px;background:#fff}
-.net[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
-.pay{background:var(--yel);color:var(--blue);border-radius:16px;padding:16px 14px;text-align:center;margin-top:12px}
+.ql2{font-size:12.5px;font-weight:700;color:var(--mute);margin-top:12px}
+.nets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:7px}
+.net{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;border-radius:16px;font-weight:900;font-size:17px;line-height:1.1;transition:transform .12s,box-shadow .12s,opacity .12s}
+.net small{font-size:11.5px;font-weight:700;opacity:.85}
+.net img{height:30px;width:auto;margin-bottom:4px}
+.net:active{transform:scale(.97)}
+.net-mtn{background:#FFCB05;color:#111}
+.net-airtel{background:#E40000;color:#fff}
+.net[aria-pressed=false]{opacity:.45}
+.net[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--ink)}
+.net .tk{position:absolute;top:7px;right:7px;width:22px;height:22px;border-radius:50%;background:#fff;color:#0A7A3C;display:none;place-items:center}
+.net .tk svg{width:14px;height:14px}
+.net[aria-pressed=true] .tk{display:grid}
+.pay{background:#FFCB05;color:#111;border-radius:16px;padding:16px 14px;text-align:center;margin-top:14px}
+.pay.airtel{background:#E40000;color:#fff}
+.pay.airtel .mc{color:#fff}
+.pay.airtel .cp{color:#E40000}
 .pay .sm{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .pay .amt{font-size:clamp(28px,8vw,34px);font-weight:900;line-height:1.1;margin-top:2px}
 .pay .mc{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(36px,12vw,52px);font-weight:900;letter-spacing:.08em;line-height:1.1;margin-top:4px;color:var(--ink);word-break:break-all}
-.pay .cp{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;background:#fff;color:var(--blue);font-weight:800;font-size:13.5px;margin-top:8px}
-.pay .nm{font-size:13px;font-weight:700;margin-top:12px;line-height:1.35}
+.pay .cp{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;background:#fff;color:#111;font-weight:800;font-size:13.5px;margin-top:8px}
+.pay .nm{background:#fff;color:var(--ink);border-radius:12px;padding:11px 12px;margin-top:14px;line-height:1.25}
+.pay .nm small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.pay .nm b{display:block;font-size:clamp(17px,5vw,20px);font-weight:900;margin-top:3px;letter-spacing:.01em}
+.pay .nm span{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:4px}
 .stp{margin:14px 0 0 20px;display:grid;gap:7px;font-weight:600;font-size:14.5px;line-height:1.4}
 .stp b{font-weight:800}
 .row2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px}
@@ -211,16 +227,18 @@ body.tm{padding-top:36px}
 
   <form id="f2" novalidate hidden autocomplete="off">
     <h2 class="h-s" id="h-pay" tabindex="-1">Pay with Mobile Money</h2>
-    <div class="nets" id="nets" role="group" aria-label="Mobile money network"></div>
-    <div class="pay">
+    <p class="ql2" id="l-net">Choose how you will pay</p>
+    <div class="nets" id="nets" role="group" aria-labelledby="l-net"></div>
+    <div class="pay" id="pay">
       <div class="sm">Pay</div><div class="amt" id="pay-amt">UGX 0</div>
       <div class="sm" style="margin-top:14px">Merchant code</div>
       <div class="mc" id="pay-code">000000</div>
       <button type="button" class="cp" id="cp">Copy</button>
-      <div class="nm" id="pay-nm">Name shown: BIYINZIKA POULTRY</div>
+      <div class="nm"><small>Check the name on your phone</small><b id="pay-nm">BIYINZIKA POULTRY</b><span>Only confirm if your phone shows this name.</span></div>
     </div>
     <ol class="stp" id="stp"></ol>
     <div class="fields" style="margin-top:16px">
+      <div><label for="payer">Phone number you paid from</label><input class="in" id="payer" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" maxlength="30" required></div>
       <div><label for="txn">Transaction ID <small>(from the payment message you receive)</small></label><input class="in" id="txn" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="40" required></div>
     </div>
     <p class="err" id="err2" role="alert"></p>
@@ -244,6 +262,7 @@ var $=function(id){return document.getElementById(id)};
 var PRICE=13800,MAXQ=100,FILE=location.protocol==="file:";
 var QS=(function(){try{return new URLSearchParams(location.search)}catch(e){return {get:function(){return null}}}})();
 var TEST=FILE||QS.get("test")==="1";
+var LOGO={mtn:"",airtel:""};/* add logo file paths here when the official logos are in the folder, e.g. "/mtn-momo.png" */
 var CFG={open:FILE,mtn:FILE?"000000":"",airtel:FILE?"111111":""},NET="mtn",ST={};
 var SRC=(function(){try{return (QS.get("utm_source")||QS.get("src")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40)||null}catch(e){return null}})();
 var SID=(function(){try{var k="feast_sid",v=sessionStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12);sessionStorage.setItem(k,v)}return v}catch(e){return null}})();
@@ -291,13 +310,17 @@ function codeFor(n){return n==="airtel"?CFG.airtel:CFG.mtn}
 function renderPay(){
   var s=calc(),t="UGX "+fmt(s.t);ST.total=s.t;
   var avail=["mtn","airtel"].filter(function(n){return codeFor(n)});if(avail.indexOf(NET)<0&&avail.length)NET=avail[0];
-  var N=$("nets");N.innerHTML="";avail.forEach(function(n){var b=el("button","net",n==="mtn"?"MTN MoMo":"Airtel Money");b.type="button";b.setAttribute("aria-pressed",n===NET);b.onclick=function(){NET=n;renderPay()};N.appendChild(b)});
-  N.hidden=avail.length<2;
-  var code=codeFor(NET)||"";$("pay-amt").textContent=t;$("pay-code").textContent=code;$("pay-nm").textContent="Name shown: "+(NET==="airtel"?"BIYINZIKA POULTRY KAWEMPE DC":"BIYINZIKA POULTRY");$("cp").textContent="Copy";
+  var N=$("nets");N.innerHTML="";avail.forEach(function(n){var b=el("button","net net-"+n);b.type="button";b.setAttribute("aria-pressed",n===NET);
+    var lg=LOGO[n];if(lg){var im=el("img");im.src=lg;im.alt="";b.appendChild(im)}
+    b.appendChild(el("span","",n==="mtn"?"MTN MoMo":"Airtel Money"));b.appendChild(el("small","",n==="mtn"?"Dial *165*3#":"Dial *185*9#"));
+    var tk=el("span","tk");tk.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';b.appendChild(tk);
+    b.setAttribute("aria-label",n==="mtn"?"Pay with MTN MoMo":"Pay with Airtel Money");b.onclick=function(){NET=n;renderPay()};N.appendChild(b)});
+  N.hidden=avail.length<2;$("l-net").hidden=avail.length<2;$("pay").className="pay"+(NET==="airtel"?" airtel":"");
+  var code=codeFor(NET)||"";$("pay-amt").textContent=t;$("pay-code").textContent=code;$("pay-nm").textContent=NET==="airtel"?"BIYINZIKA POULTRY KAWEMPE DC":"BIYINZIKA POULTRY";$("cp").textContent="Copy";
   var L=$("stp");L.innerHTML="";
   var dial=NET==="airtel"?"*185*9#":"*165*3#";
   [["Dial ",dial],["Enter merchant code ",code],["Enter amount ",String(s.t)],["Confirm with your PIN",""]].forEach(function(p){var li=el("li","",p[0]);if(p[1])li.appendChild(el("b","",p[1]));L.appendChild(li)})}
-$("f1").addEventListener("submit",function(e){e.preventDefault();if(!validate1())return;var s=calc();if(window.px)px("InitiateCheckout",{value:s.t,currency:"UGX",num_items:s.n,content_name:"gift_voucher"});renderPay();setStep(2);$("h-pay").focus()});
+$("f1").addEventListener("submit",function(e){e.preventDefault();if(!validate1())return;if(!$("payer").value.trim())$("payer").value=$("phone").value.trim();var s=calc();if(window.px)px("InitiateCheckout",{value:s.t,currency:"UGX",num_items:s.n,content_name:"gift_voucher"});renderPay();setStep(2);$("h-pay").focus()});
 $("back").addEventListener("click",function(){$("err2").textContent="";setStep(1)});
 $("cp").addEventListener("click",function(){var c=$("pay-code").textContent,b=$("cp");
   function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1800)}
@@ -313,9 +336,11 @@ function post(body){
 $("f2").addEventListener("submit",function(e){e.preventDefault();
   if($("go2").disabled)return;$("err2").textContent="";
   var txn=$("txn").value.replace(/[\s-]/g,"").toUpperCase();
+  var pd=$("payer").value.replace(/[\s-]/g,"").replace(/^\+/,"");
+  if(!/^\d{9,15}$/.test(pd))return bad("err2",$("payer"),"Enter the phone number you paid from, 9 to 15 digits.");
   if(!/^[A-Z0-9]{6,24}$/.test(txn))return bad("err2",$("txn"),"Enter the transaction ID from your payment message, 6 to 24 letters or numbers.");
   bad("err2",null,"");
-  var s=calc(),body={buyer:$("buyer").value.trim(),phone:$("phone").value.trim(),qty_1kg:s.a,qty_2kg:s.b,qty_3kg:s.c,network:NET,txn_id:txn,recipient:$("recipient").value.trim(),message:$("message").value.trim(),source:SRC,session:SID,website:$("website").value,test:TEST};
+  var s=calc(),body={buyer:$("buyer").value.trim(),phone:$("phone").value.trim(),qty_1kg:s.a,qty_2kg:s.b,qty_3kg:s.c,network:NET,payer_phone:$("payer").value.trim(),txn_id:txn,recipient:$("recipient").value.trim(),message:$("message").value.trim(),source:SRC,session:SID,website:$("website").value,test:TEST};
   var g=$("go2");g.disabled=true;g.textContent="Sending…";
   post(body).then(function(d){var to=FILE?"order.html?o=demo-pending":"/order?o="+encodeURIComponent(d.token);if(window.px&&!TEST){px("Purchase",{value:s.t,currency:"UGX",num_items:s.n,content_name:"gift_voucher"});setTimeout(function(){location.href=to},350)}else location.href=to}).catch(function(err){
     g.disabled=false;g.textContent="I have paid";
