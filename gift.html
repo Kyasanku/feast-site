@@ -217,7 +217,7 @@ body.tm{padding-top:36px}
       <div class="sm" style="margin-top:14px">Merchant code</div>
       <div class="mc" id="pay-code">000000</div>
       <button type="button" class="cp" id="cp">Copy</button>
-      <div class="nm">Name shown: Biyinzika Poultry International Limited</div>
+      <div class="nm" id="pay-nm">Name shown: BIYINZIKA POULTRY</div>
     </div>
     <ol class="stp" id="stp"></ol>
     <div class="fields" style="margin-top:16px">
@@ -293,7 +293,7 @@ function renderPay(){
   var avail=["mtn","airtel"].filter(function(n){return codeFor(n)});if(avail.indexOf(NET)<0&&avail.length)NET=avail[0];
   var N=$("nets");N.innerHTML="";avail.forEach(function(n){var b=el("button","net",n==="mtn"?"MTN MoMo":"Airtel Money");b.type="button";b.setAttribute("aria-pressed",n===NET);b.onclick=function(){NET=n;renderPay()};N.appendChild(b)});
   N.hidden=avail.length<2;
-  var code=codeFor(NET)||"";$("pay-amt").textContent=t;$("pay-code").textContent=code;$("cp").textContent="Copy";
+  var code=codeFor(NET)||"";$("pay-amt").textContent=t;$("pay-code").textContent=code;$("pay-nm").textContent="Name shown: "+(NET==="airtel"?"BIYINZIKA POULTRY KAWEMPE DC":"BIYINZIKA POULTRY");$("cp").textContent="Copy";
   var L=$("stp");L.innerHTML="";
   var dial=NET==="airtel"?"*185*9#":"*165*3#";
   [["Dial ",dial],["Enter merchant code ",code],["Enter amount ",String(s.t)],["Confirm with your PIN",""]].forEach(function(p){var li=el("li","",p[0]);if(p[1])li.appendChild(el("b","",p[1]));L.appendChild(li)})}

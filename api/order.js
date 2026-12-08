@@ -10,7 +10,7 @@ const tag = (v) => (typeof v === "string" && v ? v.replace(/[^a-zA-Z0-9_-]/g, ""
 async function config() {
   const r = await sb("feast_settings?select=key,value&key=in.(momo_mtn,momo_airtel)");
   const set = {}; (r.ok && Array.isArray(r.data) ? r.data : []).forEach((x) => { set[x.key] = x.value || ""; });
-  return { open: !!(set.momo_mtn || set.momo_airtel), mtn: set.momo_mtn || "", airtel: set.momo_airtel || "", name: NAME, price: PRICE };
+  return { open: !!(set.momo_mtn || set.momo_airtel), mtn: set.momo_mtn || "", airtel: set.momo_airtel || "", name: NAME, names: { mtn: "BIYINZIKA POULTRY", airtel: "BIYINZIKA POULTRY KAWEMPE DC" }, price: PRICE };
 }
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
