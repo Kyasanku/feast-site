@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#C8102E;--red-d:#9E0B22;--blue:#003399;--yel:#FFCC00;--ink:#18181C;--mute:#6A6A75;--line:#E9E9EF}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -270,7 +270,7 @@ function load(){
 var IMG={},BLOBS={},BASE=null,FONTP=null,JPG="image/jpeg";
 function loadImg(src){if(IMG[src])return IMG[src];IMG[src]=new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){rej(new Error("image"))};i.src=src});return IMG[src]}
 function fonts(){if(FONTP)return FONTP;var f=document.fonts;if(!f||!f.load)return FONTP=Promise.resolve();
-  return FONTP=Promise.all(["600 30px Montserrat","700 48px Montserrat","800 26px Montserrat","900 84px Montserrat"].map(function(x){return f.load(x,"AaBbZz UGX 0123456789 PC-“”…")})).catch(function(){})}
+  return FONTP=Promise.all(["800 40px Montserrat","900 60px Montserrat","italic 700 48px Montserrat"].map(function(x){return f.load(x,"AaBbZz UGX 0123456789 PC-“”…")})).catch(function(){})}
 /* the two base pictures and the fonts are loaded once and shared by every voucher */
 function base(){return BASE||(BASE=Promise.all([loadImg("voucher-front.jpg"),loadImg("voucher-back.jpg"),fonts()]))}
 function spaced(ctx,text,cx,cy,gap){var w=0,i,ws=[];for(i=0;i<text.length;i++){ws.push(ctx.measureText(text[i]).width);w+=ws[i]}w+=gap*(text.length-1);var x=cx-w/2;
@@ -290,32 +290,27 @@ function drawVoucher(code,kg){
   return base().then(function(a){
     var c=document.createElement("canvas");c.width=1600;c.height=1510;var x=c.getContext("2d");
     x.drawImage(a[0],0,0,1600,755);x.drawImage(a[1],0,755,1600,755);
-    var OY=755;x.textBaseline="middle";x.textAlign="center";
-    /* For and From, centred in their white tags */
-    var t=fitLine(x,to,300,40,22,"900");x.fillStyle="#C6001E";x.fillText(t,741.5,OY+113);
-    t=fitLine(x,from,300,40,22,"800");x.fillStyle="#0B5A8E";x.fillText(t,1239.5,OY+113);
+    var OY=755,BLUE="#0A578B",YEL="#FFCC00";x.textBaseline="middle";
+    /* names under the labels, no boxes: the recipient is the hero */
+    x.textAlign="left";
+    var t=fitLine(x,to,600,64,30,"900");x.fillStyle=YEL;x.fillText(t,511,OY+146);
+    t=fitLine(x,from,390,40,24,"800");x.fillStyle="#fff";x.fillText(t,1154,OY+146);
     /* message, centred in the cream panel; the font shrinks until it fits in up to 4 lines */
-    var q="“"+msg+"”",size=48,lines,lh,maxW=880,maxH=232;
-    for(;;){x.font="700 "+size+"px Montserrat, sans-serif";lines=wrap(x,q,maxW);lh=Math.round(size*1.28);if((lines.length<=4&&lines.length*lh<=maxH)||size<=26)break;size-=2}
+    x.textAlign="center";
+    var q="“"+msg+"”",size=48,lines,lh,maxW=880,maxH=232,F=function(z){return "italic 700 "+z+"px Montserrat, sans-serif"};
+    for(;;){x.font=F(size);lines=wrap(x,q,maxW);lh=Math.round(size*1.28);if((lines.length<=4&&lines.length*lh<=maxH)||size<=26)break;size-=2}
     /* balance the lines so no single word sits alone on the last line */
     if(lines.length>1&&lines.length<=4){var n=lines.length,lo=300,hi=maxW;while(hi-lo>4){var mid=(lo+hi)/2;if(wrap(x,q,mid).length>n)lo=mid;else hi=mid}lines=wrap(x,q,hi)}
     if(lines.length>4){lines=lines.slice(0,4);var L=lines[3];while(L.length>1&&x.measureText(L+"…”").width>maxW)L=L.slice(0,-1);lines[3]=L.replace(/[\s“”]+$/,"")+"…”"}
     x.fillStyle="#0B3C66";var y0=OY+326-(lines.length-1)*lh/2;
     lines.forEach(function(l,i){x.fillText(l,991,y0+i*lh)});
-    /* value on the yellow strip, reading bottom to top (redrawn so 2 kg and 3 kg vouchers show their own value) */
-    x.fillStyle="#FFCC00";x.fillRect(282,OY+196,48,414);
-    x.save();x.translate(306,OY+401);x.rotate(-Math.PI/2);x.textAlign="left";
-    var lab="Voucher Value: ",val="UGX "+fmt(kg*PRICE),vs=30;
-    x.font="600 "+vs+"px Montserrat, sans-serif";var w1=x.measureText(lab).width;x.font="800 "+vs+"px Montserrat, sans-serif";var w2=x.measureText(val).width;
-    var sx=-(w1+w2)/2;x.font="600 "+vs+"px Montserrat, sans-serif";x.fillStyle="#C6001E";x.fillText(lab,sx,0);
-    x.font="800 "+vs+"px Montserrat, sans-serif";x.fillStyle="#0B5A8E";x.fillText(val,sx+w1,0);x.restore();
-    /* code, rotated to read bottom to top, centred in the white panel */
-    x.save();x.translate(169,OY+376.5);x.rotate(-Math.PI/2);x.textAlign="left";
-    x.font="800 26px Montserrat, sans-serif";x.fillStyle="#0B5A8E";spaced(x,"VOUCHER CODE",0,-40,5);
-    var cs=84,gap=4;x.font="900 "+cs+"px Montserrat, sans-serif";
-    while(spacedW(x,code,gap)>540&&cs>40){cs-=2;x.font="900 "+cs+"px Montserrat, sans-serif"}
-    x.fillStyle="#18181C";spaced(x,code,0,18,gap);
-    x.restore();
+    /* yellow strip: code under "Voucher Code:", and the gift size and value redrawn for this voucher */
+    x.fillStyle=YEL;x.fillRect(16,OY+248,330,58);x.fillRect(16,OY+504,330,42);
+    x.fillStyle=BLUE;x.font="900 56px Montserrat, sans-serif";x.fillText(kg+" KG",181,OY+278);
+    t=fitLine(x,"UGX "+fmt(kg*PRICE),300,40,24,"800");x.fillText(t,181,OY+525);
+    var cs=48,gap=3;x.font="900 "+cs+"px Montserrat, sans-serif";
+    while(spacedW(x,code,gap)>300&&cs>26){cs-=2;x.font="900 "+cs+"px Montserrat, sans-serif"}
+    x.textAlign="left";x.fillStyle="#18181C";spaced(x,code,181,OY+124,gap);
     return new Promise(function(res,rej){c.toBlob(function(b){c.width=c.height=0;b?res(b):rej(new Error("blob"))},JPG,0.9)})})}
 function fname(code){var n=((CUR&&CUR.recipient)||"").normalize("NFKD").replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/\s+/g,"-").slice(0,30);return (n?"Feast-for-"+n+"-":"Pearl-Chicken-voucher-")+code+".jpg"}
 function download(code){var b=BLOBS[code];if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fname(code);document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
