@@ -270,24 +270,45 @@ function load(){
 var IMG={},BLOBS={},BASE=null,FONTP=null,JPG="image/jpeg";
 function loadImg(src){if(IMG[src])return IMG[src];IMG[src]=new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){rej(new Error("image"))};i.src=src});return IMG[src]}
 function fonts(){if(FONTP)return FONTP;var f=document.fonts;if(!f||!f.load)return FONTP=Promise.resolve();
-  return FONTP=Promise.all(["500 128px Montserrat","900 128px Montserrat","800 26px Montserrat"].map(function(x){return f.load(x,"UGX 0123456789 PC-")})).catch(function(){})}
+  return FONTP=Promise.all(["600 30px Montserrat","700 48px Montserrat","800 26px Montserrat","900 84px Montserrat"].map(function(x){return f.load(x,"AaBbZz UGX 0123456789 PC-“”…")})).catch(function(){})}
 /* the two base pictures and the fonts are loaded once and shared by every voucher */
 function base(){return BASE||(BASE=Promise.all([loadImg("voucher-front.jpg"),loadImg("voucher-back.jpg"),fonts()]))}
 function spaced(ctx,text,cx,cy,gap){var w=0,i,ws=[];for(i=0;i<text.length;i++){ws.push(ctx.measureText(text[i]).width);w+=ws[i]}w+=gap*(text.length-1);var x=cx-w/2;
   for(i=0;i<text.length;i++){ctx.fillText(text[i],x,cy);x+=ws[i]+gap}return w}
 function spacedW(ctx,text,gap){var w=0;for(var i=0;i<text.length;i++)w+=ctx.measureText(text[i]).width;return w+gap*(text.length-1)}
+/* Fit one line of text into a box: shrink the font until it fits, then cut with an ellipsis if it still does not. */
+function fitLine(x,text,maxW,size,min,weight){x.font=weight+" "+size+"px Montserrat, sans-serif";
+  while(x.measureText(text).width>maxW&&size>min){size-=1;x.font=weight+" "+size+"px Montserrat, sans-serif"}
+  if(x.measureText(text).width>maxW){while(text.length>1&&x.measureText(text+"…").width>maxW)text=text.slice(0,-1);text=text.replace(/\s+$/,"")+"…"}return text}
+/* Wrap the message into lines that fit the cream panel. Long words are broken. */
+function wrap(x,text,maxW){var words=text.split(/\s+/),lines=[],cur="";
+  words.forEach(function(w){while(x.measureText(w).width>maxW){var i=w.length;while(i>1&&x.measureText(w.slice(0,i)).width>maxW)i--;if(cur){lines.push(cur);cur=""}lines.push(w.slice(0,i));w=w.slice(i)}
+    var t=cur?cur+" "+w:w;if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);return lines}
+var DEFAULT_MSG="Enjoy the Feast this festive season!";
 function drawVoucher(code,kg){
+  var d=CUR||{},to=(d.recipient||"").trim()||"You",from=((d.buyer||"").trim().split(/\s+/)[0])||"A friend",msg=(d.message||"").replace(/\s+/g," ").trim()||DEFAULT_MSG;
   return base().then(function(a){
     var c=document.createElement("canvas");c.width=1600;c.height=1510;var x=c.getContext("2d");
     x.drawImage(a[0],0,0,1600,755);x.drawImage(a[1],0,755,1600,755);
-    var OY=755;x.textBaseline="middle";x.textAlign="left";x.fillStyle="#C6001E";
-    /* value in the white pill */
-    var amount=fmt(kg*PRICE),size=128,w1,w2;
-    function measure(){x.font="500 "+size+"px Montserrat, sans-serif";w1=x.measureText("UGX ").width;x.font="900 "+size+"px Montserrat, sans-serif";w2=x.measureText(amount).width}
-    measure();if(w1+w2>720){size=Math.floor(size*720/(w1+w2));measure()}
-    var sx=984.5-(w1+w2)/2,vy=OY+263.5+size*0.035;
-    x.font="500 "+size+"px Montserrat, sans-serif";x.fillText("UGX ",sx,vy);
-    x.font="900 "+size+"px Montserrat, sans-serif";x.fillText(amount,sx+w1,vy);
+    var OY=755;x.textBaseline="middle";x.textAlign="center";
+    /* For and From, centred in their white tags */
+    var t=fitLine(x,to,300,40,22,"900");x.fillStyle="#C6001E";x.fillText(t,741.5,OY+113);
+    t=fitLine(x,from,300,40,22,"800");x.fillStyle="#0B5A8E";x.fillText(t,1239.5,OY+113);
+    /* message, centred in the cream panel; the font shrinks until it fits in up to 4 lines */
+    var q="“"+msg+"”",size=48,lines,lh,maxW=880,maxH=232;
+    for(;;){x.font="700 "+size+"px Montserrat, sans-serif";lines=wrap(x,q,maxW);lh=Math.round(size*1.28);if((lines.length<=4&&lines.length*lh<=maxH)||size<=26)break;size-=2}
+    /* balance the lines so no single word sits alone on the last line */
+    if(lines.length>1&&lines.length<=4){var n=lines.length,lo=300,hi=maxW;while(hi-lo>4){var mid=(lo+hi)/2;if(wrap(x,q,mid).length>n)lo=mid;else hi=mid}lines=wrap(x,q,hi)}
+    if(lines.length>4){lines=lines.slice(0,4);var L=lines[3];while(L.length>1&&x.measureText(L+"…”").width>maxW)L=L.slice(0,-1);lines[3]=L.replace(/[\s“”]+$/,"")+"…”"}
+    x.fillStyle="#0B3C66";var y0=OY+326-(lines.length-1)*lh/2;
+    lines.forEach(function(l,i){x.fillText(l,991,y0+i*lh)});
+    /* value on the yellow strip, reading bottom to top (redrawn so 2 kg and 3 kg vouchers show their own value) */
+    x.fillStyle="#FFCC00";x.fillRect(282,OY+196,48,414);
+    x.save();x.translate(306,OY+401);x.rotate(-Math.PI/2);x.textAlign="left";
+    var lab="Voucher Value: ",val="UGX "+fmt(kg*PRICE),vs=30;
+    x.font="600 "+vs+"px Montserrat, sans-serif";var w1=x.measureText(lab).width;x.font="800 "+vs+"px Montserrat, sans-serif";var w2=x.measureText(val).width;
+    var sx=-(w1+w2)/2;x.font="600 "+vs+"px Montserrat, sans-serif";x.fillStyle="#C6001E";x.fillText(lab,sx,0);
+    x.font="800 "+vs+"px Montserrat, sans-serif";x.fillStyle="#0B5A8E";x.fillText(val,sx+w1,0);x.restore();
     /* code, rotated to read bottom to top, centred in the white panel */
     x.save();x.translate(169,OY+376.5);x.rotate(-Math.PI/2);x.textAlign="left";
     x.font="800 26px Montserrat, sans-serif";x.fillStyle="#0B5A8E";spaced(x,"VOUCHER CODE",0,-40,5);
@@ -296,7 +317,7 @@ function drawVoucher(code,kg){
     x.fillStyle="#18181C";spaced(x,code,0,18,gap);
     x.restore();
     return new Promise(function(res,rej){c.toBlob(function(b){c.width=c.height=0;b?res(b):rej(new Error("blob"))},JPG,0.9)})})}
-function fname(code){return "Pearl-Chicken-voucher-"+code+".jpg"}
+function fname(code){var n=((CUR&&CUR.recipient)||"").normalize("NFKD").replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/\s+/g,"-").slice(0,30);return (n?"Feast-for-"+n+"-":"Pearl-Chicken-voucher-")+code+".jpg"}
 function download(code){var b=BLOBS[code];if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fname(code);document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
 function canShareN(n){try{var fs=[];for(var i=0;i<Math.max(1,n);i++)fs.push(new File(["x"],"voucher-"+i+".jpg",{type:JPG}));return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:fs}))}catch(e){return false}}
 function fileOf(code){return new File([BLOBS[code]],fname(code),{type:JPG})}
