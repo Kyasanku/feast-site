@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=JetBrains+Mono:wght@800&family=Open+Sans:wght@700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#C8102E;--red-d:#9E0B22;--blue:#003399;--yel:#FFCC00;--ink:#18181C;--mute:#6A6A75;--line:#E9E9EF}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -270,7 +270,7 @@ function load(){
 var IMG={},BLOBS={},BASE=null,FONTP=null,JPG="image/jpeg";
 function loadImg(src){if(IMG[src])return IMG[src];IMG[src]=new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){rej(new Error("image"))};i.src=src});return IMG[src]}
 function fonts(){if(FONTP)return FONTP;var f=document.fonts;if(!f||!f.load)return FONTP=Promise.resolve();
-  return FONTP=Promise.all(["800 40px Montserrat","900 60px Montserrat","italic 700 48px Montserrat","800 44px \"JetBrains Mono\""].map(function(x){return f.load(x,"AaBbZz UGX 0123456789 PC-“”…")})).catch(function(){})}
+  return FONTP=Promise.all(["800 40px Montserrat","900 60px Montserrat","italic 700 48px Montserrat","800 44px \"JetBrains Mono\"","500 56px \"Dancing Script\"","700 30px \"Open Sans\""].map(function(x){return f.load(x,"AaBbZz UGX 0123456789 PC-“”…")})).catch(function(){})}
 /* the two base pictures and the fonts are loaded once and shared by every voucher */
 function base(){return BASE||(BASE=Promise.all([loadImg("voucher-front.jpg"),loadImg("voucher-back.jpg"),fonts()]))}
 function spaced(ctx,text,cx,cy,gap){var w=0,i,ws=[];for(i=0;i<text.length;i++){ws.push(ctx.measureText(text[i]).width);w+=ws[i]}w+=gap*(text.length-1);var x=cx-w/2;
@@ -294,12 +294,15 @@ function drawVoucher(code,kg){
     var OY=755,BLUE="#0A578B",YEL="#FFCC00";x.textBaseline="middle";
     /* names under the labels, no boxes: the recipient is the hero */
     x.textAlign="left";
-    var t=fitLine(x,to,600,64,30,"900");x.fillStyle=YEL;x.fillText(t,511,OY+146);
-    t=fitLine(x,from,390,40,24,"800");x.fillStyle="#fff";x.fillText(t,1154,OY+146);
+    /* the For and From labels are redrawn higher than in the artwork, to leave more room above the message */
+    x.fillStyle="rgb(10,87,139)";x.fillRect(500,OY+66,300,44);x.fillRect(1140,OY+66,130,44);
+    x.font="700 29px \"Open Sans\", Montserrat, sans-serif";x.fillStyle="#fff";x.fillText("This Feast is for:",511,OY+58);x.fillText("From:",1154,OY+58);
+    var t=fitLine(x,to,600,64,30,"900");x.fillStyle=YEL;x.fillText(t,511,OY+112);
+    t=fitLine(x,from,390,40,24,"800");x.fillStyle="#fff";x.fillText(t,1154,OY+112);
     /* message, centred in the cream panel; the font shrinks until it fits in up to 4 lines */
     x.textAlign="center";
-    var q="“"+msg+"”",size=48,lines,lh,maxW=880,maxH=232,F=function(z){return "italic 700 "+z+"px Montserrat, sans-serif"};
-    for(;;){x.font=F(size);lines=wrap(x,q,maxW);lh=Math.round(size*1.28);if((lines.length<=4&&lines.length*lh<=maxH)||size<=26)break;size-=2}
+    var q="“"+msg+"”",size=60,lines,lh,maxW=880,maxH=236,F=function(z){return "500 "+z+"px \"Dancing Script\", cursive"};
+    for(;;){x.font=F(size);lines=wrap(x,q,maxW);lh=Math.round(size*1.15);if((lines.length<=4&&lines.length*lh<=maxH)||size<=32)break;size-=2}
     /* balance the lines so no single word sits alone on the last line */
     if(lines.length>1&&lines.length<=4){var n=lines.length,lo=300,hi=maxW;while(hi-lo>4){var mid=(lo+hi)/2;if(wrap(x,q,mid).length>n)lo=mid;else hi=mid}lines=wrap(x,q,hi)}
     if(lines.length>4){lines=lines.slice(0,4);var L=lines[3];while(L.length>1&&x.measureText(L+"…”").width>maxW)L=L.slice(0,-1);lines[3]=L.replace(/[\s“”]+$/,"")+"…”"}
@@ -307,7 +310,7 @@ function drawVoucher(code,kg){
     lines.forEach(function(l,i){x.fillText(l,991,y0+i*lh)});
     /* yellow strip: code under "Voucher Code:", and the gift size and value redrawn for this voucher */
     x.fillStyle=YEL;x.fillRect(16,OY+248,330,58);x.fillRect(16,OY+504,330,42);
-    x.fillStyle=BLUE;x.font="900 56px Montserrat, sans-serif";x.fillText(kg+" KG",181,OY+278);
+    x.fillStyle=BLUE;x.font="900 56px Montserrat, sans-serif";x.fillText(kg+" KG",181,OY+262);
     t=fitLine(x,"UGX "+fmt(kg*PRICE),300,40,24,"800");x.fillText(t,181,OY+525);
     /* the code: monospace in a white ticket with a dashed edge, so it reads as the redemption code */
     var bx=34,by=OY+86,bw=294,bh=80;x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,14):x.rect(bx,by,bw,bh);x.fill();
