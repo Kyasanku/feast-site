@@ -289,7 +289,9 @@ function drawVoucher(code,kg){
   var one=function(v){return ((v||"").trim().split(/\s+/)[0]||"").slice(0,15)};
   var d=CUR||{},to=one(d.recipient)||"You",from=one(d.buyer)||"A friend",msg=(d.message||"").replace(/\s+/g," ").trim().slice(0,120)||DEFAULT_MSG;
   return base().then(function(a){
-    var c=document.createElement("canvas");c.width=1600;c.height=1510;var x=c.getContext("2d");
+    /* drawn at 1.5x (2400 px wide) for a crisp HD voucher; the layout below is in 1600 px units */
+    var c=document.createElement("canvas");c.width=2400;c.height=2265;var x=c.getContext("2d");x.scale(1.5,1.5);
+    x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
     x.drawImage(a[0],0,0,1600,755);x.drawImage(a[1],0,755,1600,755);
     var OY=755,BLUE="#0A578B",YEL="#FFCC00";x.textBaseline="middle";
     /* names under the labels, no boxes: the recipient is the hero */
@@ -318,12 +320,12 @@ function drawVoucher(code,kg){
     var cs=46,gap=2,MF=function(z){return "800 "+z+"px \"JetBrains Mono\", ui-monospace, Menlo, Consolas, monospace"};x.font=MF(cs);
     while(spacedW(x,code,gap)>bw-40&&cs>24){cs-=2;x.font=MF(cs)}
     x.textAlign="left";x.fillStyle="#18181C";spaced(x,code,181,by+bh/2+2,gap);
-    return new Promise(function(res,rej){c.toBlob(function(b){c.width=c.height=0;b?res(b):rej(new Error("blob"))},JPG,0.9)})})}
+    return new Promise(function(res,rej){c.toBlob(function(b){c.width=c.height=0;b?res(b):rej(new Error("blob"))},JPG,0.93)})})}
 function fname(code){var n=((CUR&&CUR.recipient)||"").normalize("NFKD").replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/\s+/g,"-").slice(0,30);return (n?"Feast-for-"+n+"-":"Pearl-Chicken-voucher-")+code+".jpg"}
 function download(code){var b=BLOBS[code];if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fname(code);document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
 function canShareN(n){try{var fs=[];for(var i=0;i<Math.max(1,n);i++)fs.push(new File(["x"],"voucher-"+i+".jpg",{type:JPG}));return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:fs}))}catch(e){return false}}
 function fileOf(code){return new File([BLOBS[code]],fname(code),{type:JPG})}
-/* one at a time: renders are queued so the phone never draws several 1600 px canvases at once */
+/* one at a time: renders are queued so the phone never draws several 2400 px canvases at once */
 var RP={},QP=Promise.resolve();
 function ensure(v){if(RP[v.code])return RP[v.code];
   RP[v.code]=new Promise(function(res,rej){QP=QP.then(function(){return drawVoucher(v.code,v.kg)}).then(function(b){BLOBS[v.code]=b;res(b)},function(e){delete RP[v.code];rej(e)})});return RP[v.code]}
