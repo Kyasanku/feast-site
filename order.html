@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#C8102E;--red-d:#9E0B22;--blue:#003399;--yel:#FFCC00;--ink:#18181C;--mute:#6A6A75;--line:#E9E9EF}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -270,7 +270,7 @@ function load(){
 var IMG={},BLOBS={},BASE=null,FONTP=null,JPG="image/jpeg";
 function loadImg(src){if(IMG[src])return IMG[src];IMG[src]=new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){rej(new Error("image"))};i.src=src});return IMG[src]}
 function fonts(){if(FONTP)return FONTP;var f=document.fonts;if(!f||!f.load)return FONTP=Promise.resolve();
-  return FONTP=Promise.all(["800 40px Montserrat","900 60px Montserrat","italic 700 48px Montserrat"].map(function(x){return f.load(x,"AaBbZz UGX 0123456789 PC-“”…")})).catch(function(){})}
+  return FONTP=Promise.all(["800 40px Montserrat","900 60px Montserrat","italic 700 48px Montserrat","800 44px \"JetBrains Mono\""].map(function(x){return f.load(x,"AaBbZz UGX 0123456789 PC-“”…")})).catch(function(){})}
 /* the two base pictures and the fonts are loaded once and shared by every voucher */
 function base(){return BASE||(BASE=Promise.all([loadImg("voucher-front.jpg"),loadImg("voucher-back.jpg"),fonts()]))}
 function spaced(ctx,text,cx,cy,gap){var w=0,i,ws=[];for(i=0;i<text.length;i++){ws.push(ctx.measureText(text[i]).width);w+=ws[i]}w+=gap*(text.length-1);var x=cx-w/2;
@@ -286,7 +286,8 @@ function wrap(x,text,maxW){var words=text.split(/\s+/),lines=[],cur="";
     var t=cur?cur+" "+w:w;if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);return lines}
 var DEFAULT_MSG="Enjoy the Feast this festive season!";
 function drawVoucher(code,kg){
-  var d=CUR||{},to=(d.recipient||"").trim()||"You",from=((d.buyer||"").trim().split(/\s+/)[0])||"A friend",msg=(d.message||"").replace(/\s+/g," ").trim()||DEFAULT_MSG;
+  var one=function(v){return ((v||"").trim().split(/\s+/)[0]||"").slice(0,15)};
+  var d=CUR||{},to=one(d.recipient)||"You",from=one(d.buyer)||"A friend",msg=(d.message||"").replace(/\s+/g," ").trim().slice(0,120)||DEFAULT_MSG;
   return base().then(function(a){
     var c=document.createElement("canvas");c.width=1600;c.height=1510;var x=c.getContext("2d");
     x.drawImage(a[0],0,0,1600,755);x.drawImage(a[1],0,755,1600,755);
@@ -308,9 +309,12 @@ function drawVoucher(code,kg){
     x.fillStyle=YEL;x.fillRect(16,OY+248,330,58);x.fillRect(16,OY+504,330,42);
     x.fillStyle=BLUE;x.font="900 56px Montserrat, sans-serif";x.fillText(kg+" KG",181,OY+278);
     t=fitLine(x,"UGX "+fmt(kg*PRICE),300,40,24,"800");x.fillText(t,181,OY+525);
-    var cs=48,gap=3;x.font="900 "+cs+"px Montserrat, sans-serif";
-    while(spacedW(x,code,gap)>300&&cs>26){cs-=2;x.font="900 "+cs+"px Montserrat, sans-serif"}
-    x.textAlign="left";x.fillStyle="#18181C";spaced(x,code,181,OY+124,gap);
+    /* the code: monospace in a white ticket with a dashed edge, so it reads as the redemption code */
+    var bx=34,by=OY+86,bw=294,bh=80;x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,14):x.rect(bx,by,bw,bh);x.fill();
+    x.save();x.setLineDash([9,7]);x.lineWidth=3;x.strokeStyle=BLUE;x.beginPath();x.roundRect?x.roundRect(bx+7,by+7,bw-14,bh-14,9):x.rect(bx+7,by+7,bw-14,bh-14);x.stroke();x.restore();
+    var cs=46,gap=2,MF=function(z){return "800 "+z+"px \"JetBrains Mono\", ui-monospace, Menlo, Consolas, monospace"};x.font=MF(cs);
+    while(spacedW(x,code,gap)>bw-40&&cs>24){cs-=2;x.font=MF(cs)}
+    x.textAlign="left";x.fillStyle="#18181C";spaced(x,code,181,by+bh/2+2,gap);
     return new Promise(function(res,rej){c.toBlob(function(b){c.width=c.height=0;b?res(b):rej(new Error("blob"))},JPG,0.9)})})}
 function fname(code){var n=((CUR&&CUR.recipient)||"").normalize("NFKD").replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/\s+/g,"-").slice(0,30);return (n?"Feast-for-"+n+"-":"Pearl-Chicken-voucher-")+code+".jpg"}
 function download(code){var b=BLOBS[code];if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fname(code);document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}

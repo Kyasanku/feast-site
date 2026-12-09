@@ -147,6 +147,8 @@ body.tm{padding-top:36px}
 .row2 .btn{margin-top:0}
 .b-ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.6px var(--line)}
 .fine.pin{font-weight:700;color:var(--ink);margin-top:10px}
+.cnt{font-size:12px;font-weight:700;color:var(--mute);text-align:right;margin-top:5px}
+.cnt.full{color:var(--red)}
 .soon{margin-top:16px}
 .soon .btn{background:#ECECF1;color:var(--mute)}
 .soon p{font-size:13.5px;font-weight:600;color:var(--mute);text-align:center;margin-top:10px;line-height:1.45}
@@ -212,10 +214,10 @@ body.tm{padding-top:36px}
     <section class="sec" aria-labelledby="h-details">
       <h2 id="h-details">Your details</h2>
       <div class="fields">
-        <div><label for="buyer">Your name</label><input class="in" id="buyer" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+        <div><label for="buyer">Your name <small>(your first name shows as “From” on the voucher)</small></label><input class="in" id="buyer" name="name" type="text" autocomplete="name" maxlength="100" required></div>
         <div><label for="phone">Your phone number</label><input class="in" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" maxlength="30" required></div>
-        <div><label for="recipient">Who is it for? <small>(their name goes on the voucher)</small></label><input class="in" id="recipient" type="text" placeholder="Their name" maxlength="80" autocomplete="off"></div>
-        <div><label for="message">Add a short message <small>(printed on the voucher)</small></label><textarea class="in" id="message" maxlength="200" rows="3" autocomplete="off"></textarea></div>
+        <div><label for="recipient">This Feast is for <small>(one name, e.g. Maama, Bestie, Jjajja)</small></label><input class="in" id="recipient" type="text" placeholder="One name" maxlength="15" autocomplete="off" autocapitalize="words" spellcheck="false"></div>
+        <div><label for="message">A short message <small>(printed on the voucher)</small></label><textarea class="in" id="message" maxlength="120" rows="2" autocomplete="off" placeholder="e.g. Merry Christmas, Maama! I love you."></textarea><p class="cnt" id="msg-cnt" aria-live="polite">0 / 120</p></div>
       </div>
       <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     </section>
@@ -262,6 +264,9 @@ var $=function(id){return document.getElementById(id)};
 var PRICE=13800,MAXQ=100,FILE=location.protocol==="file:";
 var QS=(function(){try{return new URLSearchParams(location.search)}catch(e){return {get:function(){return null}}}})();
 var TEST=FILE||QS.get("test")==="1";
+/* one name only for the voucher, and a short message */
+$("recipient").addEventListener("input",function(){var v=this.value.replace(/\s+/g,"");if(v!==this.value)this.value=v});
+$("message").addEventListener("input",function(){var n=this.value.length,c=$("msg-cnt");c.textContent=n+" / 120";c.classList.toggle("full",n>=120)});
 var LOGO={mtn:"",airtel:""};/* add logo file paths here when the official logos are in the folder, e.g. "/mtn-momo.png" */
 var CFG={open:FILE,mtn:FILE?"000000":"",airtel:FILE?"111111":""},NET="mtn",ST={};
 var SRC=(function(){try{return (QS.get("utm_source")||QS.get("src")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40)||null}catch(e){return null}})();
