@@ -61,7 +61,7 @@ label small{font-weight:600}
 .in{width:100%;min-height:48px;border:1.6px solid var(--line);border-radius:13px;padding:11px 13px;font-size:16px;font-weight:600;color:var(--ink);background:#FAFAFC}
 .in:focus{outline:0;border-color:var(--blue);background:#fff}
 .in[aria-invalid=true]{border-color:var(--red)}
-textarea.in{min-height:92px;resize:vertical;line-height:1.4}
+textarea.in{min-height:76px;resize:vertical;line-height:1.4}
 .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .err{color:var(--red-d);font-weight:700;font-size:13.5px;text-align:center;margin-top:18px;min-height:0}
 .err:empty{display:none}
@@ -70,7 +70,8 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.4}
 .btn:disabled{opacity:.65;cursor:default}
 .b-red{background:var(--red);color:#fff}
 .b-blue{background:var(--blue);color:#fff}
-#go{margin-top:16px}
+#go1{margin-top:26px}
+#soon{margin-top:26px}
 .fine{font-size:12.5px;font-weight:600;color:var(--mute);text-align:center;margin-top:12px;line-height:1.45}
 .done{padding:10px 0 18px;text-align:center}
 .done .tick{width:56px;height:56px;border-radius:50%;background:#E6F6EC;color:#0A7A3C;display:grid;place-items:center;margin:4px auto 14px}
@@ -153,7 +154,7 @@ body.tm{padding-top:36px}
 .soon .btn{background:#ECECF1;color:var(--mute)}
 .soon p{font-size:13.5px;font-weight:600;color:var(--mute);text-align:center;margin-top:10px;line-height:1.45}
 .soon a,.biz a{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.biz{font-size:12.5px;font-weight:600;color:var(--mute);text-align:center;margin:18px 0 14px;line-height:1.45}
+.biz{font-size:12.5px;font-weight:600;color:var(--mute);text-align:center;margin:22px auto 16px;line-height:1.5;max-width:42ch}
 .h-s{font-size:18px;font-weight:800}.h-s:focus{outline:0}
 .hint{font-size:12.5px;font-weight:600;color:var(--mute);margin-top:4px;line-height:1.45}
 .rows{display:grid;gap:8px;margin-top:12px}
@@ -171,7 +172,8 @@ body.tm{padding-top:36px}
 .pst{margin-top:10px}
 .pst textarea.in{min-height:110px}
 .pst .row2{grid-template-columns:1fr 1fr;margin-top:8px}
-.who-f{margin-top:16px}
+.who-f{margin-top:18px;gap:16px}
+.who-f .cnt{margin-top:6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -251,7 +253,7 @@ body.tm{padding-top:36px}
       <div class="rows" id="rows" aria-live="polite"></div>
       <div class="fields who-f">
         <div><label for="message" id="l-msg">A short message <small>(printed on the voucher)</small></label><textarea class="in" id="message" maxlength="120" rows="2" autocomplete="off" placeholder="e.g. Merry Christmas, Maama! I love you."></textarea><p class="cnt" id="msg-cnt" aria-live="polite">0 / 120</p></div>
-        <div><label for="sender">From <small>(shows on the voucher, e.g. your first name or “Team Stanbic”)</small></label><input class="in" id="sender" type="text" maxlength="15" autocomplete="off" placeholder="Your first name"></div>
+        <div><label for="sender">From <small>(e.g. your first name or “Team Stanbic”)</small></label><input class="in" id="sender" type="text" maxlength="15" autocomplete="off" placeholder="Your first name"></div>
       </div>
       <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     </section>
@@ -282,7 +284,7 @@ body.tm{padding-top:36px}
     <p class="fine pin">We never ask for your PIN.</p>
   </form>
 
-  <p class="biz" id="biz">Treating your team? Choose a voucher for each person, up to 100 of each type, and share them after payment.</p>
+  <p class="biz" id="biz">Treating your team? Choose a voucher for each person and add their names. Up to 100 of each type.</p>
 </main>
 
 <footer class="foot">
