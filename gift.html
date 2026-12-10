@@ -230,14 +230,6 @@ body.tm{padding-top:36px}
       <div class="total" role="status" aria-live="polite"><span id="t-l">No vouchers chosen yet</span><span id="t-r">UGX 0</span></div>
     </section>
 
-    <section class="sec" aria-labelledby="h-details">
-      <h2 id="h-details">Your details</h2>
-      <div class="fields">
-        <div><label for="buyer">Your name</label><input class="in" id="buyer" name="name" type="text" autocomplete="name" maxlength="100" required></div>
-        <div><label for="phone">Your phone number</label><input class="in" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" maxlength="30" required></div>
-      </div>
-    </section>
-
     <section class="sec" aria-labelledby="h-who">
       <h2 id="h-who">Who is it for?</h2>
       <p class="hint" id="who-hint">One name on the voucher, e.g. Maama, Bestie, Jjajja.</p>
@@ -256,6 +248,14 @@ body.tm{padding-top:36px}
         <div><label for="sender">From <small>(e.g. your first name or “Team Stanbic”)</small></label><input class="in" id="sender" type="text" maxlength="15" autocomplete="off" placeholder="Your first name"></div>
       </div>
       <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-details">
+      <h2 id="h-details">Your details</h2>
+      <div class="fields">
+        <div><label for="buyer">Your name</label><input class="in" id="buyer" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+        <div><label for="phone">Your phone number</label><input class="in" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" maxlength="30" required></div>
+      </div>
     </section>
 
     <p class="err" id="err1" role="alert"></p>
