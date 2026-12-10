@@ -167,13 +167,16 @@ body.tm{padding-top:36px}
 .lnk{color:var(--blue);font-weight:800;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;white-space:nowrap}
 .wm{flex:none}.wr-t .in{flex:1;min-width:0}
 #pst-n{margin-top:2px}#pst-n:empty{display:none}
+.pst-l{display:flex;flex-wrap:wrap;gap:2px 18px}
+.same-r{display:flex;gap:8px}.same-r .in{flex:1;min-width:0}.same-r .btn{width:auto;min-height:48px;padding:0 20px}
 .wr textarea.in{min-height:70px;margin-top:8px}
 .wr.solo{background:none;padding:0}.wr.solo .wb{display:none}.wr.solo .in{background:#FAFAFC}
 .pst{margin-top:10px}
 .pst textarea.in{min-height:110px}
 .pst .row2{grid-template-columns:1fr 1fr;margin-top:8px}
 .who-f{margin-top:18px;gap:16px}
-.who-f .cnt{margin-top:6px}
+.cnt2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px}
+.cnt2 .cnt{margin-top:0;flex:none}.mh{font-size:12px;font-weight:600;color:var(--mute);line-height:1.35}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -234,8 +237,12 @@ body.tm{padding-top:36px}
       <h2 id="h-who">Who is it for?</h2>
       <p class="hint" id="who-hint">One name on the voucher, e.g. Maama, Bestie, Jjajja.</p>
       <div class="pst" id="pst" hidden>
-        <button type="button" class="lnk" id="pst-t" aria-expanded="false" aria-controls="pst-b">Paste a list of names</button>
+        <div class="pst-l"><button type="button" class="lnk" id="pst-t" aria-expanded="false" aria-controls="pst-b">Paste a list of names</button><button type="button" class="lnk" id="same-t" aria-expanded="false" aria-controls="same-b">Same name on all</button></div>
         <p class="hint" id="pst-n" role="status"></p>
+        <div id="same-b" hidden>
+          <label for="same-in" style="margin-top:6px">One name for every voucher, e.g. Team</label>
+          <div class="same-r"><input class="in" id="same-in" type="text" maxlength="15" autocomplete="off" spellcheck="false" autocapitalize="words" placeholder="One name"><button class="btn b-blue" type="button" id="same-go">Apply</button></div>
+        </div>
         <div id="pst-b" hidden>
           <label for="pst-in" style="margin-top:6px">One name per line, in the same order as the vouchers below</label>
           <textarea class="in" id="pst-in" rows="5" autocomplete="off" spellcheck="false" placeholder="Brian&#10;Aisha&#10;Joseph"></textarea>
@@ -244,8 +251,8 @@ body.tm{padding-top:36px}
       </div>
       <div class="rows" id="rows" aria-live="polite"></div>
       <div class="fields who-f">
-        <div><label for="message" id="l-msg">A short message <small>(printed on the voucher)</small></label><textarea class="in" id="message" maxlength="120" rows="2" autocomplete="off" placeholder="e.g. Merry Christmas, Maama! I love you."></textarea><p class="cnt" id="msg-cnt" aria-live="polite">0 / 120</p></div>
-        <div><label for="sender">From <small>(e.g. your first name or “Team Stanbic”)</small></label><input class="in" id="sender" type="text" maxlength="15" autocomplete="off" placeholder="Your first name"></div>
+        <div><label for="message" id="l-msg">A short message <small>(optional)</small></label><textarea class="in" id="message" maxlength="120" rows="2" autocomplete="off" placeholder="Enjoy the Feast this festive season!"></textarea><div class="cnt2"><span class="mh">If left empty, the grey line is printed.</span><span class="cnt" id="msg-cnt" aria-live="polite">0 / 120</span></div></div>
+        <div><label for="sender">From <small>(optional; your first name if empty)</small></label><input class="in" id="sender" type="text" maxlength="15" autocomplete="off" placeholder="Your first name"></div>
       </div>
       <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     </section>
@@ -306,7 +313,7 @@ function oneName(v){return (v||"").replace(/\s+/g,"").slice(0,15)}
 function rowsList(){var s=calc(),out=[];[[1,s.a],[2,s.b],[3,s.c]].forEach(function(p){for(var i=0;i<p[1];i++)out.push({kg:p[0],key:p[0]+"-"+i})});return out}
 function rowOf(key){return WHO[key]||(WHO[key]={name:"",msg:"",own:false})}
 function renderRows(){var L=rowsList(),R=$("rows"),n=L.length;R.innerHTML="";
-  $("pst").hidden=n<2;$("who-hint").textContent=n>1?"One name on each voucher, e.g. Brian, Aisha, Maama. Leave a name empty to print “You”.":"One name on the voucher, e.g. Maama, Bestie, Jjajja.";
+  $("pst").hidden=n<2;$("who-hint").textContent=n>1?"Add one name for each voucher, e.g. Brian, Aisha, Maama.":"One name on the voucher, e.g. Maama, Bestie, Jjajja.";
   $("l-msg").firstChild.textContent=n>1?"A message for everyone ":"A short message ";
   if(!n){R.appendChild(el("p","empty","Choose your vouchers above first."));return}
   L.forEach(function(r,i){var w=rowOf(r.key),row=el("div","wr"+(n===1?" solo":"")),top=el("div","wr-t");
@@ -320,7 +327,7 @@ function renderRows(){var L=rowsList(),R=$("rows"),n=L.length;R.innerHTML="";
       t.onclick=function(){w.own=!w.own;ta.hidden=!w.own;t.textContent=w.own?"Remove message":"Own message";if(w.own)ta.focus()};top.appendChild(t)}
     row.appendChild(top);row.appendChild(ta);R.appendChild(row)})}
 function recipients(){return rowsList().map(function(r){var w=rowOf(r.key);return {kg:r.kg,name:oneName(w.name),message:w.own?w.msg.trim().slice(0,120):""}})}
-$("pst-t").addEventListener("click",function(){var o=$("pst-b").hidden;$("pst-b").hidden=!o;this.setAttribute("aria-expanded",o);if(o)$("pst-in").focus()});
+$("pst-t").addEventListener("click",function(){var o=$("pst-b").hidden;$("pst-b").hidden=!o;this.setAttribute("aria-expanded",o);if(o){$("same-b").hidden=true;$("same-t").setAttribute("aria-expanded","false");$("pst-in").focus()}});
 $("pst-x").addEventListener("click",function(){$("pst-b").hidden=true;$("pst-t").setAttribute("aria-expanded","false")});
 var TITLES=/^(mr|mrs|ms|miss|dr|hon|eng|prof|rev|pr|madam|sir|mama|maama|mzee|jjajja)\.?$/i;
 function lineName(t){var w=(t||"").trim().split(/\s+/).filter(Boolean);if(w.length>1&&TITLES.test(w[0]))w.shift();return oneName(w[0]||"")}
@@ -328,6 +335,9 @@ $("pst-go").addEventListener("click",function(){var names=$("pst-in").value.spli
   L.forEach(function(r,i){if(i<names.length)rowOf(r.key).name=names[i]});renderRows();$("pst-b").hidden=true;$("pst-t").setAttribute("aria-expanded","false");
   var extra=names.length-L.length,filled=Math.min(names.length,L.length);
   $("pst-n").textContent=extra>0?filled+" names filled. You pasted "+extra+" more than you have vouchers: add vouchers above, then paste again.":filled+(filled===1?" name":" names")+" filled. Check them below.";});
+$("same-t").addEventListener("click",function(){var o=$("same-b").hidden;$("same-b").hidden=!o;this.setAttribute("aria-expanded",o);if(o){$("pst-b").hidden=true;$("pst-t").setAttribute("aria-expanded","false");$("same-in").focus()}});
+$("same-in").addEventListener("input",function(){var v=oneName(this.value);if(v!==this.value)this.value=v});
+$("same-go").addEventListener("click",function(){var v=oneName($("same-in").value);if(!v){$("same-in").focus();return}var L=rowsList();L.forEach(function(r){rowOf(r.key).name=v});renderRows();$("same-b").hidden=true;$("same-t").setAttribute("aria-expanded","false");$("pst-n").textContent="“"+v+"” added to all "+L.length+" vouchers."});
 $("buyer").addEventListener("input",function(){var f=(this.value.trim().split(/\s+/)[0]||"").slice(0,15);$("sender").placeholder=f||"Your first name"});
 $("message").addEventListener("input",function(){var n=this.value.length,c=$("msg-cnt");c.textContent=n+" / 120";c.classList.toggle("full",n>=120)});
 var LOGO={mtn:"",airtel:""};/* add logo file paths here when the official logos are in the folder, e.g. "/mtn-momo.png" */
@@ -371,6 +381,8 @@ function setStep(n){
 function validate1(){
   $("err1").textContent="";var s=calc();
   if(s.n<1)return bad("err1",$("q1"),"Choose at least one voucher.");
+  var L=rowsList(),miss=-1;L.forEach(function(r,i){if(miss<0&&!oneName(rowOf(r.key).name))miss=i});
+  if(miss>-1){var ins=document.querySelectorAll("#rows input");return bad("err1",ins[miss],L.length>1?"Add a name for voucher #"+(miss+1)+". Every voucher needs a name.":"Add the name of the person this Feast is for.")}
   if($("buyer").value.trim().length<2)return bad("err1",$("buyer"),"Please enter your name.");
   var digits=$("phone").value.replace(/[\s-]/g,"").replace(/^\+/,"");
   if(!/^\d{9,15}$/.test(digits))return bad("err1",$("phone"),"Please enter a phone number we can call, 9 to 15 digits.");

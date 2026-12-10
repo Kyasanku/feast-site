@@ -48,6 +48,7 @@ module.exports = async (req, res) => {
     name: oneName(x && x.name), message: text(x && x.message, 120) })) : [];
   const counts = [0, 0, 0, 0]; list.forEach((x) => { counts[x.kg]++; });
   if (list.length && (counts[0] || counts[1] !== q1 || counts[2] !== q2 || counts[3] !== q3)) return res.status(400).json({ message: "Add a name for each voucher again, then try once more." });
+  if (list.length && list.some((x) => !x.name)) return res.status(400).json({ message: "Add a name for each voucher." });
   if (!list.length && b.recipient) list = null;
   const single = list && list.length === 1 ? list[0] : null;
   const recipient = single ? single.name : (!list ? oneName(b.recipient) : "");
