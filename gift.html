@@ -155,6 +155,23 @@ body.tm{padding-top:36px}
 .soon a,.biz a{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .biz{font-size:12.5px;font-weight:600;color:var(--mute);text-align:center;margin:18px 0 14px;line-height:1.45}
 .h-s{font-size:18px;font-weight:800}.h-s:focus{outline:0}
+.hint{font-size:12.5px;font-weight:600;color:var(--mute);margin-top:4px;line-height:1.45}
+.rows{display:grid;gap:8px;margin-top:12px}
+.rows .empty{font-size:13.5px;font-weight:600;color:var(--mute);background:#F6F6FA;border-radius:13px;padding:13px;text-align:center}
+.wr{background:#F6F6FA;border-radius:14px;padding:9px 10px}
+.wr-t{display:flex;align-items:center;gap:9px}
+.wb{flex:none;min-width:54px;text-align:center;background:var(--yel);color:var(--blue);border-radius:10px;padding:7px 6px;font-size:12.5px;font-weight:900;line-height:1.1}
+.wb small{display:block;font-size:10px;font-weight:800;opacity:.75}
+.wr .in{min-height:44px;background:#fff}
+.lnk{color:var(--blue);font-weight:800;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;white-space:nowrap}
+.wm{flex:none}.wr-t .in{flex:1;min-width:0}
+#pst-n{margin-top:2px}#pst-n:empty{display:none}
+.wr textarea.in{min-height:70px;margin-top:8px}
+.wr.solo{background:none;padding:0}.wr.solo .wb{display:none}.wr.solo .in{background:#FAFAFC}
+.pst{margin-top:10px}
+.pst textarea.in{min-height:110px}
+.pst .row2{grid-template-columns:1fr 1fr;margin-top:8px}
+.who-f{margin-top:16px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -214,10 +231,27 @@ body.tm{padding-top:36px}
     <section class="sec" aria-labelledby="h-details">
       <h2 id="h-details">Your details</h2>
       <div class="fields">
-        <div><label for="buyer">Your name <small>(your first name shows as “From” on the voucher)</small></label><input class="in" id="buyer" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+        <div><label for="buyer">Your name</label><input class="in" id="buyer" name="name" type="text" autocomplete="name" maxlength="100" required></div>
         <div><label for="phone">Your phone number</label><input class="in" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" maxlength="30" required></div>
-        <div><label for="recipient">This Feast is for <small>(one name, e.g. Maama, Bestie, Jjajja)</small></label><input class="in" id="recipient" type="text" placeholder="One name" maxlength="15" autocomplete="off" autocapitalize="words" spellcheck="false"></div>
-        <div><label for="message">A short message <small>(printed on the voucher)</small></label><textarea class="in" id="message" maxlength="120" rows="2" autocomplete="off" placeholder="e.g. Merry Christmas, Maama! I love you."></textarea><p class="cnt" id="msg-cnt" aria-live="polite">0 / 120</p></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-who">
+      <h2 id="h-who">Who is it for?</h2>
+      <p class="hint" id="who-hint">One name on the voucher, e.g. Maama, Bestie, Jjajja.</p>
+      <div class="pst" id="pst" hidden>
+        <button type="button" class="lnk" id="pst-t" aria-expanded="false" aria-controls="pst-b">Paste a list of names</button>
+        <p class="hint" id="pst-n" role="status"></p>
+        <div id="pst-b" hidden>
+          <label for="pst-in" style="margin-top:6px">One name per line, in the same order as the vouchers below</label>
+          <textarea class="in" id="pst-in" rows="5" autocomplete="off" spellcheck="false" placeholder="Brian&#10;Aisha&#10;Joseph"></textarea>
+          <div class="row2"><button class="btn b-ghost" type="button" id="pst-x">Cancel</button><button class="btn b-blue" type="button" id="pst-go">Fill the names</button></div>
+        </div>
+      </div>
+      <div class="rows" id="rows" aria-live="polite"></div>
+      <div class="fields who-f">
+        <div><label for="message" id="l-msg">A short message <small>(printed on the voucher)</small></label><textarea class="in" id="message" maxlength="120" rows="2" autocomplete="off" placeholder="e.g. Merry Christmas, Maama! I love you."></textarea><p class="cnt" id="msg-cnt" aria-live="polite">0 / 120</p></div>
+        <div><label for="sender">From <small>(shows on the voucher, e.g. your first name or “Team Stanbic”)</small></label><input class="in" id="sender" type="text" maxlength="15" autocomplete="off" placeholder="Your first name"></div>
       </div>
       <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     </section>
@@ -264,8 +298,35 @@ var $=function(id){return document.getElementById(id)};
 var PRICE=13800,MAXQ=100,FILE=location.protocol==="file:";
 var QS=(function(){try{return new URLSearchParams(location.search)}catch(e){return {get:function(){return null}}}})();
 var TEST=FILE||QS.get("test")==="1";
-/* one name only for the voucher, and a short message */
-$("recipient").addEventListener("input",function(){var v=this.value.replace(/\s+/g,"");if(v!==this.value)this.value=v});
+/* who each voucher is for: one row per voucher, keyed by size and position so names survive quantity changes */
+var WHO={};
+function oneName(v){return (v||"").replace(/\s+/g,"").slice(0,15)}
+function rowsList(){var s=calc(),out=[];[[1,s.a],[2,s.b],[3,s.c]].forEach(function(p){for(var i=0;i<p[1];i++)out.push({kg:p[0],key:p[0]+"-"+i})});return out}
+function rowOf(key){return WHO[key]||(WHO[key]={name:"",msg:"",own:false})}
+function renderRows(){var L=rowsList(),R=$("rows"),n=L.length;R.innerHTML="";
+  $("pst").hidden=n<2;$("who-hint").textContent=n>1?"One name on each voucher, e.g. Brian, Aisha, Maama. Leave a name empty to print “You”.":"One name on the voucher, e.g. Maama, Bestie, Jjajja.";
+  $("l-msg").firstChild.textContent=n>1?"A message for everyone ":"A short message ";
+  if(!n){R.appendChild(el("p","empty","Choose your vouchers above first."));return}
+  L.forEach(function(r,i){var w=rowOf(r.key),row=el("div","wr"+(n===1?" solo":"")),top=el("div","wr-t");
+    var b=el("span","wb",r.kg+" kg");b.appendChild(el("small","","#"+(i+1)));b.setAttribute("aria-hidden","true");top.appendChild(b);
+    var inp=el("input","in");inp.type="text";inp.maxLength=15;inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("autocapitalize","words");
+    inp.placeholder=n>1?"Name":"One name";inp.value=w.name;inp.setAttribute("aria-label",n>1?"Name for voucher "+(i+1)+", "+r.kg+" kg":"This Feast is for");
+    inp.addEventListener("input",function(){var v=oneName(inp.value);if(v!==inp.value)inp.value=v;w.name=v});top.appendChild(inp);
+    var ta=el("textarea","in");ta.maxLength=120;ta.rows=2;ta.placeholder="Their own message";ta.value=w.msg;ta.hidden=!w.own||n===1;ta.setAttribute("aria-label","Own message for voucher "+(i+1));
+    ta.addEventListener("input",function(){w.msg=ta.value});
+    if(n>1){var t=el("button","lnk wm",w.own?"Remove message":"Own message");t.type="button";
+      t.onclick=function(){w.own=!w.own;ta.hidden=!w.own;t.textContent=w.own?"Remove message":"Own message";if(w.own)ta.focus()};top.appendChild(t)}
+    row.appendChild(top);row.appendChild(ta);R.appendChild(row)})}
+function recipients(){return rowsList().map(function(r){var w=rowOf(r.key);return {kg:r.kg,name:oneName(w.name),message:w.own?w.msg.trim().slice(0,120):""}})}
+$("pst-t").addEventListener("click",function(){var o=$("pst-b").hidden;$("pst-b").hidden=!o;this.setAttribute("aria-expanded",o);if(o)$("pst-in").focus()});
+$("pst-x").addEventListener("click",function(){$("pst-b").hidden=true;$("pst-t").setAttribute("aria-expanded","false")});
+var TITLES=/^(mr|mrs|ms|miss|dr|hon|eng|prof|rev|pr|madam|sir|mama|maama|mzee|jjajja)\.?$/i;
+function lineName(t){var w=(t||"").trim().split(/\s+/).filter(Boolean);if(w.length>1&&TITLES.test(w[0]))w.shift();return oneName(w[0]||"")}
+$("pst-go").addEventListener("click",function(){var names=$("pst-in").value.split(/[\n,;]+/).map(lineName).filter(Boolean),L=rowsList();
+  L.forEach(function(r,i){if(i<names.length)rowOf(r.key).name=names[i]});renderRows();$("pst-b").hidden=true;$("pst-t").setAttribute("aria-expanded","false");
+  var extra=names.length-L.length,filled=Math.min(names.length,L.length);
+  $("pst-n").textContent=extra>0?filled+" names filled. You pasted "+extra+" more than you have vouchers: add vouchers above, then paste again.":filled+(filled===1?" name":" names")+" filled. Check them below.";});
+$("buyer").addEventListener("input",function(){var f=(this.value.trim().split(/\s+/)[0]||"").slice(0,15);$("sender").placeholder=f||"Your first name"});
 $("message").addEventListener("input",function(){var n=this.value.length,c=$("msg-cnt");c.textContent=n+" / 120";c.classList.toggle("full",n>=120)});
 var LOGO={mtn:"",airtel:""};/* add logo file paths here when the official logos are in the folder, e.g. "/mtn-momo.png" */
 var CFG={open:FILE,mtn:FILE?"000000":"",airtel:FILE?"111111":""},NET="mtn",ST={};
@@ -276,7 +337,7 @@ function qty(k){var n=parseInt($("q"+k).value,10);if(isNaN(n)||n<0)n=0;if(n>MAXQ
 function calc(){var a=qty(1),b=qty(2),c=qty(3),kg=a+2*b+3*c;return {a:a,b:b,c:c,n:a+b+c,kg:kg,t:kg*PRICE}}
 function update(){var s=calc();
   $("t-l").textContent=s.n?s.n+(s.n===1?" voucher":" vouchers")+" · "+s.kg+" kg":"No vouchers chosen yet";
-  $("t-r").textContent="UGX "+fmt(s.t)}
+  $("t-r").textContent="UGX "+fmt(s.t);if(typeof renderRows==="function")renderRows()}
 function setQ(k,v){v=Math.max(0,Math.min(MAXQ,v||0));$("q"+k).value=v;update()}
 [].forEach.call(document.querySelectorAll(".step button"),function(b){
   b.addEventListener("click",function(){var k=b.getAttribute("data-k");setQ(k,qty(k)+parseInt(b.getAttribute("data-d"),10))})});
@@ -297,6 +358,7 @@ function applyConfig(){
 if(!FILE){fetch("/api/order?config=1",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d){CFG.open=!!d.open;CFG.mtn=d.mtn||"";CFG.airtel=d.airtel||""}applyConfig()}).catch(function(){applyConfig()});
   $("go1").hidden=!TEST;$("soon").hidden=true}
 else applyConfig();
+renderRows();
 
 /* Steps */
 function setStep(n){
@@ -345,7 +407,7 @@ $("f2").addEventListener("submit",function(e){e.preventDefault();
   if(!/^\d{9,15}$/.test(pd))return bad("err2",$("payer"),"Enter the phone number you paid from, 9 to 15 digits.");
   if(!/^[A-Z0-9]{6,24}$/.test(txn))return bad("err2",$("txn"),"Enter the transaction ID from your payment message, 6 to 24 letters or numbers.");
   bad("err2",null,"");
-  var s=calc(),body={buyer:$("buyer").value.trim(),phone:$("phone").value.trim(),qty_1kg:s.a,qty_2kg:s.b,qty_3kg:s.c,network:NET,payer_phone:$("payer").value.trim(),txn_id:txn,recipient:$("recipient").value.trim(),message:$("message").value.trim(),source:SRC,session:SID,website:$("website").value,test:TEST};
+  var s=calc(),body={buyer:$("buyer").value.trim(),phone:$("phone").value.trim(),qty_1kg:s.a,qty_2kg:s.b,qty_3kg:s.c,network:NET,payer_phone:$("payer").value.trim(),txn_id:txn,recipients:recipients(),sender:$("sender").value.trim(),message:$("message").value.trim(),source:SRC,session:SID,website:$("website").value,test:TEST};
   var g=$("go2");g.disabled=true;g.textContent="Sending…";
   post(body).then(function(d){var to=FILE?"order.html?o=demo-pending":"/order?o="+encodeURIComponent(d.token);if(window.px&&!TEST){px("Purchase",{value:s.t,currency:"UGX",num_items:s.n,content_name:"gift_voucher"});setTimeout(function(){location.href=to},350)}else location.href=to}).catch(function(err){
     g.disabled=false;g.textContent="I have paid";

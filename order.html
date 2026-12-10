@@ -253,8 +253,8 @@ var DEMO_V=[{code:"PC1-7K4M9Q",kg:1,redeemed:false},{code:"PC2-ABCDEF",kg:2,rede
 function demoOrder(){
   var base={found:true,created_at:new Date().toISOString(),buyer:"Grace Atim",qty_1kg:1,qty_2kg:1,qty_3kg:1,total_ugx:6*PRICE,recipient:"Mum",message:"Happy Christmas",is_test:true,reject_reason:null,vouchers:[]};
   if(TOKEN==="demo-pending"){if(Date.now()-T0>6000){base.status="confirmed";base.vouchers=DEMO_V}else base.status="pending";return base}
-  if(TOKEN==="demo-many"){var kgs=[1,2,3,1,1,2,3,2,1,3,1,2],AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",st=777,vs=kgs.map(function(k,i){var c="";for(var j=0;j<6;j++){st=(st*1103515245+12345)%2147483648;c+=AL.charAt(Math.floor(st/65536)%32)}return {code:"PC"+k+"-"+c,kg:k,redeemed:i===3||i===8}});
-    base.status="confirmed";base.vouchers=vs;base.qty_1kg=5;base.qty_2kg=4;base.qty_3kg=3;base.total_ugx=22*PRICE;return base}
+  if(TOKEN==="demo-many"){var kgs=[1,2,3,1,1,2,3,2,1,3,1,2],AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",st=777,vs=kgs.map(function(k,i){var c="";for(var j=0;j<6;j++){st=(st*1103515245+12345)%2147483648;c+=AL.charAt(Math.floor(st/65536)%32)}return {code:"PC"+k+"-"+c,kg:k,redeemed:i===3||i===8,recipient:["Brian","Aisha","Joseph","Grace","Okello","Sarah","Peter","Ruth","Moses","Faith","Daniel","Esther"][i],message:i===2?"Thank you for carrying the team, Joseph!":null}});
+    base.status="confirmed";base.vouchers=vs;base.sender="Team Pearl";base.recipient=null;base.message="Thank you for a great year!";base.qty_1kg=5;base.qty_2kg=4;base.qty_3kg=3;base.total_ugx=22*PRICE;return base}
   if(TOKEN==="demo-confirmed"){base.status="confirmed";base.vouchers=DEMO_V;return base}
   if(TOKEN==="demo-rejected"){base.status="rejected";base.qty_1kg=0;base.qty_2kg=1;base.qty_3kg=0;base.total_ugx=2*PRICE;base.reject_reason="The amount received was UGX 13,800, not UGX 27,600.";return base}
   return null}
@@ -285,9 +285,10 @@ function wrap(x,text,maxW){var words=text.split(/\s+/),lines=[],cur="";
   words.forEach(function(w){while(x.measureText(w).width>maxW){var i=w.length;while(i>1&&x.measureText(w.slice(0,i)).width>maxW)i--;if(cur){lines.push(cur);cur=""}lines.push(w.slice(0,i));w=w.slice(i)}
     var t=cur?cur+" "+w:w;if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);return lines}
 var DEFAULT_MSG="Enjoy the Feast this festive season!";
-function drawVoucher(code,kg){
-  var one=function(v){return ((v||"").trim().split(/\s+/)[0]||"").slice(0,15)};
-  var d=CUR||{},to=one(d.recipient)||"You",from=one(d.buyer)||"A friend",msg=(d.message||"").replace(/\s+/g," ").trim().slice(0,120)||DEFAULT_MSG;
+function one(v){return ((v||"").trim().split(/\s+/)[0]||"").slice(0,15)}
+function vTo(v){var d=CUR||{};return one(v.recipient!=null?v.recipient:d.recipient)}
+function drawVoucher(v){var code=v.code,kg=v.kg;
+  var d=CUR||{},to=vTo(v)||"You",from=(d.sender||"").replace(/\s+/g," ").trim().slice(0,15)||one(d.buyer)||"A friend",msg=((v.message||d.message||"")+"").replace(/\s+/g," ").trim().slice(0,120)||DEFAULT_MSG;
   return base().then(function(a){
     /* drawn at 1.5x (2400 px wide) for a crisp HD voucher; the layout below is in 1600 px units */
     var c=document.createElement("canvas");c.width=2400;c.height=2265;var x=c.getContext("2d");x.scale(1.5,1.5);
@@ -321,27 +322,32 @@ function drawVoucher(code,kg){
     while(spacedW(x,code,gap)>bw-40&&cs>24){cs-=2;x.font=MF(cs)}
     x.textAlign="left";x.fillStyle="#18181C";spaced(x,code,181,by+bh/2+2,gap);
     return new Promise(function(res,rej){c.toBlob(function(b){c.width=c.height=0;b?res(b):rej(new Error("blob"))},JPG,0.93)})})}
-function fname(code){var n=((CUR&&CUR.recipient)||"").normalize("NFKD").replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/\s+/g,"-").slice(0,30);return (n?"Feast-for-"+n+"-":"Pearl-Chicken-voucher-")+code+".jpg"}
+var VBY={};
+function fname(code){var v=VBY[code]||((CUR&&CUR.vouchers)||[]).filter(function(x){return x.code===code})[0]||{};var n=(vTo(v)||"").normalize("NFKD").replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/\s+/g,"-").slice(0,30);return (n?"Feast-for-"+n+"-":"Pearl-Chicken-voucher-")+code+".jpg"}
 function download(code){var b=BLOBS[code];if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fname(code);document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
 function canShareN(n){try{var fs=[];for(var i=0;i<Math.max(1,n);i++)fs.push(new File(["x"],"voucher-"+i+".jpg",{type:JPG}));return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:fs}))}catch(e){return false}}
 function fileOf(code){return new File([BLOBS[code]],fname(code),{type:JPG})}
 /* one at a time: renders are queued so the phone never draws several 2400 px canvases at once */
 var RP={},QP=Promise.resolve();
 function ensure(v){if(RP[v.code])return RP[v.code];
-  RP[v.code]=new Promise(function(res,rej){QP=QP.then(function(){return drawVoucher(v.code,v.kg)}).then(function(b){BLOBS[v.code]=b;res(b)},function(e){delete RP[v.code];rej(e)})});return RP[v.code]}
+  RP[v.code]=new Promise(function(res,rej){VBY[v.code]=v;QP=QP.then(function(){return drawVoucher(v)}).then(function(b){BLOBS[v.code]=b;res(b)},function(e){delete RP[v.code];rej(e)})});return RP[v.code]}
 
 /* ---------- Views ---------- */
 function setView(nodes,focusHeading){V.innerHTML="";nodes.forEach(function(n){V.appendChild(n)});if(focusHeading){var h=V.querySelector(".st-h");if(h){h.tabIndex=-1;h.focus()}}}
 function head(t){return el("h2","st-h",t)}
 function mix(d){var p=[];if(d.qty_1kg)p.push("1 kg × "+d.qty_1kg);if(d.qty_2kg)p.push("2 kg × "+d.qty_2kg);if(d.qty_3kg)p.push("3 kg × "+d.qty_3kg);return p.join(" · ")}
 function testBanner(d,out){if(d&&d.is_test)out.push(el("div","tb2","Test order"))}
-function summary(d){var s=el("div","sumo");s.appendChild(el("b","",d.buyer||""));s.appendChild(el("div","",mix(d)));var t=el("span","tt","UGX "+fmt(d.total_ugx));s.appendChild(t);if(d.recipient)s.appendChild(el("div","","For: "+d.recipient));return s}
+function summary(d){var s=el("div","sumo");s.appendChild(el("b","",d.buyer||""));s.appendChild(el("div","",mix(d)));var t=el("span","tt","UGX "+fmt(d.total_ugx));s.appendChild(t);var a=names(d);if(a.length)s.appendChild(el("div","","For: "+nameList(a)));return s}
 function helpRow(){var r=el("div","hlp"),a=el("a","","Call 0741 445 826");a.href="tel:+256741445826";var w=el("a","","WhatsApp 0760 628 769");w.href="https://wa.me/256760628769";w.target="_blank";w.rel="noopener";r.appendChild(a);r.appendChild(w);return r}
 
+function names(d){var a=(d.names&&d.names.length?d.names:[]).slice();if(!a.length&&d.vouchers&&d.vouchers.length){d.vouchers.forEach(function(v){if(v.recipient)a.push(v.recipient)})}if(!a.length&&d.recipient)a.push(d.recipient);return a}
+function many(d){return names(d).length>1}
+function nameList(a){return a.length<=3?a.join(", "):a.slice(0,3).join(", ")+" +"+(a.length-3)}
+function fromOf(d){return (d.sender||"").trim()||d.buyer||""}
 function poss(n){n=(n||"").split(" ")[0];return n?n+(/s$/i.test(n)?"’":"’s"):""}
 function chips(d){var w=el("div","chips");[[1,d.qty_1kg],[2,d.qty_2kg],[3,d.qty_3kg]].forEach(function(x){if(x[1]){var c=el("span","chp");c.appendChild(el("b","",x[0]+" kg"));c.appendChild(document.createTextNode(" × "+x[1]));w.appendChild(c)}});return w}
 function ticket(d){var s=el("div","tkt"),top=el("div","tk-t");
-  var l=el("div");l.appendChild(el("span","tk-l",d.recipient?"A gift for":"Ordered by"));l.appendChild(el("b","tk-n",d.recipient||d.buyer||""));if(d.recipient)l.appendChild(el("span","tk-f","from "+(d.buyer||"")));top.appendChild(l);
+  var a=names(d),l=el("div");l.appendChild(el("span","tk-l",a.length>1?"Gifts for":a.length?"A gift for":"Ordered by"));l.appendChild(el("b","tk-n",a.length?nameList(a):(d.buyer||"")));if(a.length)l.appendChild(el("span","tk-f","from "+fromOf(d)));top.appendChild(l);
   var r=el("div","tk-r");r.appendChild(el("span","tk-l","Paid"));r.appendChild(el("b","tk-a","UGX "+fmt(d.total_ugx)));top.appendChild(r);s.appendChild(top);
   s.appendChild(chips(d));if(d.message){s.appendChild(el("p","tk-m","“"+d.message+"”"))}return s}
 function track(){var w=el("ol","trk");[["Paid","done"],["Confirming","now"],["Vouchers ready",""]].forEach(function(x,i){var li=el("li",x[1]),dot=el("i");if(x[1]==="done")dot.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';else dot.textContent=i+1;li.appendChild(dot);li.appendChild(el("span","",x[0]));w.appendChild(li)});w.setAttribute("aria-label","Step 2 of 3: confirming your payment");return w}
@@ -350,7 +356,7 @@ function viewPending(d,first){
   var total=(d.qty_1kg||0)+(d.qty_2kg||0)+(d.qty_3kg||0);
   var st=el("div","stk");st.setAttribute("aria-hidden","true");if(total>2)st.appendChild(el("span","s3"));if(total>1)st.appendChild(el("span","s2"));
   var c=el("span","s1"),im=el("img");im.src="voucher-front.jpg";im.alt="";c.appendChild(im);c.appendChild(el("em","",total+(total===1?" voucher":" vouchers")));st.appendChild(c);n.push(st);
-  var h=head((d.recipient?poss(d.recipient)+" Feast":"Your Feast")+" is almost ready");h.className="st-h big";n.push(h);
+  var h=head((!many(d)&&names(d).length?poss(names(d)[0])+" Feast":"Your Feast")+" is almost ready");h.className="st-h big";n.push(h);
   n.push(el("p","sub ctr","We are confirming your payment. This usually takes under an hour between 8am and 8pm."));
   n.push(track());n.push(ticket(d));
   n.push(el("p","keep","Keep this page open or save the link. Your vouchers appear here by themselves."));
@@ -368,8 +374,9 @@ function viewError(){var b=el("button","btn b-red","Try again");b.type="button";
 function loader(){var d=el("div","dots");d.appendChild(el("i"));d.appendChild(el("i"));d.appendChild(el("i"));return d}
 
 function viewConfirmed(d,first){
-  var n=[];testBanner(d,n);n.push(head(d.recipient?poss(d.recipient)+" Feast is ready":"Your vouchers are ready"));
-  n.push(el("p","sub","Download each voucher and send it to the person you are gifting. They show it at any Pearl Chicken shop."));
+  var M=many(d),A=names(d);
+  var n=[];testBanner(d,n);n.push(head(!M&&A.length?poss(A[0])+" Feast is ready":"Your vouchers are ready"));
+  n.push(el("p","sub",M?"Each voucher carries its person’s name. Download them and send each one to the right person. They show it at any Pearl Chicken shop.":"Download each voucher and send it to the person you are gifting. They show it at any Pearl Chicken shop."));
   var list=d.vouchers||[],N=list.length,grid=N>3,tiles=[],io=null,busy=false,bar=null,bAll=null,bShare=null;
   $("card").className=grid?"card wide":"card";
   function nready(){var c=0;list.forEach(function(v){if(BLOBS[v.code])c++});return c}
@@ -389,8 +396,9 @@ function viewConfirmed(d,first){
   var shareOk=canShareN(1);
   list.forEach(function(v,i){var blk=el("div","vb"),ph=el("div","vsk","Preparing your voucher…");blk.appendChild(ph);
     var act=el("div","vact");
-    if(grid){var m=el("div","vt2");m.appendChild(el("span","vcode",v.code));m.appendChild(el("span","vkg","· "+v.kg+" kg voucher"));if(v.redeemed)m.appendChild(el("span","tag","Already redeemed"));blk.appendChild(m)}
-    else{var meta=el("div","vmeta"),l=el("div");l.appendChild(el("span","vcode",v.code));if(v.redeemed)l.appendChild(el("span","tag","Already redeemed"));meta.appendChild(l);meta.appendChild(el("span","vkg",v.kg+" kg voucher"));blk.appendChild(meta)}
+    var who=M&&vTo(v)?"For "+vTo(v)+" · ":"";
+    if(grid){var m=el("div","vt2");m.appendChild(el("span","vcode",v.code));m.appendChild(el("span","vkg","· "+who+v.kg+" kg"));if(v.redeemed)m.appendChild(el("span","tag","Already redeemed"));blk.appendChild(m)}
+    else{var meta=el("div","vmeta"),l=el("div");l.appendChild(el("span","vcode",v.code));if(v.redeemed)l.appendChild(el("span","tag","Already redeemed"));meta.appendChild(l);meta.appendChild(el("span","vkg",who+v.kg+" kg voucher"));blk.appendChild(meta)}
     var dl=el("button","btn b-blue",grid?"Download":"Download image");dl.type="button";dl.onclick=function(){ensure(v).then(function(){download(v.code)})};act.appendChild(dl);
     if(shareOk){var sh=el("button","btn b-ghost","Share");sh.type="button";sh.onclick=function(){ensure(v).then(function(){navigator.share({files:[fileOf(v.code)],title:"Pearl Chicken voucher"}).catch(function(){})})};act.appendChild(sh)}
     blk.appendChild(act);host===n?n.push(blk):host.appendChild(blk);tiles.push({v:v,blk:blk,ph:ph,done:false})});
