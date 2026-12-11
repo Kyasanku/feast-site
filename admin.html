@@ -233,6 +233,13 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
 .oc-t{display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap}
 .net{font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:3px 7px}.net-m{background:#FFCC00;color:#18181C}.net-a{background:#E4002B;color:#fff}
 .oc-x{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}.oc-x .mu{max-width:240px}.oc-x .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bc{grid-template-columns:minmax(220px,1.3fr) minmax(200px,1.1fr) minmax(150px,.7fr) minmax(170px,auto);align-items:start}
+.bc-new{border-color:#F6C9D1}
+.bc .oc-a{font-size:22px}
+.bc-d{font-size:17px;font-weight:900;color:var(--ink);margin-top:2px}.bc-d small{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-top:2px}.bc-d .soon{color:var(--red-d)}
+.bc .tg{background:#F4F5FA;color:var(--mute);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:800;letter-spacing:.02em}
+.bc .oc-c{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);padding:4px 10px}
+.bc-q{grid-column:1/-1;margin-top:-4px;background:#F9F9FB;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;color:var(--ink)}.bc-q .oc-l{margin-bottom:2px}
 @media (max-width:1100px){.oc{grid-template-columns:1fr 1fr}.oc-x{align-items:flex-start;text-align:left}.oc-x .acts{justify-content:flex-start}}
 @media (max-width:640px){.oc{grid-template-columns:1fr}}
 .ob td{vertical-align:top}.ob .acts{display:flex;gap:6px;flex-wrap:wrap}
@@ -374,10 +381,10 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
     <section id="v-vouchers" hidden>
       <div class="head"><div><h1>Bulk requests</h1><p class="sub" id="v-sum"></p></div>
         <div class="head-r"><button class="btn ghost sm" id="v-refresh" type="button">Refresh</button><button class="btn sm" id="v-csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div></div>
-      <div class="card" style="padding:14px 20px 8px">
+      <div class="card" style="padding:14px 20px 18px">
         <div class="tools"><input class="in" id="vq" type="search" placeholder="Search business, name or phone" aria-label="Search bulk requests">
           <div class="chips" id="v-filters"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="new" aria-pressed="false">New</button><button class="chip" data-f="called" aria-pressed="false">Called</button><button class="chip" data-f="quoted" aria-pressed="false">Quoted</button><button class="chip" data-f="won" aria-pressed="false">Won</button><button class="chip" data-f="lost" aria-pressed="false">Lost</button></div></div>
-        <div class="tscroll tall"><table class="vt tight" style="min-width:900px"><thead><tr><th>Received</th><th>Business</th><th>Phone</th><th>Quantity</th><th>Products</th><th>Needed by</th><th>Source</th><th>Note</th><th>Status</th></tr></thead><tbody id="v-rows"></tbody></table></div>
+        <div class="olist" id="v-rows"></div>
       </div>
     </section>
 
@@ -609,18 +616,21 @@ function loadVouchers(quiet){return rpc("feast_admin_bulk_requests").then(functi
 function vpill(r){var b=el("button","st st-"+r.status,VLAB[r.status]||r.status);b.type="button";b.title="Click to move to the next step";
   b.onclick=function(){var old=r.status,next=VNEXT[old]||"new";b.disabled=true;r.status=next;b.className="st st-"+next;b.textContent=VLAB[next];vcounts();
     rpc("feast_admin_set_bulk_status",{p_id:r.id,p_status:next}).then(function(){b.disabled=false;toast((r.business||"Request")+" marked "+VLAB[next])}).catch(function(e){r.status=old;b.disabled=false;b.className="st st-"+old;b.textContent=VLAB[old];vcounts();toast(e.message,true)})};return b}
+function vdays(d){var t=new Date(new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Kampala"})+"T00:00:00"),n=Math.round((new Date(String(d).slice(0,10)+"T00:00:00")-t)/864e5);return n<0?"Date passed":n===0?"Today":n===1?"Tomorrow":"In "+n+" days"}
 function renderVouchers(){vcounts();var T=$("v-rows");T.innerHTML="";var list=vshown();
-  list.forEach(function(r){var tr=el("tr");
-    tr.appendChild(el("td","nw",vwhen(r.created_at)));
-    var c=el("td");c.appendChild(el("div","shop-n",r.business||""));c.appendChild(el("span","mu",[r.contact,btype(r),r.area].filter(Boolean).join(" · ")));tr.appendChild(c);
-    var p=el("td","ph"),a=el("a","nw",r.phone||"");a.href="tel:"+vtel(r.phone);p.appendChild(a);tr.appendChild(p);
-    tr.appendChild(el("td","nw",BK[r.kg_band]||r.kg_band||""));
-    tr.appendChild(el("td","",vprod(r)||"–"));
-    tr.appendChild(el("td","nw",r.needed_by?fmtDay(String(r.needed_by).slice(0,10)):"–"));
-    tr.appendChild(el("td","",r.source||"direct"));
-    tr.appendChild(el("td","nt",r.note||""));
-    var s=el("td");s.appendChild(vpill(r));tr.appendChild(s);T.appendChild(tr)});
-  if(!list.length){var tr0=el("tr"),td0=el("td","empty",VR.length?"No requests match.":"No bulk requests yet. Share feast.pearlchicken.com/bulk to start receiving them.");td0.colSpan=9;tr0.appendChild(td0);T.appendChild(tr0)}}
+  list.forEach(function(r){var c=el("article","oc bc bc-"+r.status);
+    var who=el("div"),nm=el("div","oc-n",r.business||r.contact||"");if(btype(r))nm.appendChild(el("span","tg",btype(r)));who.appendChild(nm);
+    var cm=[r.business?r.contact:"",r.area].filter(Boolean).join(" · ");if(cm)who.appendChild(el("div","oc-m",cm));
+    var m2=el("div","oc-m"),a=el("a","",r.phone||"");a.href="tel:"+vtel(r.phone);m2.appendChild(a);m2.appendChild(el("span","","Received "+vwhen(r.created_at)));who.appendChild(m2);if(r.source&&r.source!=="direct")who.appendChild(el("div","oc-m","Found us on "+r.source.charAt(0).toUpperCase()+r.source.slice(1)));c.appendChild(who);
+    var q=el("div","oc-p");q.appendChild(el("div","oc-l","Quantity"));q.appendChild(el("div","oc-a",BK[r.kg_band]||r.kg_band||"–"));
+    var ch=el("div","oc-ch");(r.products||[]).forEach(function(x){ch.appendChild(el("span","oc-c",x==="whole"&&r.bird_size?BP[x]+" · "+BS[r.bird_size]:BP[x]||x))});if(ch.childNodes.length)q.appendChild(ch);c.appendChild(q);
+    var d=el("div");d.appendChild(el("div","oc-l","Needed by"));var dd=el("div","bc-d",r.needed_by?fmtDay(String(r.needed_by).slice(0,10)):"Not given");
+    if(r.needed_by){var dl=vdays(r.needed_by),sm=el("small",/^(Today|Tomorrow|Date)/.test(dl)||+dl.replace(/\D/g,"")<=3?"soon":"",dl);dd.appendChild(sm)}d.appendChild(dd);c.appendChild(d);
+    var ac=el("div","oc-x");ac.appendChild(vpill(r));var w=el("div","acts"),cl=el("a","btn sm","Call");cl.href="tel:"+vtel(r.phone);cl.style.color="#fff";
+    var wa=el("a","btn ghost sm","WhatsApp");wa.href="https://wa.me/"+vtel(r.phone).replace(/^\+/,"").replace(/^0/,"256");wa.target="_blank";wa.rel="noopener";w.appendChild(cl);w.appendChild(wa);ac.appendChild(w);c.appendChild(ac);
+    if(r.note){var n=el("div","bc-q");n.appendChild(el("div","oc-l","Note"));n.appendChild(el("div","",r.note));c.appendChild(n)}
+    T.appendChild(c)});
+  if(!list.length)T.appendChild(el("div","empty",VR.length?"No requests match.":"No bulk requests yet. Share feast.pearlchicken.com/bulk to start receiving them."))}
 $("vq").oninput=renderVouchers;
 $("v-refresh").onclick=function(){loadVouchers()};
 [].forEach.call(document.querySelectorAll("#v-filters .chip"),function(b){b.onclick=function(){VF=b.dataset.f;[].forEach.call(document.querySelectorAll("#v-filters .chip"),function(x){x.setAttribute("aria-pressed",x===b)});renderVouchers()}});
