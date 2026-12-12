@@ -239,6 +239,15 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
 .bc-d{font-size:17px;font-weight:900;color:var(--ink);margin-top:2px}.bc-d small{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-top:2px}.bc-d .soon{color:var(--red-d)}
 .bc .tg{background:#F4F5FA;color:var(--mute);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:800;letter-spacing:.02em}
 .bc .oc-c{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);padding:4px 10px}
+ .bc-u{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;border-top:1.5px dashed var(--line);padding-top:12px;margin-top:-2px;font-size:13px;font-weight:600;color:var(--ink)}
+.bc-u .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:6px;flex:none}.bc-u.none{color:var(--mute)}.bc-u.none .dot{background:var(--red)}
+.bc-u .who{color:var(--mute);font-size:12px;font-weight:700;margin-top:2px}.bc-u .lnk{margin-left:auto;white-space:nowrap;font-weight:800;color:var(--blue);background:none;border:0;padding:0;font-size:13px;cursor:pointer}
+.stg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.stg button{min-height:42px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:800;font-size:12.5px;color:var(--mute);padding:6px 4px}
+.stg button[aria-pressed=true]{box-shadow:none}.stg .s-new[aria-pressed=true]{background:#FDECEF;color:var(--red-d);box-shadow:inset 0 0 0 1.5px #F6C9D1}.stg .s-called[aria-pressed=true]{background:var(--warn-bg);color:var(--warn);box-shadow:inset 0 0 0 1.5px #F3D98A}.stg .s-quoted[aria-pressed=true]{background:#E8EEFB;color:var(--blue);box-shadow:inset 0 0 0 1.5px #B9C8EE}.stg .s-won[aria-pressed=true]{background:var(--ok-bg);color:var(--ok);box-shadow:inset 0 0 0 1.5px #A8DDBF}.stg .s-lost[aria-pressed=true]{background:#ECECF1;color:var(--off);box-shadow:inset 0 0 0 1.5px #D0D0DA}
+.hist{margin-top:18px;border-top:1.5px solid var(--line);padding-top:12px;max-height:240px;overflow:auto}.hist h3{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.hist .h{position:relative;padding:8px 0 8px 18px;border-left:2px solid var(--line);margin-left:4px;font-size:13px;font-weight:600}.hist .h:before{content:"";position:absolute;left:-6px;top:13px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
+.hist .h .who{color:var(--mute);font-size:12px;font-weight:700}.hist .h b{font-weight:800}
+@media (max-width:640px){.stg{grid-template-columns:repeat(3,1fr)}}
 .bc-q{grid-column:1/-1;margin-top:-4px;background:#F9F9FB;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;color:var(--ink)}.bc-q .oc-l{margin-bottom:2px}
 @media (max-width:1100px){.oc{grid-template-columns:1fr 1fr}.oc-x{align-items:flex-start;text-align:left}.oc-x .acts{justify-content:flex-start}}
 @media (max-width:640px){.oc{grid-template-columns:1fr}}
@@ -246,7 +255,7 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
 .cbox{background:var(--bg);border-radius:12px;padding:14px;margin-top:10px;font-weight:700;line-height:1.6}
 .cbox .tx{font-size:24px;display:block;letter-spacing:.06em}
 .cbox .big{font-size:20px;font-weight:900;color:var(--blue)}
-.dlg textarea.in{min-height:84px;resize:vertical}
+.dlg textarea.in{min-height:84px;resize:vertical;font:inherit;font-weight:600;line-height:1.45}
 .pf{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:14px}
 .pf h3{grid-column:1/-1;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:800;margin-top:4px}
 .pf .full{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -383,7 +392,7 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
         <div class="head-r"><button class="btn ghost sm" id="v-refresh" type="button">Refresh</button><button class="btn sm" id="v-csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div></div>
       <div class="card" style="padding:14px 20px 18px">
         <div class="tools"><input class="in" id="vq" type="search" placeholder="Search business, name or phone" aria-label="Search bulk requests">
-          <div class="chips" id="v-filters"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="new" aria-pressed="false">New</button><button class="chip" data-f="called" aria-pressed="false">Called</button><button class="chip" data-f="quoted" aria-pressed="false">Quoted</button><button class="chip" data-f="won" aria-pressed="false">Won</button><button class="chip" data-f="lost" aria-pressed="false">Lost</button></div></div>
+          <div class="chips" id="v-filters"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="new" aria-pressed="false">New</button><button class="chip" data-f="called" aria-pressed="false">Contacted</button><button class="chip" data-f="quoted" aria-pressed="false">Quoted</button><button class="chip" data-f="won" aria-pressed="false">Won</button><button class="chip" data-f="lost" aria-pressed="false">Lost</button></div></div>
         <div class="olist" id="v-rows"></div>
       </div>
     </section>
@@ -463,6 +472,14 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
   <div style="margin-top:14px"><label class="f" for="or-reason">Reason (optional)</label><textarea class="in" id="or-reason" maxlength="200" placeholder="e.g. The amount received was UGX 13,800, not UGX 27,600"></textarea></div>
   <p class="msg err" id="or-msg" role="alert"></p>
   <div class="dlg-foot"><button class="btn ghost" type="button" id="or-cancel">Cancel</button><button class="btn" type="button" id="or-go">Reject order</button></div>
+</div></dialog>
+<dialog id="dlg-b"><div class="dlg">
+  <h2 id="b-t">Update request</h2><p class="sub" id="b-sub"></p>
+  <div style="margin-top:14px"><span class="f">Stage</span><div class="stg" id="b-stg"><button type="button" class="s-new" data-s="new">New</button><button type="button" class="s-called" data-s="called">Contacted</button><button type="button" class="s-quoted" data-s="quoted">Quoted</button><button type="button" class="s-won" data-s="won">Won</button><button type="button" class="s-lost" data-s="lost">Lost</button></div></div>
+  <div style="margin-top:14px"><label class="f" for="b-note">What happened?</label><textarea class="in" id="b-note" maxlength="1000" placeholder="e.g. Sent prices on WhatsApp. They want 300 kg of whole birds for the 23rd and will confirm by Monday."></textarea></div>
+  <p class="msg err" id="b-msg" role="alert"></p>
+  <div class="dlg-foot"><button class="btn ghost" type="button" id="b-cancel">Cancel</button><button class="btn" type="button" id="b-go">Save update</button></div>
+  <div class="hist" id="b-hist" hidden><h3>History</h3><div id="b-list"></div></div>
 </div></dialog>
 <dialog id="dlg-n"><form class="dlg" id="f-name" method="dialog" novalidate>
   <h2>Edit name</h2><p class="sub" id="n-sub2">This is the name your team sees next to confirmed orders and redeemed vouchers.</p>
@@ -600,7 +617,7 @@ $("f-shop").addEventListener("submit",function(e){e.preventDefault();
 });
 
 /* ---------- Bulk requests (caterers, restaurants, events) ---------- */
-var VR=[],VF="all",VNEXT={"new":"called",called:"quoted",quoted:"won",won:"lost",lost:"new"},VLAB={"new":"New",called:"Called",quoted:"Quoted",won:"Won",lost:"Lost"};
+var VR=[],VF="all",VNEXT={"new":"called",called:"quoted",quoted:"won",won:"lost",lost:"new"},VLAB={"new":"New",called:"Contacted",quoted:"Quoted",won:"Won",lost:"Lost"};
 var BT={caterer:"Caterer",restaurant:"Restaurant",hotel:"Hotel",event:"Wedding or event",reseller:"Reseller",other:"Other"},BK={"100-250":"100–250 kg","250-500":"250–500 kg","500-1000":"500 kg–1 t","1000+":"Over 1 t"},BP={whole:"Whole chicken",fillet:"Breast fillet",other:"Other",mixed:"Mixed portions"},BS={"0.9-1.19":"0.9–1.2 kg","1.2-1.49":"1.2–1.5 kg","1.5-1.99":"1.5–2 kg",other:"size to agree"};
 function btype(r){return r.business_type==="other"&&r.business_other?r.business_other:BT[r.business_type]}
 function ugx(n){return (+n||0).toLocaleString("en-US")}
@@ -616,6 +633,25 @@ function loadVouchers(quiet){return rpc("feast_admin_bulk_requests").then(functi
 function vpill(r){var b=el("button","st st-"+r.status,VLAB[r.status]||r.status);b.type="button";b.title="Click to move to the next step";
   b.onclick=function(){var old=r.status,next=VNEXT[old]||"new";b.disabled=true;r.status=next;b.className="st st-"+next;b.textContent=VLAB[next];vcounts();
     rpc("feast_admin_set_bulk_status",{p_id:r.id,p_status:next}).then(function(){b.disabled=false;toast((r.business||"Request")+" marked "+VLAB[next])}).catch(function(e){r.status=old;b.disabled=false;b.className="st st-"+old;b.textContent=VLAB[old];vcounts();toast(e.message,true)})};return b}
+function vact(a){var t=[];if(a.to)t.push((a.from?"Moved to ":"Set to ")+(VLAB[a.to]||a.to));if(a.note)t.push(a.note);return t.join(". ")}
+function vlast(r){var A=r.activity||[],u=el("div","bc-u"+(A.length?"":" none"));u.appendChild(el("span","dot"));var b=el("div");
+  if(A.length){b.appendChild(el("div","",vact(A[0])));b.appendChild(el("div","who",(A[0].by||"")+" · "+vwhen(A[0].at)))}else b.appendChild(el("div","","No updates yet. Log your first contact once you reach them."));u.appendChild(b);
+  var l=el("button","lnk",A.length>1?"History ("+A.length+")":A.length?"Add update":"Log contact");l.type="button";l.onclick=function(){openBulk(r)};u.appendChild(l);return u}
+var BED=null,BST=null;
+function bstage(s){BST=s;[].forEach.call(document.querySelectorAll("#b-stg button"),function(x){x.setAttribute("aria-pressed",x.dataset.s===s)})}
+[].forEach.call(document.querySelectorAll("#b-stg button"),function(x){x.onclick=function(){bstage(x.dataset.s)}});
+function openBulk(r){BED=r;$("b-t").textContent=r.business||r.contact||"Request";$("b-sub").textContent=[r.contact,r.phone,BK[r.kg_band]].filter(Boolean).join(" · ");
+  bstage(r.status==="new"?"called":r.status);$("b-note").value="";msg("b-msg","");$("b-go").disabled=false;
+  var L=$("b-list");L.innerHTML="";(r.activity||[]).forEach(function(a){var h=el("div","h");h.appendChild(el("div","",vact(a)));h.appendChild(el("div","who",(a.by||"")+" · "+vwhen(a.at)));L.appendChild(h)});
+  var h0=el("div","h");h0.appendChild(el("div","","Request received"+(r.source&&r.source!=="direct"?" via "+r.source:"")));h0.appendChild(el("div","who",vwhen(r.created_at)));L.appendChild(h0);$("b-hist").hidden=false;
+  $("dlg-b").showModal();setTimeout(function(){$("b-note").focus()},50)}
+$("b-cancel").onclick=function(){$("dlg-b").close()};
+$("b-go").onclick=function(){var r=BED,note=$("b-note").value.trim(),st=BST!==r.status?BST:null;
+  if(!st&&!note){msg("b-msg","Pick a new stage or write what happened.","err");return}
+  $("b-go").disabled=true;rpc("feast_admin_update_bulk",{p_id:r.id,p_status:st,p_note:note||null}).then(function(){
+    var who=$("me").textContent||"";(r.activity=r.activity||[]).unshift({at:new Date().toISOString(),by:who,from:st?r.status:null,to:st,note:note||null});if(st)r.status=st;
+    $("dlg-b").close();renderVouchers();toast(st?(r.business||"Request")+" moved to "+VLAB[st]:"Update saved")})
+  .catch(function(e){$("b-go").disabled=false;msg("b-msg",e.message,"err")})};
 function vdays(d){var t=new Date(new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Kampala"})+"T00:00:00"),n=Math.round((new Date(String(d).slice(0,10)+"T00:00:00")-t)/864e5);return n<0?"Date passed":n===0?"Today":n===1?"Tomorrow":"In "+n+" days"}
 function renderVouchers(){vcounts();var T=$("v-rows");T.innerHTML="";var list=vshown();
   list.forEach(function(r){var c=el("article","oc bc bc-"+r.status);
@@ -626,8 +662,9 @@ function renderVouchers(){vcounts();var T=$("v-rows");T.innerHTML="";var list=vs
     var ch=el("div","oc-ch");(r.products||[]).forEach(function(x){ch.appendChild(el("span","oc-c",x==="whole"&&r.bird_size?BP[x]+" · "+BS[r.bird_size]:BP[x]||x))});if(ch.childNodes.length)q.appendChild(ch);c.appendChild(q);
     var d=el("div");d.appendChild(el("div","oc-l","Needed by"));var dd=el("div","bc-d",r.needed_by?fmtDay(String(r.needed_by).slice(0,10)):"Not given");
     if(r.needed_by){var dl=vdays(r.needed_by),sm=el("small",/^(Today|Tomorrow|Date)/.test(dl)||+dl.replace(/\D/g,"")<=3?"soon":"",dl);dd.appendChild(sm)}d.appendChild(dd);c.appendChild(d);
-    var ac=el("div","oc-x");ac.appendChild(vpill(r));var w=el("div","acts"),cl=el("a","btn sm","Call");cl.href="tel:"+vtel(r.phone);cl.style.color="#fff";
+    var ac=el("div","oc-x");ac.appendChild(el("span","st st-"+r.status,VLAB[r.status]||r.status));var w=el("div","acts"),up=el("button","btn sm",r.status==="new"?"Log contact":"Update");up.type="button";up.onclick=function(){openBulk(r)};w.appendChild(up);var cl=el("a","btn ghost sm","Call");cl.href="tel:"+vtel(r.phone);
     var wa=el("a","btn ghost sm","WhatsApp");wa.href="https://wa.me/"+vtel(r.phone).replace(/^\+/,"").replace(/^0/,"256");wa.target="_blank";wa.rel="noopener";w.appendChild(cl);w.appendChild(wa);ac.appendChild(w);c.appendChild(ac);
+    c.appendChild(vlast(r));
     if(r.note){var n=el("div","bc-q");n.appendChild(el("div","oc-l","Note"));n.appendChild(el("div","",r.note));c.appendChild(n)}
     T.appendChild(c)});
   if(!list.length)T.appendChild(el("div","empty",VR.length?"No requests match.":"No bulk requests yet. Share feast.pearlchicken.com/bulk to start receiving them."))}
@@ -813,6 +850,7 @@ function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala",
     {id:2,created_at:T(6,"09:20:00"),business:"Nakato & Sons Events",contact:"Grace Atim",phone:"+256752111909",business_type:"event",area:"Mukono",kg_band:"500-1000",products:["whole","other"],bird_size:"other",needed_by:"2026-12-26",note:null,source:"instagram",status:"quoted"},
     {id:1,created_at:T(5,"07:30:00"),business:"Lakeview Hotel",contact:"David Ssemakula",phone:"+256700998877",business_type:"hotel",area:"Entebbe",kg_band:"1000+",products:["whole","fillet"],bird_size:"1.5-1.99",needed_by:"2026-12-23",note:"Monthly supply after the season too.",source:null,status:"won"}]}
     r=demo.v.slice()}
+  else if(fn==="feast_admin_update_bulk"){(demo.v||[]).forEach(function(v){if(v.id===a.p_id&&a.p_status)v.status=a.p_status});r={}}
   else if(fn==="feast_admin_set_bulk_status"){(demo.v||[]).forEach(function(v){if(v.id===a.p_id)v.status=a.p_status});r={}}
   else if(/^feast_admin_(orders|confirm_order|reject_order|vouchers|check_voucher|redeem_voucher)$/.test(fn)){
     if(!demo.o){var AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",st=12345,sn={1:0,2:0,3:0};
