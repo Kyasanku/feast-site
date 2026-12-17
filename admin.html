@@ -265,8 +265,11 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
 .ppane .tscroll.pfill{max-height:max(300px,calc(100vh - 430px))}#pp-b .tscroll.pfill{max-height:max(300px,calc(100vh - 330px));margin-top:-6px}
 .pager{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.pager .sp{flex:1}
 .pbar{display:inline-block;vertical-align:middle;width:64px;height:8px;border-radius:4px;background:#E9E9F0;overflow:hidden;margin-right:10px}.pbar i{display:block;height:100%;background:var(--ok)}
-.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px;margin:8px 0 10px}
-.krow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.krow.is-off .shop-n{color:var(--off)}.krow .sub{display:block}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:10px;margin:14px 0 12px}
+.krow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 12px 14px;border:1.5px solid var(--line);border-radius:13px;background:#fff;transition:border-color .12s,box-shadow .12s}
+.krow:hover{border-color:#B9C3DE;box-shadow:0 2px 10px rgba(20,10,30,.06)}
+.krow.has-pin{background:#F6FBF8;border-color:#CFE8D9}.krow.is-off{background:var(--bg)}.krow.is-off .shop-n{color:var(--off)}
+.krow .sub{display:flex;align-items:center;gap:6px;margin-top:2px;white-space:nowrap}.krow .dot{width:8px;height:8px;border-radius:50%;background:#C4C4CF;flex:none}.krow.has-pin .dot{background:#13994F}.krow>div{min-width:0}
 .rgrid{margin:0 0 10px;gap:28px}.rgrid .tscroll{max-height:max(300px,calc(100vh - 400px))}tr.tot td{font-weight:800;border-top:1.5px solid var(--line)}
 @media(max-width:760px){.rgrid{grid-template-columns:1fr}.ppane{padding:14px 14px 6px}#p-tiles{gap:8px}#p-tiles .kpi{min-height:0;padding:11px 12px}#p-tiles .kpi b{font-size:19px}#p-tiles .kpi small{font-size:10px;letter-spacing:.04em}.ptabs{margin-top:14px}.ppane .tools .in{width:100%}#p-giver,#p-giver .dd,#p-giver .dd-b{width:100%}.ppane .tscroll.pfill{max-height:70vh}}
 .btn.warn{background:var(--red);color:#fff;box-shadow:none}
@@ -969,8 +972,8 @@ $("k-link").textContent=RLINK.replace(/^https?:\/\//,"");
 $("k-copy").onclick=function(){copy(RLINK,"Redeem link copied")};
 function renderKeys(){var R=$("k-rows");R.innerHTML="";var act=PKEYS.filter(function(k){return k.active}),ready=act.filter(function(k){return k.has_pin}).length;
   $("k-sum").textContent=ready+" of "+act.length+" live shops have a PIN";$("pt-k").textContent=ready+"/"+act.length;$("k-all").hidden=ready===act.length;
-  PKEYS.forEach(function(k){var r=el("div","krow"+(k.active?"":" is-off")),t=el("div");t.appendChild(el("div","shop-n",shopLabel(k.name)));
-    t.appendChild(el("span","sub",(!k.active?"Switched off":k.has_pin?"PIN set"+(k.updated_at?" "+vwhen(k.updated_at):""):"No PIN yet")+(k.redeemed?" · "+k.redeemed+" redeemed":"")));r.appendChild(t);
+  PKEYS.forEach(function(k){var r=el("div","krow"+(k.active?"":" is-off")+(k.has_pin?" has-pin":"")),t=el("div");t.appendChild(el("div","shop-n",shopLabel(k.name)));
+    var sb=el("span","sub");sb.appendChild(el("i","dot"));sb.appendChild(document.createTextNode((!k.active?"Switched off":k.has_pin?"PIN set":"No PIN yet")+(k.redeemed?" · "+k.redeemed+" redeemed":"")));t.appendChild(sb);r.appendChild(t);
     var pb=el("button",k.has_pin?"btn ghost sm":"btn sm",k.has_pin?"New PIN":"Set PIN");pb.type="button";pb.onclick=function(){openPin(k)};r.appendChild(pb);R.appendChild(r)});
   renderLocked()}
 function renderLocked(){var W=$("k-locked"),B=$("k-lrows");B.innerHTML="";W.hidden=!LOCKED.length;$("k-lh").textContent=LOCKED.length===1?"1 phone is locked":LOCKED.length+" phones are locked";
