@@ -669,11 +669,11 @@ function fmtDay(s){var d=new Date(s+"T00:00:00");return d.toLocaleDateString("en
 /* ---------- Shops ---------- */
 function loadShops(){return rpc("feast_admin_shops").then(function(r){SHOPS=r;renderShops()}).catch(function(e){toast(e.message,true)})}
 function needs(s){return !s.phone||!s.pin_confirmed}
-function renderShops(){
-  var q=$("sq").value.trim().toLowerCase(),live=SHOPS.filter(function(s){return s.active}).length,info=SHOPS.filter(needs).length;
-  $("shop-sum").textContent=SHOPS.length+" shops · "+live+" live · "+(SHOPS.length-live)+" switched off · "+info+" need info";
+function renderShops(){var PUB=SHOPS.filter(function(x){return !x.internal}); /* internal shops (e.g. Kigunga) redeem vouchers but are not on the public finder */
+  var q=$("sq").value.trim().toLowerCase(),live=PUB.filter(function(s){return s.active}).length,info=PUB.filter(needs).length;
+  $("shop-sum").textContent=PUB.length+" shops · "+live+" live · "+(PUB.length-live)+" switched off · "+info+" need info";
   var T=$("shop-rows");T.innerHTML="";
-  var list=SHOPS.filter(function(s){return (!q||s.name.toLowerCase().indexOf(q)>-1)&&(FILTER==="all"||(FILTER==="on"&&s.active)||(FILTER==="off"&&!s.active)||(FILTER==="info"&&needs(s)))});
+  var list=PUB.filter(function(s){return (!q||s.name.toLowerCase().indexOf(q)>-1)&&(FILTER==="all"||(FILTER==="on"&&s.active)||(FILTER==="off"&&!s.active)||(FILTER==="info"&&needs(s)))});
   list.forEach(function(s){
     var tr=el("tr",s.active?"":"is-off"),a=el("td");a.appendChild(el("div","shop-n",s.name+" Shop"));
     if(!s.phone)a.appendChild(el("span","badge warn","Uses division lines"));
