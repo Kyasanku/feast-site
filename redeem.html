@@ -68,6 +68,7 @@ label{display:block;font-weight:700;font-size:13.5px;color:var(--mute);margin:18
 .pc{margin-top:18px;font-weight:700;color:var(--mute)}.pc b{display:block;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:34px;letter-spacing:.18em;color:var(--ink);margin-top:4px}.pc span{display:block;font-size:13.5px;font-weight:600;margin-top:2px}
 .foot{margin-top:22px;text-align:center;color:var(--mute);font-weight:600;font-size:13.5px;line-height:1.6}
 .foot a{color:var(--blue);font-weight:800;text-decoration:none}
+.wait{display:flex;flex-direction:column;align-items:center;gap:4px}.spin.dark{width:28px;height:28px;border-color:rgba(24,24,28,.15);border-top-color:var(--blue)}
 .spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
 </style>
@@ -105,11 +106,11 @@ label{display:block;font-weight:700;font-size:13.5px;color:var(--mute);margin:18
     <div class="who"><span>Serving as <b id="me"></b></span><button id="me-ch" type="button">Not you?</button></div>
     <div class="card">
       <h1>Check a voucher</h1>
-      <p class="sub">Enter the code. It checks by itself.</p>
+      <p class="sub">Enter the code on the voucher.</p>
       <form id="f-chk" autocomplete="off" novalidate>
         <label for="code" class="vh" style="position:absolute;left:-9999px">Voucher code</label>
         <input class="in code" id="code" placeholder="PG5-XXXXXX" maxlength="10" autocapitalize="characters" autocorrect="off" spellcheck="false" style="margin-top:16px">
-        <button class="btn" id="chk-go" type="submit">Check voucher</button>
+
       </form>
     </div>
     <div id="res" role="status" aria-live="polite"></div>
@@ -125,7 +126,7 @@ function ss(k,v){try{if(v==null)return sessionStorage.getItem(k);if(v==="")sessi
 function ls(k,v){try{if(v==null)return localStorage.getItem(k);if(v==="")localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function api(action,body){return fetch("/api/redeem",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action:action,dev:DEV},body||{}))})
-  .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(r.status===423||j.locked){toLocked();var e=new Error("LOCKED");e.locked=true;throw e}if(!r.ok)throw new Error(j.message||"Something went wrong. Try again.");return j})},function(){throw new Error("No internet connection. Check your data and try again.")})}
+  .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(r.status===423||j.locked){toLocked();var e=new Error("LOCKED");e.locked=true;throw e}if(!r.ok)throw new Error(j.message||"Something went wrong. Try again.");return j})},function(){throw new Error("No internet. Check your data.")})}
 function view(v){["v-lock","v-locked","v-main"].forEach(function(i){$(i).hidden=i!==v});$("lock").hidden=v!=="v-main"}
 function busy(b,on,label){b.disabled=on;if(on){b.dataset.t=b.textContent;b.innerHTML='<span class="spin"></span>'}else b.textContent=label||b.dataset.t||b.textContent}
 function shopName(n){return /shop$/i.test(n)?n:n+" Shop"}
@@ -151,13 +152,13 @@ var LASTAUTO="";
 $("code").addEventListener("input",function(){var v=normCode(this.value);if(v!==this.value)this.value=v;
   /* a complete code checks itself, once; editing it re-arms the check */
   if(!CODE_OK.test(v)){LASTAUTO="";return}
-  if(v===LASTAUTO||$("chk-go").disabled)return;LASTAUTO=v;this.blur();check(v)});
+  if(v===LASTAUTO||CHECKING)return;LASTAUTO=v;this.blur();check(v)});
 
 function dl(rows){var d=el("dl","dl");rows.forEach(function(r){if(!r[1])return;d.appendChild(el("dt","",r[0]));d.appendChild(el("dd",r[2]||"",r[1]))});return d}
 function card(tone,title,doText){var c=el("div","res r-"+tone),h=el("h2"),i=el("i");i.setAttribute("aria-hidden","true");i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">'+IC[tone]+'</svg>';h.appendChild(i);h.appendChild(document.createTextNode(title));c.appendChild(h);if(doText)c.appendChild(el("p","do",doText));return c}
 function gift(d){return d.kg+" kg Mixed Portions"}
-function show(d,err){var R=$("res");R.innerHTML="";var c;
-  if(err){c=card("none","Could not check the voucher",err)}
+function show(d,err,code){var R=$("res");R.innerHTML="";var c;
+  if(err){c=card("none","Could not check",err);if(code){var rt=el("button","btn","Try again");rt.type="button";rt.onclick=function(){check(code)};c.appendChild(rt)}}
   else if(d.public){c=card("none","Not a partner voucher","Call head office.")}
   else if(!d.found){c=card("none","Code not found","Check it and try again.")}
   else if(d.redeemed_at){c=card("bad","Already redeemed","Do not hand anything over.");c.appendChild(dl([["Code",d.code,"cd"],["Redeemed",when(d.redeemed_at)],["At",d.shop?shopName(d.shop):""],["By",d.redeemed_name]]))}
@@ -171,8 +172,10 @@ function show(d,err){var R=$("res");R.innerHTML="";var c;
   R.appendChild(c);c.scrollIntoView&&c.scrollIntoView({behavior:"smooth",block:"nearest"})}
 function done(d){var R=$("res");R.innerHTML="";var c=card("ok","Redeemed");c.appendChild(el("p","big",d.kg+" kg"));c.appendChild(el("p","do","Hand over "+gift(d)));c.appendChild(dl([["Code",d.code,"cd"],["Time",when(d.redeemed_at)],["By",d.redeemed_name]]));
   var nx=el("button","btn","Next voucher");nx.type="button";nx.onclick=function(){R.innerHTML="";$("code").value="";LASTAUTO="";$("code").focus();window.scrollTo(0,0)};c.appendChild(nx);R.appendChild(c);$("code").value="";LASTAUTO="";nx.focus()}
-function check(code){var b=$("chk-go");busy(b,true);return api("check",{pin:PIN,code:code}).then(function(d){busy(b,false);show(d)}).catch(function(e){busy(b,false);if(e.locked)return;if(LOCKERR.test(e.message))return toLock(e.message);show(null,e.message)})}
-$("f-chk").addEventListener("submit",function(e){e.preventDefault();if($("chk-go").disabled)return;var code=normCode($("code").value);$("code").value=code;
+var CHECKING=false;
+function check(code){if(CHECKING)return;CHECKING=true;var R=$("res");R.innerHTML="";var w=el("div","res r-none wait");w.appendChild(el("span","spin dark"));w.appendChild(el("p","do","Checking…"));R.appendChild(w);
+  return api("check",{pin:PIN,code:code}).then(function(d){CHECKING=false;show(d)}).catch(function(e){CHECKING=false;R.innerHTML="";if(e.locked)return;if(LOCKERR.test(e.message))return toLock(e.message);show(null,e.message,code)})}
+$("f-chk").addEventListener("submit",function(e){e.preventDefault();if(CHECKING)return;var code=normCode($("code").value);$("code").value=code;
   if(!code){$("code").focus();return}
   if(!CODE_OK.test(code)){show({found:false});return}
   LASTAUTO=code;
