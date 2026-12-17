@@ -261,14 +261,14 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
 .ptab{padding:10px 14px 11px;font-weight:800;font-size:14px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .ptab:hover{color:var(--ink)}.ptab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
 .ptab i{font-style:normal;font-size:11.5px;font-weight:800;background:#E9E9F0;color:var(--mute);border-radius:99px;padding:2px 8px;font-variant-numeric:tabular-nums}.ptab i:empty{display:none}
-.ppane{padding:16px 20px 8px}.ppane .tools{padding-top:0}.ppane .tools select.in{width:auto;min-width:170px;font-weight:600}
+.ppane{padding:16px 20px 8px}.ppane .tools{padding-top:0}#p-giver .dd-b{min-width:190px}
 .ppane .tscroll.pfill{max-height:max(300px,calc(100vh - 430px))}#pp-b .tscroll.pfill{max-height:max(300px,calc(100vh - 330px));margin-top:-6px}
 .pager{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.pager .sp{flex:1}
 .pbar{display:inline-block;vertical-align:middle;width:64px;height:8px;border-radius:4px;background:#E9E9F0;overflow:hidden;margin-right:10px}.pbar i{display:block;height:100%;background:var(--ok)}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px;margin:8px 0 10px}
 .krow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.krow.is-off .shop-n{color:var(--off)}.krow .sub{display:block}
 .rgrid{margin:0 0 10px;gap:28px}.rgrid .tscroll{max-height:max(300px,calc(100vh - 400px))}tr.tot td{font-weight:800;border-top:1.5px solid var(--line)}
-@media(max-width:760px){.rgrid{grid-template-columns:1fr}.ppane{padding:14px 14px 6px}#p-tiles{gap:8px}#p-tiles .kpi{min-height:0;padding:11px 12px}#p-tiles .kpi b{font-size:19px}#p-tiles .kpi small{font-size:10px;letter-spacing:.04em}.ptabs{margin-top:14px}.ppane .tools .in{width:100%}.ppane .tscroll.pfill{max-height:70vh}}
+@media(max-width:760px){.rgrid{grid-template-columns:1fr}.ppane{padding:14px 14px 6px}#p-tiles{gap:8px}#p-tiles .kpi{min-height:0;padding:11px 12px}#p-tiles .kpi b{font-size:19px}#p-tiles .kpi small{font-size:10px;letter-spacing:.04em}.ptabs{margin-top:14px}.ppane .tools .in{width:100%}#p-giver,#p-giver .dd,#p-giver .dd-b{width:100%}.ppane .tscroll.pfill{max-height:70vh}}
 .btn.warn{background:var(--red);color:#fff;box-shadow:none}
 button.link{color:var(--blue);font-weight:700;text-align:left}
 .cbox{background:var(--bg);border-radius:12px;padding:14px;margin-top:10px;font-weight:700;line-height:1.6}
@@ -447,7 +447,7 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
       </div>
       <div class="card ppane" id="pp-v">
         <div class="tools"><input class="in" id="pq" type="search" placeholder="Search code, giver or partner" aria-label="Search partner vouchers">
-          <select class="in" id="p-giver" aria-label="Given out by"><option value="">All givers</option></select>
+          <span id="p-giver-l" hidden>Given out by</span><div id="p-giver"></div>
           <div class="chips" id="p-st"><button class="chip" data-f="all" aria-pressed="true" type="button">All</button><button class="chip" data-f="valid" aria-pressed="false" type="button">Valid</button><button class="chip" data-f="used" aria-pressed="false" type="button">Redeemed</button><button class="chip" data-f="void" aria-pressed="false" type="button">Cancelled</button></div>
           <span class="sp"></span><button class="btn ghost sm" id="p-csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div>
         <div class="tscroll tall pfill"><table style="min-width:900px" class="vt"><thead><tr><th>Gift</th><th>Code</th><th>Given out by</th><th>Given to</th><th>Status</th><th>Redeemed</th><th>Shop</th><th></th></tr></thead><tbody id="p-rows"></tbody></table></div>
@@ -845,12 +845,12 @@ $("c-csv").onclick=function(){var rows=[["Voucher","Code","Bought by","For","Pho
   dlCsv(rows,"feast-voucher-codes")};
 
 /* Styled dropdown for the shop picker: searchable, scrolls inside, opens upward when there is no room below. opts = [[value,label],...] */
-function makeDD(opts,labelId,onpick){
+function makeDD(opts,labelId,onpick,words,init){words=words||{search:"Search shops",none:"No shop matches."};init=init>0&&init<opts.length?init:0;
   var w=el("div","dd sdd"),b=el("button","dd-b");b.type="button";b.setAttribute("aria-haspopup","listbox");b.setAttribute("aria-expanded","false");b.setAttribute("aria-labelledby",labelId);
-  var t=el("span","",opts[0][1]);b.appendChild(t);var cv=el("span");cv.innerHTML='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';b.appendChild(cv.firstChild);
-  var m=el("div","dd-m sm");m.hidden=true;var q=el("input","dd-s");q.type="search";q.placeholder="Search shops";q.setAttribute("aria-label","Search shops");q.autocomplete="off";if(opts.length<9)q.hidden=true;m.appendChild(q);
-  var ul=el("ul","dd-l");ul.setAttribute("role","listbox");m.appendChild(ul);var no=el("div","dd-no","No shop matches.");no.hidden=true;m.appendChild(no);
-  var act=0,cur=0,items=opts.map(function(o,i){var li=el("li","",o[1]);li.setAttribute("role","option");li.setAttribute("aria-selected",i===0);ul.appendChild(li);return li});
+  var t=el("span","",opts[init][1]);b.appendChild(t);var cv=el("span");cv.innerHTML='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';b.appendChild(cv.firstChild);
+  var m=el("div","dd-m sm");m.hidden=true;var q=el("input","dd-s");q.type="search";q.placeholder=words.search;q.setAttribute("aria-label",words.search);q.autocomplete="off";if(opts.length<9)q.hidden=true;m.appendChild(q);
+  var ul=el("ul","dd-l");ul.setAttribute("role","listbox");m.appendChild(ul);var no=el("div","dd-no",words.none);no.hidden=true;m.appendChild(no);
+  var act=init,cur=init,items=opts.map(function(o,i){var li=el("li","",o[1]);li.setAttribute("role","option");li.setAttribute("aria-selected",i===init);ul.appendChild(li);return li});
   function vis(){return items.filter(function(li){return !li.hidden})}
   function mark(){items.forEach(function(li,i){li.classList.toggle("act",i===act)});var a=items[act];if(a&&!a.hidden&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
   function filter(){var v=q.value.trim().toLowerCase(),n=0;items.forEach(function(li,i){var show=v?(i>0&&opts[i][1].toLowerCase().indexOf(v)>-1):true;li.hidden=!show;if(show)n++});no.hidden=n>0;var vv=vis();act=vv.length?items.indexOf(vv[v&&vv.length?0:Math.max(0,vv.indexOf(items[cur]))]):0;mark()}
@@ -900,7 +900,7 @@ function renderPartner(){var live=PV.vouchers.filter(function(v){return !v.voide
   var used=live.filter(function(v){return v.redeemed_at});tile(T,"Chicken handed over",num(used.reduce(function(s,v){return s+v.kg},0))+" kg",num(used.length)+" vouchers redeemed");
   tile(T,"Still valid",num(live.length-used.length),"until 31 Jan 2027");
   $("pt-v").textContent=num(live.length);$("pt-b").textContent=num(PV.batches.length);
-  var G=$("p-giver"),gs={};PV.batches.forEach(function(b){gs[b.issuer]=1});G.innerHTML="";G.appendChild(new Option("All givers",""));Object.keys(gs).sort().forEach(function(g){G.appendChild(new Option(g,g))});if(!gs[PGIV])PGIV="";G.value=PGIV;
+  giverDD();
   renderBatches();renderPV();renderKeys();renderRecon()}
 /* Tabs: one list on screen at a time, each scrolling inside its own card */
 var PTAB="v",PGIV="",PPAGE=0,PSIZE=50;
@@ -913,7 +913,7 @@ function renderBatches(){var B=$("p-batches");B.innerHTML="";
     var rd=el("td","nw"),bar=el("span","pbar"),fill=el("i");fill.style.width=(n?Math.round(r/n*100):0)+"%";bar.appendChild(fill);rd.appendChild(bar);rd.appendChild(document.createTextNode(num(r)+" of "+num(n)));if(b.voided)rd.appendChild(el("span","mu",b.voided+" cancelled"));tr.appendChild(rd);
     var c=el("td","nw",vwhen(b.created_at));if(b.created_by)c.appendChild(el("span","mu","by "+b.created_by));tr.appendChild(c);
     var a=el("td","num nw"),vb=el("button","btn ghost sm","Vouchers"),zb=el("button","btn sm","Images (ZIP)"),cb=el("button","btn ghost sm","Codes (CSV)");vb.type=zb.type=cb.type="button";zb.style.margin="0 6px";
-    vb.onclick=function(){PGIV=b.issuer;$("p-giver").value=PGIV;PPAGE=0;renderPV();ptab("v")};zb.onclick=function(){zipBatch(b,zb)};cb.onclick=function(){batchCsv(b)};a.appendChild(vb);a.appendChild(zb);a.appendChild(cb);tr.appendChild(a);B.appendChild(tr)})}
+    vb.onclick=function(){PGIV=b.issuer;giverDD();PPAGE=0;renderPV();ptab("v")};zb.onclick=function(){zipBatch(b,zb)};cb.onclick=function(){batchCsv(b)};a.appendChild(vb);a.appendChild(zb);a.appendChild(cb);tr.appendChild(a);B.appendChild(tr)})}
 function pshown(){var q=$("pq").value.trim().toLowerCase();return PV.vouchers.filter(function(v){return (PST==="all"||pstat(v)===PST)&&(!PGIV||v.issuer===PGIV)&&(!q||[v.code,v.issuer,v.issued_to].some(function(x){return (x||"").toLowerCase().indexOf(q)>-1}))})}
 function renderPV(){var B=$("p-rows");B.innerHTML="";var list=pshown(),pages=Math.max(1,Math.ceil(list.length/PSIZE));if(PPAGE>=pages)PPAGE=pages-1;var from=PPAGE*PSIZE,page=list.slice(from,from+PSIZE);
   page.forEach(function(v){var tr=el("tr"),st=pstat(v);tr.appendChild(el("td","nw",v.kg+" kg"));tr.appendChild(el("td","cd",v.code));tr.appendChild(el("td","",v.issuer));
@@ -927,7 +927,9 @@ function renderPV(){var B=$("p-rows");B.innerHTML="";var list=pshown(),pages=Mat
   $("p-count").textContent=list.length?num(from+1)+"–"+num(from+page.length)+" of "+num(list.length):"";$("p-prev").disabled=PPAGE<=0;$("p-next").disabled=PPAGE>=pages-1;$("p-prev").hidden=$("p-next").hidden=pages<2;
   var sc=B.closest(".tscroll");if(sc)sc.scrollTop=0}
 function pfilter(){PPAGE=0;renderPV()}
-$("pq").oninput=pfilter;$("p-giver").onchange=function(){PGIV=this.value;pfilter()};
+function giverDD(){var gs={};PV.batches.forEach(function(b){gs[b.issuer]=1});if(!gs[PGIV])PGIV="";var opts=[["","All givers"]].concat(Object.keys(gs).sort().map(function(g){return [g,g]})),at=0;opts.forEach(function(o,i){if(o[0]===PGIV)at=i});
+  var G=$("p-giver");G.innerHTML="";G.appendChild(makeDD(opts,"p-giver-l",function(v){PGIV=v;pfilter()},{search:"Search givers",none:"No giver matches."},at))}
+$("pq").oninput=pfilter;
 $("p-prev").onclick=function(){PPAGE--;renderPV()};$("p-next").onclick=function(){PPAGE++;renderPV()};
 [].forEach.call(document.querySelectorAll("#p-st .chip"),function(b){b.onclick=function(){PST=b.dataset.f;[].forEach.call(document.querySelectorAll("#p-st .chip"),function(x){x.setAttribute("aria-pressed",x===b)});pfilter()}});
 $("p-new").onclick=function(){msg("pb-msg","");$("dlg-pb").showModal();$("pb-iss").focus()};$("pb-cancel").onclick=function(){$("dlg-pb").close()};
