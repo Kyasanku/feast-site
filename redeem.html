@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0A578B">
+<title>Redeem partner vouchers · Pearl Chicken</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C8102E;--red-d:#9E0B22;--blue:#0A578B;--blue-d:#073F66;--yel:#FFCC00;--ink:#18181C;--mute:#5E5E6A;--line:#E2E2EA;--bg:#F3F4F8;--ok:#0A7A3C;--ok-bg:#E3F5EA}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;font-weight:500;line-height:1.4;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+.top{background:var(--blue);color:#fff;padding:14px 18px calc(14px);padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px}
+.top img{height:38px;width:auto;background:#fff;border-radius:9px;padding:4px 7px}
+.top div{min-width:0;flex:1}
+.top b{display:block;font-weight:800;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top span{display:block;font-size:12.5px;font-weight:600;opacity:.85}
+.top button{color:#fff;font-weight:700;font-size:13px;padding:8px 12px;border-radius:9px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.strip{height:6px;background:linear-gradient(90deg,var(--yel) 0 70%,var(--red) 70%)}
+main{max-width:520px;margin:0 auto;padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+h1{font-size:22px;font-weight:900;line-height:1.2}
+.sub{color:var(--mute);font-weight:600;font-size:14.5px;margin-top:6px}
+label{display:block;font-weight:700;font-size:13.5px;color:var(--mute);margin:18px 0 7px}
+.in{width:100%;border:2px solid var(--line);border-radius:13px;padding:13px 15px;background:#fff;font-size:18px;font-weight:700;min-height:56px}
+.in:focus{outline:0;border-color:var(--blue)}
+.pin{letter-spacing:.5em;text-align:center;font-size:26px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.code{text-transform:uppercase;letter-spacing:.08em;text-align:center;font-size:26px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;min-height:64px}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border-radius:13px;padding:14px 18px;font-weight:800;font-size:17px;min-height:56px;margin-top:16px}
+.btn:active{filter:brightness(.92)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.go{background:var(--ok)}
+.btn.ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.red{background:var(--red)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 .btn{margin-top:0}
+.msg{font-weight:700;font-size:14.5px;margin-top:12px;min-height:20px;color:var(--red-d)}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-weight:600;font-size:14px;color:var(--mute)}
+.who b{color:var(--ink)}
+.who button{color:var(--blue);font-weight:700;font-size:14px;padding:4px 0}
+.res{margin-top:16px;border-radius:18px;padding:20px;border:2px solid}
+.res h2{font-size:24px;font-weight:900;line-height:1.15;display:flex;align-items:center;gap:12px}
+.res h2 i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.res h2 svg{width:24px;height:24px}
+.res p.do{font-size:19px;font-weight:800;margin-top:12px;line-height:1.3}
+.r-ok{background:var(--ok-bg);border-color:#8FCCA8}.r-ok h2 i{background:#13994F}
+.r-bad{background:#FDECEF;border-color:#EDAAB6}.r-bad h2 i{background:var(--red)}
+.r-none{background:#F1F1F5;border-color:#CDCDD8}.r-none h2 i{background:#8A8A96}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin-top:14px;font-size:15px}
+.dl dt{color:var(--mute);font-weight:600}.dl dd{font-weight:800;overflow-wrap:anywhere}
+.dl dd.cd{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.05em}
+.conf{margin-top:16px;padding-top:16px;border-top:2px solid rgba(24,24,28,.1)}
+.conf p{font-weight:700;margin-bottom:12px}
+.big{font-size:30px;font-weight:900;color:var(--ok);margin-top:10px}
+.foot{margin-top:22px;text-align:center;color:var(--mute);font-weight:600;font-size:13.5px;line-height:1.6}
+.foot a{color:var(--blue);font-weight:800;text-decoration:none}
+.spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header class="top"><img src="logo.png" alt="Pearl Chicken"><div><b id="shop">Pearl Chicken</b><span>Partner gift vouchers</span></div><button id="lock" type="button" hidden>Lock</button></header>
+<div class="strip"></div>
+<main>
+  <!-- No or bad link -->
+  <section id="v-bad" class="card" hidden>
+    <h1>This link does not open a shop</h1>
+    <p class="sub" id="bad-t">Open the redeem link head office sent to your shop.</p>
+  </section>
+
+  <!-- PIN -->
+  <section id="v-lock" class="card" hidden>
+    <h1>Open the redeem page</h1>
+    <p class="sub">Use your shop's 4-digit PIN from head office.</p>
+    <form id="f-lock" autocomplete="off" novalidate>
+      <label for="nm">Your name</label>
+      <input class="in" id="nm" maxlength="40" autocomplete="name" placeholder="e.g. Sarah" required>
+      <label for="pin">Shop PIN</label>
+      <input class="in pin" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" placeholder="••••" required>
+      <p class="msg" id="lock-msg" role="alert"></p>
+      <button class="btn" id="lock-go" type="submit">Open</button>
+    </form>
+  </section>
+
+  <!-- Check and redeem -->
+  <section id="v-main" hidden>
+    <div class="who"><span>Serving as <b id="me"></b></span><button id="me-ch" type="button">Not you?</button></div>
+    <div class="card">
+      <h1>Check a voucher</h1>
+      <p class="sub">Type the code on the partner voucher. It starts with PG.</p>
+      <form id="f-chk" autocomplete="off" novalidate>
+        <label for="code" class="vh" style="position:absolute;left:-9999px">Voucher code</label>
+        <input class="in code" id="code" placeholder="PG5-XXXXXX" maxlength="10" autocapitalize="characters" autocorrect="off" spellcheck="false" style="margin-top:16px">
+        <button class="btn" id="chk-go" type="submit">Check voucher</button>
+      </form>
+    </div>
+    <div id="res" role="status" aria-live="polite"></div>
+  </section>
+  <p class="foot">Need help? Call head office<br><a href="tel:0741445826">0741 445 826</a> · <a href="https://wa.me/256760628769">WhatsApp 0760 628 769</a></p>
+</main>
+<script>
+var $=function(id){return document.getElementById(id)};
+var T=new URLSearchParams(location.search).get("s")||"",PIN="",NAME="",SHOP="";
+var IC={ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',bad:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',none:'<path d="M9.2 9.2a3 3 0 1 1 4.3 2.7c-.9.5-1.5 1-1.5 2.1M12 18h.01"/>'};
+var LOCKERR=/PIN|link|switched off|wrong tries/i;
+function ss(k,v){try{if(v==null)return sessionStorage.getItem(k);if(v==="")sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
+function ls(k,v){try{if(v==null)return localStorage.getItem(k);if(v==="")localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function api(action,body){return fetch("/api/redeem",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action:action,t:T},body||{}))})
+  .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(j.message||"Something went wrong. Try again.");return j})},function(){throw new Error("No internet connection. Check your data and try again.")})}
+function view(v){["v-bad","v-lock","v-main"].forEach(function(i){$(i).hidden=i!==v});$("lock").hidden=v!=="v-main"}
+function busy(b,on,label){b.disabled=on;if(on){b.dataset.t=b.textContent;b.innerHTML='<span class="spin"></span>'}else b.textContent=label||b.dataset.t||b.textContent}
+function shopName(n){return /shop$/i.test(n)?n:n+" Shop"}
+function when(iso){var d=new Date(iso);return isNaN(d)?"":d.toLocaleString("en-GB",{timeZone:"Africa/Kampala",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})}
+function normCode(v){var r=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,9);return r.length>3?r.slice(0,3)+"-"+r.slice(3):r}
+
+function toLock(m){PIN="";ss("rp_"+T,"");$("pin").value="";$("nm").value=NAME||ls("rp_name")||"";$("lock-msg").textContent=m||"";view("v-lock");setTimeout(function(){($("nm").value?$("pin"):$("nm")).focus()},0)}
+function toMain(){$("me").textContent=NAME;$("res").innerHTML="";$("code").value="";view("v-main");setTimeout(function(){$("code").focus()},0)}
+
+$("f-lock").addEventListener("submit",function(e){e.preventDefault();var n=$("nm").value.replace(/\s+/g," ").trim(),p=$("pin").value.trim(),b=$("lock-go");
+  if(n.length<2){$("lock-msg").textContent="Type your name.";$("nm").focus();return}
+  if(!/^\d{4}$/.test(p)){$("lock-msg").textContent="The PIN is 4 digits.";$("pin").focus();return}
+  $("lock-msg").textContent="";busy(b,true);
+  api("open",{pin:p}).then(function(r){busy(b,false);PIN=p;NAME=n;ss("rp_"+T,p);ls("rp_name",n);if(r.shop){SHOP=r.shop;$("shop").textContent=shopName(r.shop)}toMain()})
+    .catch(function(err){busy(b,false);$("pin").value="";$("lock-msg").textContent=err.message;$("pin").focus()})});
+$("pin").addEventListener("input",function(){var v=this.value.replace(/\D/g,"").slice(0,4);if(v!==this.value)this.value=v});
+$("lock").onclick=function(){toLock()};
+$("me-ch").onclick=function(){ls("rp_name","");NAME="";toLock()};
+$("code").addEventListener("input",function(){var v=normCode(this.value);if(v!==this.value)this.value=v});
+
+function dl(rows){var d=el("dl","dl");rows.forEach(function(r){if(!r[1])return;d.appendChild(el("dt","",r[0]));d.appendChild(el("dd",r[2]||"",r[1]))});return d}
+function card(tone,title,doText){var c=el("div","res r-"+tone),h=el("h2"),i=el("i");i.setAttribute("aria-hidden","true");i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">'+IC[tone]+'</svg>';h.appendChild(i);h.appendChild(document.createTextNode(title));c.appendChild(h);if(doText)c.appendChild(el("p","do",doText));return c}
+function gift(d){return d.kg+" kg of Pearl Mixed Portions"}
+function show(d,err){var R=$("res");R.innerHTML="";var c;
+  if(err){c=card("none","Could not check the voucher",err)}
+  else if(d.public){c=card("none","This is a customer voucher","Codes starting with PC are bought by customers. Call head office before handing anything over.")}
+  else if(!d.found){c=card("none","No voucher with that code","Check the code on the voucher and type it again.")}
+  else if(d.redeemed_at){c=card("bad","Already redeemed","Do not hand anything over.");c.appendChild(dl([["Code",d.code,"cd"],["Redeemed",when(d.redeemed_at)],["At",d.shop?shopName(d.shop):""],["By",d.redeemed_name]]))}
+  else if(d.expired){c=card("bad","Expired","This voucher ended on 31 January 2027. Do not hand anything over.");c.appendChild(dl([["Code",d.code,"cd"]]))}
+  else{c=card("ok","Valid voucher","Hand over "+gift(d)+".");c.appendChild(dl([["Gift",d.kg+" kg Mixed Portions"],["Code",d.code,"cd"],["From","Biyinzika Poultry Uganda Limited"]]));
+    var cf=el("div","conf"),go=el("button","btn go","Redeem and void");go.type="button";cf.appendChild(go);c.appendChild(cf);
+    go.onclick=function(){cf.innerHTML="";cf.appendChild(el("p","","Hand over "+gift(d)+", then confirm. The voucher cannot be used again."));var r2=el("div","row2"),no=el("button","btn ghost","Cancel"),yes=el("button","btn go","Confirm");no.type=yes.type="button";r2.appendChild(no);r2.appendChild(yes);cf.appendChild(r2);var m=el("p","msg");m.setAttribute("role","alert");cf.appendChild(m);
+      no.onclick=function(){show(d)};
+      yes.onclick=function(){busy(yes,true);no.disabled=true;api("redeem",{pin:PIN,code:d.code,name:NAME}).then(function(r){done(r)}).catch(function(e){if(LOCKERR.test(e.message))return toLock(e.message);busy(yes,false);no.disabled=false;m.textContent=e.message;if(/already|not found|expired/i.test(e.message))check(d.code)})};
+      yes.focus()}}
+  R.appendChild(c);c.scrollIntoView&&c.scrollIntoView({behavior:"smooth",block:"nearest"})}
+function done(d){var R=$("res");R.innerHTML="";var c=card("ok","Redeemed");c.appendChild(el("p","big",d.kg+" kg"));c.appendChild(el("p","do","Hand over "+gift(d)+"."));c.appendChild(dl([["Code",d.code,"cd"],["Time",when(d.redeemed_at)],["By",d.redeemed_name]]));
+  var nx=el("button","btn","Next voucher");nx.type="button";nx.onclick=function(){R.innerHTML="";$("code").value="";$("code").focus();window.scrollTo(0,0)};c.appendChild(nx);R.appendChild(c);$("code").value="";nx.focus()}
+function check(code){var b=$("chk-go");busy(b,true);return api("check",{pin:PIN,code:code}).then(function(d){busy(b,false);show(d)}).catch(function(e){busy(b,false);if(LOCKERR.test(e.message))return toLock(e.message);show(null,e.message)})}
+$("f-chk").addEventListener("submit",function(e){e.preventDefault();if($("chk-go").disabled)return;var code=normCode($("code").value);$("code").value=code;
+  if(!code){$("code").focus();return}
+  if(!/^P[A-Z][0-9]-[A-Z0-9]{6}$/.test(code)){show({found:false});return}
+  $("code").blur();check(code)});
+
+(function start(){
+  if(!/^[a-z0-9]{6,40}$/.test(T)){view("v-bad");return}
+  NAME=ls("rp_name")||"";var saved=ss("rp_"+T);
+  api("name").then(function(r){if(!r.shop){view("v-bad");return}SHOP=r.shop;$("shop").textContent=shopName(r.shop);document.title="Redeem · "+shopName(r.shop);
+    if(saved&&NAME){PIN=saved;toMain()}else toLock()}).catch(function(e){view("v-bad");$("bad-t").textContent=e.message})})();
+</script>
+</body>
+</html>

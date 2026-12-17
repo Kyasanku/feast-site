@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&family=Open+Sans:wght@700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--red:#C8102E;--red-d:#9E0B22;--blue:#003399;--yel:#FFCC00;--ink:#18181C;--mute:#6A6A75;--line:#E7E7EE;--bg:#F4F4F8;--card:#fff;--ok:#0A7A3C;--ok-bg:#E6F6EC;--warn:#7A5B00;--warn-bg:#FFF4D1;--off:#8A8A94}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -252,6 +252,9 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
 @media (max-width:1100px){.oc{grid-template-columns:1fr 1fr}.oc-x{align-items:flex-start;text-align:left}.oc-x .acts{justify-content:flex-start}}
 @media (max-width:640px){.oc{grid-template-columns:1fr}}
 .ob td{vertical-align:top}.ob .acts{display:flex;gap:6px;flex-wrap:wrap}
+.pb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}.pb:last-child{border-bottom:0}.pb-t{min-width:0;flex:1 1 220px}.pb-t b{display:block;font-weight:800}.pb-t .sub{display:block}.pb-a{display:flex;gap:8px;flex-wrap:wrap}
+.btn.warn{background:var(--red);color:#fff;box-shadow:none}
+button.link{color:var(--blue);font-weight:700;text-align:left}
 .cbox{background:var(--bg);border-radius:12px;padding:14px;margin-top:10px;font-weight:700;line-height:1.6}
 .cbox .tx{font-size:24px;display:block;letter-spacing:.06em}
 .cbox .big{font-size:20px;font-weight:900;color:var(--blue)}
@@ -338,6 +341,7 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
       <button data-v="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l2 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7zM4 7h16M9 11a3 3 0 0 0 6 0"/></svg>Orders<span class="nbadge" id="o-badge" hidden></span></button>
       <button data-v="vouchers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1zM14 5v14" stroke-dasharray="2 2.6"/></svg>Bulk requests<span class="nbadge" id="v-badge" hidden></span></button>
       <button data-v="redeem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Redeem vouchers</button>
+      <button data-v="partner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-1.5-3.5-6-4.5-6-1.5S10 8 12 8zM12 8c1.5-3.5 6-4.5 6-1.5S14 8 12 8z"/></svg>Partner vouchers</button>
       <button data-v="campaign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2zM16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg>Campaign</button>
       <button data-v="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Team</button>
     </nav>
@@ -401,7 +405,7 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
     <section id="v-redeem" hidden>
       <div class="head"><div><h1>Redeem vouchers</h1><p class="sub" id="c-sum"></p></div></div>
       <div class="card"><h2>Check a voucher</h2><p class="sub">Type the code printed on the voucher, with or without the dash.</p>
-        <form class="chk" id="f-chk" autocomplete="off"><input class="in code" id="c-in" type="text" placeholder="PC1-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" aria-label="Voucher code"><button class="btn" id="c-go" type="submit">Check</button></form>
+        <form class="chk" id="f-chk" autocomplete="off"><input class="in code" id="c-in" type="text" placeholder="PC1-XXXXXX or PG5-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" aria-label="Voucher code"><button class="btn" id="c-go" type="submit">Check</button></form>
         <div id="c-res" role="status" aria-live="polite"></div></div>
       <div class="card" style="margin-top:16px;padding:20px 20px 8px"><h2>All vouchers</h2>
         <div class="tiles" id="c-tiles"></div>
@@ -410,6 +414,39 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
           <div class="chips" id="c-kg"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="1" aria-pressed="false">1 kg</button><button class="chip" data-f="2" aria-pressed="false">2 kg</button><button class="chip" data-f="3" aria-pressed="false">3 kg</button></div>
           <span class="sp"></span><button class="btn ghost sm" id="c-csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div>
         <div class="tscroll"><table style="min-width:780px"><thead><tr><th>Voucher</th><th>Code</th><th>Bought by</th><th>Status</th><th>Redeemed</th><th>Recorded by</th><th>Shop</th><th></th></tr></thead><tbody id="c-rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- Partner vouchers -->
+    <section id="v-partner" hidden>
+      <div class="head"><div><h1>Partner vouchers</h1><p class="sub">Gift vouchers for partners, from Biyinzika Poultry Uganda Limited. Valid until 31 January 2027. Codes start with PG, so they never mix with customer vouchers. Shops redeem them on their own page with a PIN.</p></div>
+        <div class="head-r"><button class="btn ghost sm" id="p-refresh" type="button">Refresh</button></div></div>
+      <div class="kpis" id="p-tiles"></div>
+      <div class="grid2">
+        <div class="card"><h2>Create vouchers</h2><p class="sub">One batch for each person giving vouchers out. You can download each batch as images.</p>
+          <form id="f-pb" class="fg" novalidate autocomplete="off">
+            <div class="full"><label class="f" for="pb-iss">Given out by</label><input class="in" id="pb-iss" maxlength="60" placeholder="e.g. CFO, Joseph Kaaria" required></div>
+            <div><label class="f" for="pb-5">5 kg vouchers</label><input class="in" id="pb-5" inputmode="numeric" placeholder="0"></div>
+            <div><label class="f" for="pb-2">2 kg vouchers</label><input class="in" id="pb-2" inputmode="numeric" placeholder="0"></div>
+            <div class="full"><label class="f" for="pb-note">Note (optional, only you see it)</label><input class="in" id="pb-note" maxlength="120" placeholder="e.g. Partners in the north"></div>
+            <div class="full"><button class="btn" type="submit" id="pb-go">Create vouchers</button><p class="msg err" id="pb-msg" role="alert"></p></div>
+          </form></div>
+        <div class="card"><h2>Batches</h2><p class="sub">Images come as a ZIP of voucher pictures, ready to send on WhatsApp or email.</p><div id="p-batches"></div></div>
+      </div>
+      <div class="card" style="margin-top:16px;padding:20px 20px 8px"><h2>All partner vouchers</h2>
+        <div class="tools" style="margin-top:8px"><input class="in" id="pq" type="search" placeholder="Search code, giver or partner" aria-label="Search partner vouchers">
+          <div class="chips" id="p-st"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="valid" aria-pressed="false">Valid</button><button class="chip" data-f="used" aria-pressed="false">Redeemed</button><button class="chip" data-f="void" aria-pressed="false">Cancelled</button></div>
+          <span class="sp"></span><button class="btn ghost sm" id="p-csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div>
+        <div class="tscroll tall"><table style="min-width:900px" class="vt"><thead><tr><th>Gift</th><th>Code</th><th>Given out by</th><th>Given to</th><th>Status</th><th>Redeemed</th><th>Shop</th><th></th></tr></thead><tbody id="p-rows"></tbody></table></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>Shop links and PINs</h2><p class="sub">Each shop opens its own link and types its PIN to redeem. A PIN shows only once, when you set it.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn sm" id="k-all" type="button">Set up all shops</button><span class="sub" id="k-sum" style="align-self:center"></span></div>
+          <div class="tscroll"><table><tbody id="k-rows"></tbody></table></div></div>
+        <div class="card"><h2>Reconciliation</h2><p class="sub">Redeemed partner vouchers by shop and by giver.</p>
+          <div class="tscroll"><table><thead><tr><th>Shop</th><th class="num">5 kg</th><th class="num">2 kg</th><th class="num">Total kg</th></tr></thead><tbody id="r-shop"></tbody></table>
+          <table style="margin-top:14px"><thead><tr><th>Given out by</th><th class="num">Issued</th><th class="num">Redeemed</th></tr></thead><tbody id="r-iss"></tbody></table></div>
+          <button class="btn ghost sm" id="r-csv" type="button" style="margin-top:12px">Download reconciliation CSV</button></div>
       </div>
     </section>
 
@@ -487,10 +524,29 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
   <p class="msg err" id="n-msg2" role="alert"></p>
   <div class="dlg-foot"><button class="btn ghost" type="button" id="n-cancel">Cancel</button><button class="btn" type="submit" id="n-save">Save</button></div>
 </form></dialog>
+<dialog id="dlg-p"><form class="dlg" id="f-pin" method="dialog" novalidate>
+  <h2 id="kp-t">Shop PIN</h2><p class="sub">The shop types this PIN on its redeem page. Share it only with the shop.</p>
+  <div id="kp-form"><div style="margin-top:14px"><label class="f" for="kp-in">4-digit PIN</label><div style="display:flex;gap:10px"><input class="in" id="kp-in" inputmode="numeric" maxlength="4" autocomplete="off" style="font-size:22px;letter-spacing:.3em;font-weight:800;text-align:center"><button class="btn ghost" type="button" id="kp-rand">Make one</button></div></div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" id="kp-new"><span>Also make a new link. The old link stops working.</span></label></div>
+  <div id="kp-done" hidden><div class="cbox" style="margin-top:14px"><span class="sub">Link</span><div id="kp-link" style="font-weight:700;word-break:break-all"></div><span class="sub" style="display:block;margin-top:8px">PIN</span><span class="big" id="kp-pin"></span></div></div>
+  <p class="msg err" id="kp-msg" role="alert"></p>
+  <div class="dlg-foot"><button class="btn ghost" type="button" id="kp-cancel">Cancel</button><button class="btn" type="submit" id="kp-go">Save PIN</button></div>
+</form></dialog>
+<dialog id="dlg-i"><form class="dlg" id="f-to" method="dialog" novalidate>
+  <h2>Who is this voucher for?</h2><p class="sub" id="ki-sub">A private note for your records. It is not printed on the voucher.</p>
+  <div style="margin-top:14px"><label class="f" for="ki-in">Given to</label><input class="in" id="ki-in" maxlength="80" autocomplete="off" placeholder="e.g. Kampala Serena Hotel"></div>
+  <p class="msg err" id="ki-msg" role="alert"></p>
+  <div class="dlg-foot"><button class="btn ghost" type="button" id="ki-cancel">Cancel</button><button class="btn" type="submit" id="ki-go">Save</button></div>
+</form></dialog>
+<dialog id="dlg-v"><div class="dlg" style="max-width:760px">
+  <h2 id="kv-t">Voucher</h2><p class="sub" id="kv-sub"></p>
+  <div id="kv-img" style="margin-top:14px;min-height:120px;display:grid;place-items:center"></div>
+  <div class="dlg-foot"><button class="btn ghost" type="button" id="kv-close">Close</button><button class="btn" type="button" id="kv-dl">Download</button></div>
+</div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-var $=function(id){return document.getElementById(id)},DEMO=location.protocol==="file:";
+var $=function(id){return document.getElementById(id)},DEMO=location.protocol==="file:"||(location.hostname==="localhost"&&/[?&]demo\b/.test(location.search));
 var KEY="feast_admin_session",S=null,SHOPS=[],FILTER="all";
 function load(){try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}}
 function store(){try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}}
@@ -538,9 +594,9 @@ function enter(){
 }
 
 /* ---------- Navigation ---------- */
-function go(v){["overview","shops","orders","vouchers","redeem","campaign","team"].forEach(function(n){$("v-"+n).hidden=n!==v});
+function go(v){["overview","shops","orders","vouchers","redeem","partner","campaign","team"].forEach(function(n){$("v-"+n).hidden=n!==v});
   [].forEach.call(document.querySelectorAll(".nav button"),function(b){if(b.dataset.v===v){b.setAttribute("aria-current","page");var nv=b.parentNode;if(nv.scrollWidth>nv.clientWidth){var rb=b.getBoundingClientRect(),rn=nv.getBoundingClientRect();nv.scrollLeft+=rb.left-rn.left-(nv.clientWidth-rb.width)/2}}else b.removeAttribute("aria-current")});
-  if(v==="overview")loadStats();if(v==="team")loadTeam();if(v==="orders")loadOrders();if(v==="vouchers")loadVouchers();if(v==="redeem"){loadCodes();setTimeout(function(){$("c-in").focus()},0)}if(v==="campaign")loadCampaign();window.scrollTo(0,0)}
+  if(v==="overview")loadStats();if(v==="team")loadTeam();if(v==="orders")loadOrders();if(v==="vouchers")loadVouchers();if(v==="redeem"){loadCodes();setTimeout(function(){$("c-in").focus()},0)}if(v==="campaign")loadCampaign();if(v==="partner")loadPartner();window.scrollTo(0,0)}
 [].forEach.call(document.querySelectorAll(".nav button"),function(b){b.onclick=function(){go(b.dataset.v)}});
 
 /* ---------- Results ---------- */
@@ -732,7 +788,7 @@ $("o-csv").onclick=function(){var rows=[["Received","Buyer","Phone","For","1 kg"
   dlCsv(rows,"feast-orders")};
 
 /* ---------- Redeem vouchers ---------- */
-var CODES=[],CST="all",CKG="all",CODE_RE=/^PC[123]-[A-HJ-NP-Z2-9]{6}$/,KGW=["","one","two","three"];
+var CODES=[],CST="all",CKG="all",CODE_RE=/^P(C[123]|G[25])-[A-HJ-NP-Z2-9]{6}$/,KGW=["","one","two","three"];
 function pad3(n){return ("00"+n).slice(-3)}
 function normCode(v){var r=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,9);return r.length>3?r.slice(0,3)+"-"+r.slice(3):r}
 function shopLabel(n){return n?(/shop$/i.test(n)?n:n+" Shop"):""}
@@ -784,22 +840,169 @@ function showRes(kind,d,note){var P=$("c-res");P.innerHTML="";var tone=kind==="o
   var h=el("div","rc-h"),ic=el("span","rc-i");ic.setAttribute("aria-hidden","true");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">'+IC[tone]+'</svg>';h.appendChild(ic);
   var tx=el("div"),h3=el("h3","",kind==="ok"?"Valid voucher":kind==="used"?"Already redeemed":kind==="err"?"Could not check the voucher":"No voucher with that code");
   if(hasD&&d.is_test)h3.appendChild(el("span","tg","Test voucher"));tx.appendChild(h3);
-  tx.appendChild(el("p","",kind==="ok"?"Hand over "+KGW[d.kg]+" 1 kg "+(d.kg===1?"pack":"packs")+" of mixed portions.":kind==="used"?"Do not honour it again.":kind==="err"?(note||"Try again."):"Check the code on the voucher and type it again."));h.appendChild(tx);box.appendChild(h);
-  if(hasD){var g=el("div","rc-d");g.appendChild(rcLine("Voucher",d.kg+" kg"));g.appendChild(rcLine("Code",d.code,"cd"));g.appendChild(rcLine("Bought by",d.buyer||"Not recorded"));if(d.recipient)g.appendChild(rcLine("For",d.recipient));box.appendChild(g)}
+  tx.appendChild(el("p","",kind==="ok"?(d.partner?"Partner voucher. Hand over "+d.kg+" kg of Pearl Mixed Portions.":"Hand over "+KGW[d.kg]+" 1 kg "+(d.kg===1?"pack":"packs")+" of mixed portions."):kind==="used"?"Do not honour it again.":kind==="err"?(note||"Try again."):"Check the code on the voucher and type it again."));h.appendChild(tx);box.appendChild(h);
+  if(hasD){var g=el("div","rc-d");g.appendChild(rcLine("Voucher",d.kg+" kg"+(d.partner?" partner gift":"")));g.appendChild(rcLine("Code",d.code,"cd"));if(d.partner){g.appendChild(rcLine("Given out by",d.issuer||""));if(d.issued_to)g.appendChild(rcLine("For",d.issued_to))}else{g.appendChild(rcLine("Bought by",d.buyer||"Not recorded"));if(d.recipient)g.appendChild(rcLine("For",d.recipient))}box.appendChild(g)}
   if(kind==="ok"){var a=el("div","rc-a"),lb=el("label","f","Which shop is handing it over?");lb.id="c-shop-l";a.appendChild(lb);var pickd="",row=el("div","rc-r");
     row.appendChild(makeDD([["","Not stated"]].concat((SHOPS||[]).map(function(s){return [s.id,s.name]})),"c-shop-l",function(v){pickd=v}));
     var rb=el("button","btn","Redeem and void");rb.type="button";
-    rb.onclick=function(){rb.disabled=true;$("c-go").disabled=true;rpc("feast_admin_redeem_voucher",{p_code:d.code,p_shop:pickd}).then(function(r){$("c-go").disabled=false;toast(r.code+" redeemed");showRes("used",r);loadCodes();$("c-in").focus();$("c-in").select()}).catch(function(e){$("c-go").disabled=false;checkCode(d.code,e.message)})};
+    rb.onclick=function(){rb.disabled=true;$("c-go").disabled=true;rpc("feast_admin_redeem_voucher",{p_code:d.code,p_shop:pickd}).then(function(r){$("c-go").disabled=false;toast(r.code+" redeemed");showRes("used",r);loadCodes();if(r.partner)loadPartner();$("c-in").focus();$("c-in").select()}).catch(function(e){$("c-go").disabled=false;checkCode(d.code,e.message)})};
     row.appendChild(rb);a.appendChild(row);box.appendChild(a)}
-  else if(kind==="used"){var a2=el("div","rc-a rc-w"),when=vwhen(d.redeemed_at);a2.appendChild(document.createTextNode(d.shop?"Redeemed at "+shopLabel(d.shop)+" · "+when:"Redeemed "+when));if(d.redeemed_by)a2.appendChild(el("span","","Recorded by "+d.redeemed_by));box.appendChild(a2)}
+  else if(kind==="used"){var a2=el("div","rc-a rc-w"),when=vwhen(d.redeemed_at);a2.appendChild(document.createTextNode(d.shop?"Redeemed at "+shopLabel(d.shop)+" · "+when:"Redeemed "+when));if(d.redeemed_by||d.redeemed_name)a2.appendChild(el("span","","Recorded by "+(d.redeemed_by||d.redeemed_name)));box.appendChild(a2)}
   if(note&&kind!=="err")box.appendChild(el("p","msg err",note));
   P.appendChild(box)}
 function checkCode(raw,note){var code=normCode(raw);$("c-in").value=code;
   if(!CODE_RE.test(code)){showRes("none");return Promise.resolve()}
   $("c-go").disabled=true;
-  return rpc("feast_admin_check_voucher",{p_code:code}).then(function(d){$("c-go").disabled=false;showRes(d&&d.found?(d.redeemed_at?"used":"ok"):"none",d,note)}).catch(function(e){$("c-go").disabled=false;showRes("err",null,e.message)})}
+  return rpc("feast_admin_check_voucher",{p_code:code}).then(function(d){$("c-go").disabled=false;if(d&&d.found&&d.partner&&d.expired&&!d.redeemed_at)return showRes("err",null,"This partner voucher expired on 31 January 2027. Do not honour it.");showRes(d&&d.found?(d.redeemed_at?"used":"ok"):"none",d,note)}).catch(function(e){$("c-go").disabled=false;showRes("err",null,e.message)})}
 $("c-in").addEventListener("input",function(){var v=normCode(this.value);if(v!==this.value)this.value=v});
 $("f-chk").addEventListener("submit",function(e){e.preventDefault();if($("c-go").disabled)return;if(!$("c-in").value.trim()){$("c-in").focus();return}checkCode($("c-in").value)});
+
+/* ---------- Partner vouchers ---------- */
+var PV={batches:[],vouchers:[]},PST="all",PKEYS=[],SITE=DEMO?"https://feast.pearlchicken.com":location.origin;
+var CO="Biyinzika Poultry Uganda Limited";
+function loadPartner(){return Promise.all([rpc("feast_admin_partner_list").then(function(r){PV=r||{batches:[],vouchers:[]}}),rpc("feast_admin_shop_keys").then(function(r){PKEYS=r||[]})]).then(renderPartner).catch(function(e){toast(e.message,true)})}
+$("p-refresh").onclick=loadPartner;
+function pstat(v){return v.voided_at?"void":v.redeemed_at?"used":"valid"}
+function tile(T,label,big,small){var d=el("div","kpi");d.appendChild(el("small","",label));d.appendChild(el("b","",big));d.appendChild(el("span","",small));T.appendChild(d)}
+function renderPartner(){var live=PV.vouchers.filter(function(v){return !v.voided_at}),T=$("p-tiles");T.innerHTML="";
+  [5,2].forEach(function(k){var a=live.filter(function(v){return v.kg===k}),u=a.filter(function(v){return v.redeemed_at}).length;tile(T,k+" kg vouchers",num(a.length)+" issued",num(u)+" redeemed")});
+  var used=live.filter(function(v){return v.redeemed_at});tile(T,"Chicken handed over",num(used.reduce(function(s,v){return s+v.kg},0))+" kg",num(used.length)+" vouchers redeemed");
+  tile(T,"Still valid",num(live.length-used.length),"until 31 Jan 2027");
+  renderBatches();renderPV();renderKeys();renderRecon()}
+function renderBatches(){var B=$("p-batches");B.innerHTML="";
+  if(!PV.batches.length){B.appendChild(el("p","empty","No partner vouchers yet. Create the first batch on the left."));return}
+  PV.batches.forEach(function(b){var r=el("div","pb"),t=el("div","pb-t");t.appendChild(el("b","",b.issuer));
+    var parts=[];if(b.n5)parts.push(b.n5+" × 5 kg");if(b.n2)parts.push(b.n2+" × 2 kg");
+    t.appendChild(el("span","sub",parts.join(" · ")+" · "+(b.r5+b.r2)+" redeemed"+(b.voided?" · "+b.voided+" cancelled":"")));
+    t.appendChild(el("span","sub",vwhen(b.created_at)+(b.created_by?" · by "+b.created_by:"")+(b.note?" · "+b.note:"")));r.appendChild(t);
+    var a=el("div","pb-a"),zb=el("button","btn sm","Images (ZIP)"),cb=el("button","btn ghost sm","Codes (CSV)");zb.type=cb.type="button";
+    zb.onclick=function(){zipBatch(b,zb)};cb.onclick=function(){batchCsv(b)};a.appendChild(zb);a.appendChild(cb);r.appendChild(a);B.appendChild(r)})}
+function pshown(){var q=$("pq").value.trim().toLowerCase();return PV.vouchers.filter(function(v){return (PST==="all"||pstat(v)===PST)&&(!q||[v.code,v.issuer,v.issued_to].some(function(x){return (x||"").toLowerCase().indexOf(q)>-1}))})}
+function renderPV(){var B=$("p-rows");B.innerHTML="";var list=pshown();
+  list.slice(0,600).forEach(function(v){var tr=el("tr"),st=pstat(v);tr.appendChild(el("td","nw",v.kg+" kg"));tr.appendChild(el("td","cd",v.code));tr.appendChild(el("td","",v.issuer));
+    var to=el("td"),tb=el("button","link",v.issued_to||(st==="valid"?"Add":"–"));tb.type="button";if(!v.issued_to)tb.style.color="var(--mute)";tb.onclick=function(){openTo(v)};to.appendChild(tb);tr.appendChild(to);
+    var s=el("td");s.appendChild(el("span","st "+(st==="valid"?"st-confirmed":st==="used"?"st-closed":"st-new"),st==="valid"?"Valid":st==="used"?"Redeemed":"Cancelled"));tr.appendChild(s);
+    tr.appendChild(el("td","nw",v.redeemed_at?vwhen(v.redeemed_at):"–"));
+    var sh=el("td","",v.shop||"");if(v.redeemed_name)sh.appendChild(el("span","mu","by "+v.redeemed_name+(v.redeemed_via==="head office"?" (head office)":"")));tr.appendChild(sh);
+    var a=el("td","num nw");if(st!=="void"){var vb=el("button","btn ghost sm","View");vb.type="button";vb.onclick=function(){viewPV(v)};a.appendChild(vb)}
+    if(st==="valid"){var xb=el("button","btn ghost sm","Cancel");xb.type="button";xb.style.marginLeft="6px";xb.onclick=function(){voidPV(v,xb)};a.appendChild(xb)}tr.appendChild(a);B.appendChild(tr)});
+  if(!list.length){var t0=el("tr"),d0=el("td","empty",PV.vouchers.length?"No vouchers match.":"No partner vouchers yet.");d0.colSpan=8;t0.appendChild(d0);B.appendChild(t0)}
+  else if(list.length>600){var t1=el("tr"),d1=el("td","empty","Showing the first 600. Search to narrow down, or download the CSV for all.");d1.colSpan=8;t1.appendChild(d1);B.appendChild(t1)}}
+$("pq").oninput=renderPV;
+[].forEach.call(document.querySelectorAll("#p-st .chip"),function(b){b.onclick=function(){PST=b.dataset.f;[].forEach.call(document.querySelectorAll("#p-st .chip"),function(x){x.setAttribute("aria-pressed",x===b)});renderPV()}});
+function intv(id){var v=$(id).value.replace(/\D/g,"");return v?+v:0}
+$("f-pb").addEventListener("submit",function(e){e.preventDefault();var iss=$("pb-iss").value.replace(/\s+/g," ").trim(),n5=intv("pb-5"),n2=intv("pb-2");msg("pb-msg","");
+  if(iss.length<2){msg("pb-msg","Type who is giving these vouchers out.","err");return $("pb-iss").focus()}
+  if(!n5&&!n2){msg("pb-msg","Choose how many 5 kg or 2 kg vouchers.","err");return $("pb-5").focus()}
+  if(n5>500||n2>500){msg("pb-msg","Up to 500 of each size per batch.","err");return}
+  $("pb-go").disabled=true;rpc("feast_admin_partner_create",{p_issuer:iss,p_qty2:n2,p_qty5:n5,p_note:$("pb-note").value.trim()}).then(function(){$("pb-go").disabled=false;["pb-iss","pb-5","pb-2","pb-note"].forEach(function(i){$(i).value=""});
+    toast((n5+n2)+" vouchers created for "+iss);loadPartner()}).catch(function(err){$("pb-go").disabled=false;msg("pb-msg",err.message,"err")})});
+function voidPV(v,b){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Sure?";b.classList.add("warn");setTimeout(function(){if(b.isConnected){b.dataset.c="";b.textContent="Cancel";b.classList.remove("warn")}},4000);return}
+  b.disabled=true;rpc("feast_admin_partner_void",{p_code:v.code}).then(function(){toast(v.code+" cancelled. It can no longer be redeemed.");loadPartner()}).catch(function(e){b.disabled=false;toast(e.message,true)})}
+var PTO=null;
+function openTo(v){PTO=v;$("ki-sub").textContent=v.code+" · "+v.kg+" kg · given out by "+v.issuer+". A private note, not printed on the voucher.";$("ki-in").value=v.issued_to||"";msg("ki-msg","");$("dlg-i").showModal();$("ki-in").focus()}
+$("ki-cancel").onclick=function(){$("dlg-i").close()};
+$("f-to").addEventListener("submit",function(e){e.preventDefault();var v=PTO,t=$("ki-in").value.replace(/\s+/g," ").trim();$("ki-go").disabled=true;
+  rpc("feast_admin_partner_set_to",{p_code:v.code,p_to:t}).then(function(){$("ki-go").disabled=false;v.issued_to=t||null;$("dlg-i").close();renderPV()}).catch(function(err){$("ki-go").disabled=false;msg("ki-msg",err.message,"err")})});
+
+/* CSV: codes of one batch, and the full reconciliation */
+function pRow(v){var st=pstat(v);return [v.kg+" kg",v.code,csvT(v.issuer),csvT(v.issued_to),st==="valid"?"Valid":st==="used"?"Redeemed":"Cancelled",v.redeemed_at?vwhen(v.redeemed_at):"",csvT(v.shop),csvT(v.redeemed_name),csvT(v.redeemed_via)]}
+var PHEAD=["Gift","Code","Given out by","Given to","Status","Redeemed","Shop","Redeemed by","Via"];
+function slug(t){return String(t||"").normalize("NFKD").replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/\s+/g,"-").slice(0,30)||"batch"}
+function batchCsv(b){dlCsv([PHEAD].concat(PV.vouchers.filter(function(v){return v.batch_id===b.id}).map(pRow)),"partner-vouchers-"+slug(b.issuer))}
+$("p-csv").onclick=function(){dlCsv([PHEAD].concat(pshown().map(pRow)),"partner-vouchers")};
+function renderRecon(){var by={},bi={};PV.vouchers.forEach(function(v){if(v.voided_at)return;var i=bi[v.issuer]||(bi[v.issuer]={n:0,r:0});i.n++;if(v.redeemed_at){i.r++;var s=by[v.shop||"Head office"]||(by[v.shop||"Head office"]={5:0,2:0});s[v.kg]++}});
+  var R=$("r-shop");R.innerHTML="";var ks=Object.keys(by).sort();
+  ks.forEach(function(k){var tr=el("tr");tr.appendChild(el("td","",k));tr.appendChild(el("td","num",num(by[k][5])));tr.appendChild(el("td","num",num(by[k][2])));tr.appendChild(el("td","num",num(by[k][5]*5+by[k][2]*2)));R.appendChild(tr)});
+  if(!ks.length){var t=el("tr"),d=el("td","empty","Nothing redeemed yet.");d.colSpan=4;t.appendChild(d);R.appendChild(t)}
+  var I=$("r-iss");I.innerHTML="";Object.keys(bi).sort().forEach(function(k){var tr=el("tr");tr.appendChild(el("td","",k));tr.appendChild(el("td","num",num(bi[k].n)));tr.appendChild(el("td","num",num(bi[k].r)));I.appendChild(tr)})}
+$("r-csv").onclick=function(){var rows=[PHEAD].concat(PV.vouchers.map(pRow));dlCsv(rows,"partner-vouchers-reconciliation")};
+
+/* Shop links and PINs */
+function shopLink(t){return SITE+"/redeem?s="+t}
+function renderKeys(){var R=$("k-rows");R.innerHTML="";var act=PKEYS.filter(function(k){return k.active}),ready=act.filter(function(k){return k.token&&k.has_pin}).length;
+  $("k-sum").textContent=ready+" of "+act.length+" live shops ready";
+  PKEYS.forEach(function(k){var tr=el("tr"),td=el("td");td.appendChild(el("div","shop-n",shopLabel(k.name)));
+    td.appendChild(el("span","sub",!k.active?"Switched off":k.token&&k.has_pin?"Ready · PIN set"+(k.updated_by?" by "+k.updated_by:""):"No PIN yet"));if(k.redeemed)td.appendChild(el("span","sub"," · "+k.redeemed+" redeemed"));tr.appendChild(td);
+    var a=el("td","num nw");if(k.token){var cb=el("button","btn ghost sm","Copy link");cb.type="button";cb.onclick=function(){copy(shopLink(k.token),"Link for "+shopLabel(k.name)+" copied")};a.appendChild(cb)}
+    var pb=el("button","btn sm",k.has_pin?"New PIN":"Set PIN");pb.type="button";pb.style.marginLeft="6px";pb.onclick=function(){openPin(k)};a.appendChild(pb);tr.appendChild(a);R.appendChild(tr)})}
+function copy(t,ok){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(ok)}).catch(function(){prompt("Copy this",t)})}
+function randPin(){var a=new Uint32Array(1),p;do{crypto.getRandomValues(a);p=("000"+(a[0]%10000)).slice(-4)}while(/^(\d)\1{3}$/.test(p)||"0123456789".indexOf(p)>-1||"9876543210".indexOf(p)>-1);return p}
+function shopMsg(k,t,pin){return "Pearl Chicken partner gift vouchers: "+shopLabel(k.name)+"\n\nOpen this page to check and redeem partner vouchers (codes starting with PG):\n"+shopLink(t)+"\n\nShop PIN: "+pin+"\n\nKeep the PIN private to the shop."}
+var PK=null,PKDONE=null;
+function openPin(k){PK=k;PKDONE=null;$("kp-t").textContent="PIN for "+shopLabel(k.name);$("kp-in").value=randPin();$("kp-new").checked=false;$("kp-new").parentNode.hidden=!k.token;$("kp-form").hidden=false;$("kp-done").hidden=true;$("kp-go").textContent="Save PIN";$("kp-cancel").textContent="Cancel";msg("kp-msg","");$("dlg-p").showModal();$("kp-in").select()}
+$("kp-rand").onclick=function(){$("kp-in").value=randPin()};
+$("kp-in").addEventListener("input",function(){var v=this.value.replace(/\D/g,"").slice(0,4);if(v!==this.value)this.value=v});
+$("kp-cancel").onclick=function(){$("dlg-p").close()};
+$("f-pin").addEventListener("submit",function(e){e.preventDefault();var k=PK;
+  if(PKDONE){copy(shopMsg(k,PKDONE.token,PKDONE.pin),"Message for "+shopLabel(k.name)+" copied. Send it to the shop.");return}
+  var pin=$("kp-in").value;if(!/^\d{4}$/.test(pin))return msg("kp-msg","The PIN must be 4 digits.","err");
+  $("kp-go").disabled=true;rpc("feast_admin_shop_set_pin",{p_shop:k.id,p_pin:pin,p_new_link:$("kp-new").checked}).then(function(r){$("kp-go").disabled=false;PKDONE={token:r.token,pin:pin};
+    $("kp-form").hidden=true;$("kp-done").hidden=false;$("kp-link").textContent=shopLink(r.token);$("kp-pin").textContent=pin;$("kp-go").textContent="Copy message for the shop";$("kp-cancel").textContent="Done";msg("kp-msg","");
+    rpc("feast_admin_shop_keys").then(function(x){PKEYS=x||[];renderKeys()})}).catch(function(err){$("kp-go").disabled=false;msg("kp-msg",err.message,"err")})});
+$("k-all").onclick=function(){var todo=PKEYS.filter(function(k){return k.active&&!(k.token&&k.has_pin)}),b=$("k-all");
+  if(!todo.length){toast("Every live shop already has a link and PIN. Use New PIN to change one.");return}
+  if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Set up "+todo.length+" shops?";setTimeout(function(){b.dataset.c="";b.textContent="Set up all shops"},4000);return}
+  b.dataset.c="";b.textContent="Setting up…";b.disabled=true;var out=[["Shop","Redeem link","PIN"]];
+  todo.reduce(function(p,k){return p.then(function(){var pin=randPin();return rpc("feast_admin_shop_set_pin",{p_shop:k.id,p_pin:pin,p_new_link:false}).then(function(r){out.push([shopLabel(k.name),shopLink(r.token),{raw:pin}])})})},Promise.resolve())
+    .then(function(){b.disabled=false;b.textContent="Set up all shops";dlCsv(out,"shop-redeem-links-and-pins");toast(todo.length+" shops set up. The file has each link and PIN.");return loadPartner()})
+    .catch(function(e){b.disabled=false;b.textContent="Set up all shops";if(out.length>1)dlCsv(out,"shop-redeem-links-and-pins");toast(e.message,true);loadPartner()})};
+
+/* Voucher pictures, drawn on the campaign voucher artwork */
+var PIMG={},PFONT=null;
+function pimg(src){return PIMG[src]||(PIMG[src]=new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){delete PIMG[src];rej(new Error("Could not load the voucher artwork"))};i.src=src}))}
+function pfonts(){if(PFONT)return PFONT;var f=document.fonts;if(!f||!f.load)return PFONT=Promise.resolve();
+  return PFONT=Promise.all(['700 29px "Open Sans"','800 40px "JetBrains Mono"','900 60px Montserrat','800 40px Montserrat'].map(function(x){return f.load(x).catch(function(){})}))}
+function pfit(x,text,maxW,size,min,font){x.font=font(size);while(x.measureText(text).width>maxW&&size>min){size--;x.font=font(size)}return size}
+function pspaced(x,t,cx,cy,gap){var w=0,ws=[],i;for(i=0;i<t.length;i++){ws.push(x.measureText(t[i]).width);w+=ws[i]}w+=gap*(t.length-1);var xx=cx-w/2;for(i=0;i<t.length;i++){x.fillText(t[i],xx,cy);xx+=ws[i]+gap}return w}
+var PSCALE=1.25;
+function drawPartner(v){return Promise.all([pimg("voucher-front.jpg"),pimg("voucher-back.jpg"),pfonts()]).then(function(a){
+  var c=document.createElement("canvas");c.width=Math.round(1600*PSCALE);c.height=Math.round(1510*PSCALE);var x=c.getContext("2d");x.scale(PSCALE,PSCALE);x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
+  x.drawImage(a[0],0,0,1600,755);x.drawImage(a[1],0,755,1600,755);
+  var OY=755,BLUE="#0A578B",BG="rgb(10,87,139)",YEL="#FFCC00",RED="#D0021B",OS=function(z){return "700 "+z+"px \"Open Sans\", Montserrat, sans-serif"};x.textBaseline="middle";
+  /* blue panel: the For/From row becomes one official line, the company name fills the cream panel */
+  x.fillStyle=BG;x.fillRect(490,OY+52,1090,76);
+  x.textAlign="left";x.fillStyle="#fff";x.font=OS(29);x.fillText("With compliments from:",511,OY+88);
+  x.textAlign="center";x.fillStyle=BLUE;var MF=function(z){return "900 "+z+"px Montserrat, sans-serif"},z=Math.min(pfit(x,"Biyinzika Poultry",900,84,40,MF),pfit(x,"Uganda Limited",900,84,40,MF));x.font=MF(z);
+  var lh=Math.round(z*1.12);x.fillText("Biyinzika Poultry",991,OY+326-lh/2);x.fillText("Uganda Limited",991,OY+326+lh/2);
+  /* redeem line for this gift size */
+  x.fillStyle=BG;x.fillRect(440,OY+518,1130,40);
+  var line="Redeem for "+v.kg+" kg of frozen Pearl Chicken Mixed Portions at any Pearl Chicken shop.";pfit(x,line,1090,24,16,OS);x.fillStyle="#fff";x.fillText(line,988,OY+538);
+  /* yellow strip: gift size, and the voucher number in place of a price */
+  x.fillStyle=YEL;x.fillRect(16,OY+248,330,58);x.fillRect(16,OY+470,330,80);
+  x.fillStyle=BLUE;x.font="900 56px Montserrat, sans-serif";x.fillText(v.kg+" KG",181,OY+262);
+  x.fillStyle=RED;x.font=OS(24);x.fillText("Voucher No:",181,OY+492);
+  x.fillStyle=BLUE;x.font="800 34px Montserrat, sans-serif";x.fillText(v.kg+"K-"+("00"+v.serial).slice(-3),181,OY+527);
+  /* the code in a white ticket, as on the customer vouchers */
+  var bx=34,by=OY+86,bw=294,bh=80;x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,14):x.rect(bx,by,bw,bh);x.fill();
+  x.save();x.setLineDash([9,7]);x.lineWidth=3;x.strokeStyle=BLUE;x.beginPath();x.roundRect?x.roundRect(bx+7,by+7,bw-14,bh-14,9):x.rect(bx+7,by+7,bw-14,bh-14);x.stroke();x.restore();
+  var cs=46,JF=function(q){return "800 "+q+"px \"JetBrains Mono\", ui-monospace, Menlo, Consolas, monospace"};x.font=JF(cs);
+  while(x.measureText(v.code).width+2*(v.code.length-1)>bw-40&&cs>24){cs-=2;x.font=JF(cs)}x.textAlign="left";x.fillStyle="#18181C";pspaced(x,v.code,181,by+bh/2+2,2);
+  return new Promise(function(res,rej){c.toBlob(function(b){c.width=c.height=0;b?res(b):rej(new Error("Could not draw the voucher"))},"image/jpeg",0.9)})})}
+function pfile(v){return "Pearl-Chicken-partner-voucher-"+v.kg+"kg-"+v.code+".jpg"}
+function saveBlob(b,name){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},5000)}
+var KV=null;
+function viewPV(v){KV={v:v,b:null};$("kv-t").textContent=v.kg+" kg partner voucher";$("kv-sub").textContent=v.code+" · given out by "+v.issuer+(v.issued_to?" · for "+v.issued_to:"");var I=$("kv-img");I.innerHTML="";I.appendChild(el("p","sub","Drawing the voucher…"));$("kv-dl").disabled=true;$("dlg-v").showModal();
+  drawPartner(v).then(function(b){if(!KV||KV.v!==v)return;KV.b=b;I.innerHTML="";var im=new Image();im.src=URL.createObjectURL(b);im.alt="Voucher "+v.code;im.style.cssText="width:100%;height:auto;border-radius:10px;box-shadow:0 1px 0 var(--line)";I.appendChild(im);$("kv-dl").disabled=false}).catch(function(e){I.innerHTML="";I.appendChild(el("p","msg err",e.message))})}
+$("kv-close").onclick=function(){$("dlg-v").close()};$("kv-dl").onclick=function(){if(KV&&KV.b)saveBlob(KV.b,pfile(KV.v))};
+/* A small ZIP writer (stored, no compression: JPEGs do not shrink further) */
+var CRCT=(function(){var t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function makeZip(files){var parts=[],cen=[],off=0,d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xFFFF,dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xFFFF,enc=new TextEncoder();
+  files.forEach(function(f){var nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length,h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(h.buffer,nm,f.data);
+    var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,dt,true);c.setUint16(14,dd,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cen.push(c.buffer,nm);off+=30+nm.length+sz});
+  var cs=cen.reduce(function(s,p){return s+(p.byteLength||p.length)},0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob(parts.concat(cen,[e.buffer]),{type:"application/zip"})}
+function zipBatch(b,btn){var list=PV.vouchers.filter(function(v){return v.batch_id===b.id&&!v.voided_at}).sort(function(p,q){return q.kg-p.kg||p.serial-q.serial});if(!list.length)return toast("No vouchers left in this batch.",true);
+  var label=btn.textContent,files=[],i=0;btn.disabled=true;
+  function next(){if(i>=list.length){btn.textContent="Packing…";var csv=[PHEAD].concat(list.map(pRow)).map(function(r){return r.map(function(c){if(c&&typeof c==="object")c=c.raw==null?"":c.raw;return '"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
+      files.push({name:"codes.csv",data:new TextEncoder().encode("\ufeff"+csv)});saveBlob(makeZip(files),"Partner-vouchers-"+slug(b.issuer)+".zip");btn.disabled=false;btn.textContent=label;toast(list.length+" voucher images ready");return}
+    var v=list[i];btn.textContent="Drawing "+(i+1)+" of "+list.length;
+    return drawPartner(v).then(function(bl){return bl.arrayBuffer()}).then(function(ab){files.push({name:pfile(v),data:new Uint8Array(ab)});i++;return next()})}
+  Promise.resolve().then(next).catch(function(e){btn.disabled=false;btn.textContent=label;toast(e.message,true)})}
 
 /* ---------- Campaign ---------- */
 var PLACES=[["Facebook ad","fb_ad"],["Instagram ad","ig_ad"],["TikTok ad","tiktok_ad"],["Facebook post","fb_post"],["Instagram bio","ig_bio"],["Instagram story","ig_story"],["TikTok bio","tiktok_bio"],["X post","x_post"],["WhatsApp status","wa_status"],["WhatsApp broadcast","wa_broadcast"],["SMS","sms"],["QR on flyers and posters","qr_print"],["QR at the shops","qr_shop"]];
@@ -838,10 +1041,22 @@ $("f-team").addEventListener("submit",function(e){e.preventDefault();var em=$("t
 
 /* ---------- Demo data when opened as a local file (design preview only) ---------- */
 function feast_t(){if(!demo.t)demo.t=[{email:"you@biyinzika.co.ug",name:"Charles",signed_up:true},{email:"najib@biyinzika.co.ug",name:"Najib",signed_up:true},{email:"colleague@biyinzika.co.ug",name:null,signed_up:false}]}
+function feast_s(){if(!demo.s)demo(("feast_admin_shops"))}
+function demoP(){if(demoP.P)return demoP.P;var AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",sn={2:0,5:0},P={b:[],v:[],k:{ntinda:{token:"demontinda1",pin:"4821"}}};
+  function g(){var c="";for(var i=0;i<6;i++)c+=AL[Math.floor(Math.random()*32)];return c}
+  P.mk=function(iss,n5,n2,note){var b={id:"b"+(P.b.length+1),issuer:iss,note:note||null,created_at:new Date(Date.now()-86400000*(3-P.b.length)).toISOString(),created_by:"Charles"};P.b.push(b);
+    [[5,n5],[2,n2]].forEach(function(q){for(var i=0;i<(+q[1]||0);i++){sn[q[0]]++;P.v.push({code:"PG"+q[0]+"-"+g(),kg:q[0],serial:sn[q[0]],batch_id:b.id,issuer:iss,issued_to:null,created_at:b.created_at,redeemed_at:null,shop:null,redeemed_name:null,redeemed_via:null,voided_at:null})}})};
+  P.mk("CFO",10,40,"Banks and insurers");P.mk("Joseph Kaaria",20,60);
+  P.v[0].issued_to="Stanbic Bank";P.v[1].redeemed_at="2026-12-22T08:15:00Z";P.v[1].shop="Ntinda";P.v[1].redeemed_name="Sarah";P.v[1].redeemed_via="shop";P.v[12].redeemed_at="2026-12-23T10:40:00Z";P.v[12].shop="Bukoto";P.v[12].redeemed_name="Joan";P.v[12].redeemed_via="shop";P.v[3].voided_at="2026-12-21T09:00:00Z";
+  return demoP.P=P}
 function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala","Kajjansi","Kansanga","Kireka","Kisasi","Kitebi","Ntinda","Wandegeya"];
   if(!demo.s)demo.s=names.map(function(n,i){return {id:n.toLowerCase(),name:n,lat:.3+i/100,lng:32.6,phone:(n==="Gulu"||n==="Kisasi")?"":"07"+(69443189+i*1111),pin_confirmed:n!=="Kisasi",active:n!=="Kitebi"}});
   var r;if(!demo.me)demo.me={email:"you@biyinzika.co.ug",name:"Charles",admin:true};
-  if(fn==="feast_admin_me")r=Object.assign({},demo.me);
+  if(/^feast_admin_(check|redeem)_voucher$/.test(fn)&&/^PG/i.test(a&&a.p_code||"")){var pv=demoP().v.filter(function(v){return v.code===a.p_code.toUpperCase()&&!v.voided_at})[0];
+    if(!pv){if(fn==="feast_admin_redeem_voucher")return Promise.reject(new Error("Voucher not found"));r={found:false}}
+    else{if(fn==="feast_admin_redeem_voucher"){if(pv.redeemed_at)return Promise.reject(new Error("This voucher was already redeemed"));var sh=demo.s.filter(function(x){return x.id===a.p_shop})[0];pv.redeemed_at=new Date().toISOString();pv.shop=sh?sh.name:null;pv.redeemed_name=demo.me.name;pv.redeemed_via="head office"}
+      r=Object.assign({found:true,partner:true,expired:false},pv)}}
+  else if(fn==="feast_admin_me")r=Object.assign({},demo.me);
   else if(fn==="feast_admin_shops")r=demo.s.slice();
   else if(fn==="feast_admin_set_active"){demo.s.forEach(function(s){if(s.id===a.p_id)s.active=a.p_active});r={}}
   else if(fn==="feast_admin_bulk_requests"){if(!demo.v){var T=function(h,m){return "2026-12-0"+h+"T"+m+"Z"};demo.v=[
@@ -880,6 +1095,13 @@ function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala",
   else if(fn==="feast_admin_set_name"){if(!a||!a.p_name||a.p_name.length<2||a.p_name.length>40)return Promise.reject(new Error("Name must be 2 to 40 characters"));feast_t();demo.t.forEach(function(x){if(x.email===a.p_email)x.name=a.p_name});if(a.p_email===demo.me.email)demo.me.name=a.p_name;r={}}
   else if(fn==="feast_admin_stats"){var days=[];for(var i=0;i<14;i++)days.push({day:"2026-12-"+("0"+(i+1)).slice(-2),visits:40+Math.round(60*Math.abs(Math.sin(i))),actions:12+Math.round(20*Math.abs(Math.cos(i)))});
     r={wholesale:{opened:96,calls:18,whatsapp:27},by_product:[{product:"whole",calls:120,whatsapp:80,directions:50,total:250},{product:"fillet",calls:50,whatsapp:52,directions:22,total:124},{product:"none",calls:42,whatsapp:32,directions:26,total:100}],totals:{visit:1240,call:212,whatsapp:164,directions:98,nearest_shown:610,shop_picked:150,area_picked:90,locate_failed:74,hq_call:22,hq_whatsapp:31},by_shop:names.slice(0,9).map(function(n,i){return {name:n,calls:40-i*4,whatsapp:30-i*3,directions:18-i*2,views:120-i*9,total:88-i*9,whole:50-i*5,fillet:22-i*2}}),by_day:days,by_source:[{source:"tiktok_ad",visits:520,actions:190,wholesale:9},{source:"fb_ad",visits:410,actions:150,wholesale:24},{source:"direct",visits:310,actions:134,wholesale:12}]}}
+  else if(/^feast_admin_(partner|shop_)/.test(fn)){var P=demoP();
+    if(fn==="feast_admin_partner_list"){var bs=P.b.map(function(b){var vs=P.v.filter(function(v){return v.batch_id===b.id}),f=function(k,u){return vs.filter(function(v){return v.kg===k&&!v.voided_at&&(!u||v.redeemed_at)}).length};return Object.assign({},b,{n5:f(5),n2:f(2),r5:f(5,1),r2:f(2,1),voided:vs.filter(function(v){return v.voided_at}).length})});r={batches:bs.slice().reverse(),vouchers:P.v.map(function(v){return Object.assign({},v)})}}
+    else if(fn==="feast_admin_partner_create"){P.mk(a.p_issuer,a.p_qty5,a.p_qty2,a.p_note);r={}}
+    else if(fn==="feast_admin_partner_set_to"){P.v.forEach(function(v){if(v.code===a.p_code)v.issued_to=a.p_to||null});r={}}
+    else if(fn==="feast_admin_partner_void"){P.v.forEach(function(v){if(v.code===a.p_code)v.voided_at=new Date().toISOString()});r={}}
+    else if(fn==="feast_admin_shop_keys"){feast_s();r=demo.s.map(function(s){var k=P.k[s.id]||{};return {id:s.id,name:s.name,active:s.active,token:k.token||null,has_pin:!!k.pin,updated_by:k.pin?"Charles":null,redeemed:P.v.filter(function(v){return v.shop===s.name}).length}})}
+    else if(fn==="feast_admin_shop_set_pin"){var k=P.k[a.p_shop]||(P.k[a.p_shop]={});if(!k.token||a.p_new_link)k.token=Math.random().toString(36).slice(2,12);if(a.p_pin)k.pin=a.p_pin;r={token:k.token,has_pin:!!k.pin}}}
   else r=true;return Promise.resolve(r)}
 
 /* ---------- Start ---------- */
