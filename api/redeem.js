@@ -17,7 +17,9 @@ module.exports = async (req, res) => {
   const raw = sb.body(req), a = ACT[raw.action];
   if (!a) return res.status(400).json({ message: "Unknown action" });
   const b = { dev: str(raw.dev, 40), pin: str(raw.pin, 8), code: str(raw.code, 20), name: str(raw.name, 60), ip: ipOf(req) };
-  const r = await sb("rpc/" + a[0], { method: "POST", body: a[1](b) });
+  // REDEEM_KEY (Vercel env var) proves the call comes from this site; the database refuses calls without it once it has seen it.
+  const args = a[1](b); if (process.env.REDEEM_KEY) args.p_key = process.env.REDEEM_KEY;
+  const r = await sb("rpc/" + a[0], { method: "POST", body: args });
   const err = r.ok ? r.data && r.data.error : (r.data && r.data.message) || "Something went wrong. Try again.";
   if (r.ok && r.data && r.data.tries_left) { const n = r.data.tries_left; return res.status(400).json({ message: "Wrong PIN. " + n + (n === 1 ? " try" : " tries") + " left." }); }
   if (!err) return res.status(200).json(r.data);
