@@ -61,6 +61,10 @@ label{display:block;font-weight:700;font-size:13.5px;color:var(--mute);margin:18
 .conf{margin-top:16px;padding-top:16px;border-top:2px solid rgba(24,24,28,.1)}
 .conf p{font-weight:700;margin-bottom:12px}
 .big{font-size:30px;font-weight:900;color:var(--ok);margin-top:10px}
+.locked{text-align:center;border-color:#EDAAB6}
+.lk-i{width:64px;height:64px;border-radius:50%;background:#FDECEF;color:var(--red);display:grid;place-items:center;margin:4px auto 14px}.lk-i svg{width:32px;height:32px}
+.locked .btn.red{text-decoration:none;font-size:20px}
+.pc{margin-top:18px;font-weight:700;color:var(--mute)}.pc b{display:block;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:34px;letter-spacing:.18em;color:var(--ink);margin-top:4px}.pc span{display:block;font-size:13.5px;font-weight:600;margin-top:2px}
 .foot{margin-top:22px;text-align:center;color:var(--mute);font-weight:600;font-size:13.5px;line-height:1.6}
 .foot a{color:var(--blue);font-weight:800;text-decoration:none}
 .spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite}
@@ -71,16 +75,10 @@ label{display:block;font-weight:700;font-size:13.5px;color:var(--mute);margin:18
 <header class="top"><img src="logo.png" alt="Pearl Chicken"><div><b id="shop">Pearl Chicken</b><span>Partner gift vouchers</span></div><button id="lock" type="button" hidden>Lock</button></header>
 <div class="strip"></div>
 <main>
-  <!-- No or bad link -->
-  <section id="v-bad" class="card" hidden>
-    <h1>This link does not open a shop</h1>
-    <p class="sub" id="bad-t">Open the redeem link head office sent to your shop.</p>
-  </section>
-
   <!-- PIN -->
   <section id="v-lock" class="card" hidden>
     <h1>Open the redeem page</h1>
-    <p class="sub">Use your shop's 4-digit PIN from head office.</p>
+    <p class="sub">Type your name and your shop's 4-digit PIN from head office.</p>
     <form id="f-lock" autocomplete="off" novalidate>
       <label for="nm">Your name</label>
       <input class="in" id="nm" maxlength="40" autocomplete="name" placeholder="e.g. Sarah" required>
@@ -89,6 +87,16 @@ label{display:block;font-weight:700;font-size:13.5px;color:var(--mute);margin:18
       <p class="msg" id="lock-msg" role="alert"></p>
       <button class="btn" id="lock-go" type="submit">Open</button>
     </form>
+  </section>
+
+  <!-- Locked after 4 wrong PINs -->
+  <section id="v-locked" class="card locked" hidden>
+    <div class="lk-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div>
+    <h1>This phone is locked</h1>
+    <p class="sub">The PIN was wrong 4 times. Call to unlock it:</p>
+    <a class="btn red" href="tel:0764727337">Call 0764 727 337</a>
+    <p class="pc">Phone code <b id="lk-code"></b><span>Read this code out when you call.</span></p>
+    <button class="btn ghost" id="lk-retry" type="button">I've been unlocked, try again</button>
   </section>
 
   <!-- Check and redeem -->
@@ -109,29 +117,32 @@ label{display:block;font-weight:700;font-size:13.5px;color:var(--mute);margin:18
 </main>
 <script>
 var $=function(id){return document.getElementById(id)};
-var T=new URLSearchParams(location.search).get("s")||"",PIN="",NAME="",SHOP="";
+var PIN="",NAME="",SHOP="",DEV=(function(){var d=ls("rp_dev");if(!/^[A-Za-z0-9]{16}$/.test(d||"")){var A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint8Array(16);crypto.getRandomValues(r);d="";for(var i=0;i<16;i++)d+=A[r[i]%32];ls("rp_dev",d)}return d})();
 var IC={ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',bad:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',none:'<path d="M9.2 9.2a3 3 0 1 1 4.3 2.7c-.9.5-1.5 1-1.5 2.1M12 18h.01"/>'};
-var LOCKERR=/PIN|link|switched off|wrong tries/i;
+var LOCKERR=/PIN|switched off|paused/i;
 function ss(k,v){try{if(v==null)return sessionStorage.getItem(k);if(v==="")sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
 function ls(k,v){try{if(v==null)return localStorage.getItem(k);if(v==="")localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function api(action,body){return fetch("/api/redeem",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action:action,t:T},body||{}))})
-  .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(j.message||"Something went wrong. Try again.");return j})},function(){throw new Error("No internet connection. Check your data and try again.")})}
-function view(v){["v-bad","v-lock","v-main"].forEach(function(i){$(i).hidden=i!==v});$("lock").hidden=v!=="v-main"}
+function api(action,body){return fetch("/api/redeem",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action:action,dev:DEV},body||{}))})
+  .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(r.status===423||j.locked){toLocked();var e=new Error("LOCKED");e.locked=true;throw e}if(!r.ok)throw new Error(j.message||"Something went wrong. Try again.");return j})},function(){throw new Error("No internet connection. Check your data and try again.")})}
+function view(v){["v-lock","v-locked","v-main"].forEach(function(i){$(i).hidden=i!==v});$("lock").hidden=v!=="v-main"}
 function busy(b,on,label){b.disabled=on;if(on){b.dataset.t=b.textContent;b.innerHTML='<span class="spin"></span>'}else b.textContent=label||b.dataset.t||b.textContent}
 function shopName(n){return /shop$/i.test(n)?n:n+" Shop"}
 function when(iso){var d=new Date(iso);return isNaN(d)?"":d.toLocaleString("en-GB",{timeZone:"Africa/Kampala",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})}
 function normCode(v){var r=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,9);return r.length>3?r.slice(0,3)+"-"+r.slice(3):r}
 
-function toLock(m){PIN="";ss("rp_"+T,"");$("pin").value="";$("nm").value=NAME||ls("rp_name")||"";$("lock-msg").textContent=m||"";view("v-lock");setTimeout(function(){($("nm").value?$("pin"):$("nm")).focus()},0)}
+function setShop(n){SHOP=n||"";$("shop").textContent=SHOP?shopName(SHOP):"Pearl Chicken";document.title=SHOP?"Redeem · "+shopName(SHOP):"Redeem partner vouchers · Pearl Chicken";ss("rp_shop",SHOP)}
+function toLocked(){PIN="";ss("rp_pin","");setShop("");$("lk-code").textContent=DEV.slice(-4);view("v-locked")}
+$("lk-retry").onclick=function(){toLock()};
+function toLock(m){PIN="";ss("rp_pin","");setShop("");$("pin").value="";$("nm").value=NAME||ls("rp_name")||"";$("lock-msg").textContent=m||"";view("v-lock");setTimeout(function(){($("nm").value?$("pin"):$("nm")).focus()},0)}
 function toMain(){$("me").textContent=NAME;$("res").innerHTML="";$("code").value="";view("v-main");setTimeout(function(){$("code").focus()},0)}
 
 $("f-lock").addEventListener("submit",function(e){e.preventDefault();var n=$("nm").value.replace(/\s+/g," ").trim(),p=$("pin").value.trim(),b=$("lock-go");
   if(n.length<2){$("lock-msg").textContent="Type your name.";$("nm").focus();return}
   if(!/^\d{4}$/.test(p)){$("lock-msg").textContent="The PIN is 4 digits.";$("pin").focus();return}
   $("lock-msg").textContent="";busy(b,true);
-  api("open",{pin:p}).then(function(r){busy(b,false);PIN=p;NAME=n;ss("rp_"+T,p);ls("rp_name",n);if(r.shop){SHOP=r.shop;$("shop").textContent=shopName(r.shop)}toMain()})
-    .catch(function(err){busy(b,false);$("pin").value="";$("lock-msg").textContent=err.message;$("pin").focus()})});
+  api("open",{pin:p}).then(function(r){busy(b,false);PIN=p;NAME=n;ss("rp_pin",p);ls("rp_name",n);setShop(r.shop);toMain()})
+    .catch(function(err){busy(b,false);$("pin").value="";if(err.locked)return;$("lock-msg").textContent=err.message;$("pin").focus()})});
 $("pin").addEventListener("input",function(){var v=this.value.replace(/\D/g,"").slice(0,4);if(v!==this.value)this.value=v});
 $("lock").onclick=function(){toLock()};
 $("me-ch").onclick=function(){ls("rp_name","");NAME="";toLock()};
@@ -150,22 +161,21 @@ function show(d,err){var R=$("res");R.innerHTML="";var c;
     var cf=el("div","conf"),go=el("button","btn go","Redeem and void");go.type="button";cf.appendChild(go);c.appendChild(cf);
     go.onclick=function(){cf.innerHTML="";cf.appendChild(el("p","","Hand over "+gift(d)+", then confirm. The voucher cannot be used again."));var r2=el("div","row2"),no=el("button","btn ghost","Cancel"),yes=el("button","btn go","Confirm");no.type=yes.type="button";r2.appendChild(no);r2.appendChild(yes);cf.appendChild(r2);var m=el("p","msg");m.setAttribute("role","alert");cf.appendChild(m);
       no.onclick=function(){show(d)};
-      yes.onclick=function(){busy(yes,true);no.disabled=true;api("redeem",{pin:PIN,code:d.code,name:NAME}).then(function(r){done(r)}).catch(function(e){if(LOCKERR.test(e.message))return toLock(e.message);busy(yes,false);no.disabled=false;m.textContent=e.message;if(/already|not found|expired/i.test(e.message))check(d.code)})};
+      yes.onclick=function(){busy(yes,true);no.disabled=true;api("redeem",{pin:PIN,code:d.code,name:NAME}).then(function(r){done(r)}).catch(function(e){if(e.locked)return;if(LOCKERR.test(e.message))return toLock(e.message);busy(yes,false);no.disabled=false;m.textContent=e.message;if(/already|not found|expired/i.test(e.message))check(d.code)})};
       yes.focus()}}
   R.appendChild(c);c.scrollIntoView&&c.scrollIntoView({behavior:"smooth",block:"nearest"})}
 function done(d){var R=$("res");R.innerHTML="";var c=card("ok","Redeemed");c.appendChild(el("p","big",d.kg+" kg"));c.appendChild(el("p","do","Hand over "+gift(d)+"."));c.appendChild(dl([["Code",d.code,"cd"],["Time",when(d.redeemed_at)],["By",d.redeemed_name]]));
   var nx=el("button","btn","Next voucher");nx.type="button";nx.onclick=function(){R.innerHTML="";$("code").value="";$("code").focus();window.scrollTo(0,0)};c.appendChild(nx);R.appendChild(c);$("code").value="";nx.focus()}
-function check(code){var b=$("chk-go");busy(b,true);return api("check",{pin:PIN,code:code}).then(function(d){busy(b,false);show(d)}).catch(function(e){busy(b,false);if(LOCKERR.test(e.message))return toLock(e.message);show(null,e.message)})}
+function check(code){var b=$("chk-go");busy(b,true);return api("check",{pin:PIN,code:code}).then(function(d){busy(b,false);show(d)}).catch(function(e){busy(b,false);if(e.locked)return;if(LOCKERR.test(e.message))return toLock(e.message);show(null,e.message)})}
 $("f-chk").addEventListener("submit",function(e){e.preventDefault();if($("chk-go").disabled)return;var code=normCode($("code").value);$("code").value=code;
   if(!code){$("code").focus();return}
   if(!/^P[A-Z][0-9]-[A-Z0-9]{6}$/.test(code)){show({found:false});return}
   $("code").blur();check(code)});
 
 (function start(){
-  if(!/^[a-z0-9]{6,40}$/.test(T)){view("v-bad");return}
-  NAME=ls("rp_name")||"";var saved=ss("rp_"+T);
-  api("name").then(function(r){if(!r.shop){view("v-bad");return}SHOP=r.shop;$("shop").textContent=shopName(r.shop);document.title="Redeem · "+shopName(r.shop);
-    if(saved&&NAME){PIN=saved;toMain()}else toLock()}).catch(function(e){view("v-bad");$("bad-t").textContent=e.message})})();
+  /* the PIN is kept only while this page stays open; a fresh visit asks for it again */
+  NAME=ls("rp_name")||"";var saved=ss("rp_pin"),shop=ss("rp_shop");
+  if(saved&&NAME&&shop){PIN=saved;setShop(shop);toMain()}else toLock()})();
 </script>
 </body>
 </html>
