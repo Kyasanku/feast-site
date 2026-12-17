@@ -28,6 +28,7 @@ h1,h2{text-wrap:balance}p,.sub,dd{text-wrap:pretty}
 .top button{color:#fff;font-weight:700;font-size:13px;padding:8px 12px;border-radius:9px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
 .strip{height:6px;background:linear-gradient(90deg,var(--yel) 0 70%,var(--red) 70%)}
 main{max-width:520px;margin:0 auto;padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+@media(min-width:700px) and (min-height:560px){body{display:flex;flex-direction:column;min-height:100vh}main{width:100%;flex:1;display:flex;flex-direction:column;padding-top:9vh}main.mid{justify-content:center;padding-top:20px;padding-bottom:12vh}}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
 h1{font-size:22px;font-weight:900;line-height:1.2}
 .sub{color:var(--mute);font-weight:600;font-size:14.5px;margin-top:6px}
@@ -127,7 +128,7 @@ function ls(k,v){try{if(v==null)return localStorage.getItem(k);if(v==="")localSt
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function api(action,body){return fetch("/api/redeem",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action:action,dev:DEV},body||{}))})
   .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(r.status===423||j.locked){toLocked();var e=new Error("LOCKED");e.locked=true;throw e}if(!r.ok)throw new Error(j.message||"Something went wrong. Try again.");return j})},function(){throw new Error("No internet. Check your data.")})}
-function view(v){["v-lock","v-locked","v-main"].forEach(function(i){$(i).hidden=i!==v});$("lock").hidden=v!=="v-main"}
+function view(v){["v-lock","v-locked","v-main"].forEach(function(i){$(i).hidden=i!==v});document.querySelector("main").classList.toggle("mid",v!=="v-main");$("lock").hidden=v!=="v-main"}
 function busy(b,on,label){b.disabled=on;if(on){b.dataset.t=b.textContent;b.innerHTML='<span class="spin"></span>'}else b.textContent=label||b.dataset.t||b.textContent}
 function shopName(n){return /shop$/i.test(n)?n:n+" Shop"}
 function when(iso){var d=new Date(iso);return isNaN(d)?"":d.toLocaleString("en-GB",{timeZone:"Africa/Kampala",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})}
