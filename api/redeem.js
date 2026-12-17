@@ -19,6 +19,7 @@ module.exports = async (req, res) => {
   const b = { dev: str(raw.dev, 40), pin: str(raw.pin, 8), code: str(raw.code, 20), name: str(raw.name, 60), ip: ipOf(req) };
   const r = await sb("rpc/" + a[0], { method: "POST", body: a[1](b) });
   const err = r.ok ? r.data && r.data.error : (r.data && r.data.message) || "Something went wrong. Try again.";
+  if (r.ok && r.data && r.data.tries_left) { const n = r.data.tries_left; return res.status(400).json({ message: "Wrong PIN. " + n + (n === 1 ? " try" : " tries") + " left." }); }
   if (!err) return res.status(200).json(r.data);
   if (err === "LOCKED") return res.status(423).json({ locked: true, message: "This phone is locked after 4 wrong PINs. Call 0764 727 337 to unlock it." });
   res.status(400).json({ message: err });

@@ -18,6 +18,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 a{color:var(--blue);font-weight:700;text-decoration:none}
 [hidden]{display:none!important}
+h1,h2,h3{text-wrap:balance}p,.sub{text-wrap:pretty}
 :focus-visible{outline:3px solid rgba(0,51,153,.35);outline-offset:2px}
 h1{font-size:24px;font-weight:800;letter-spacing:-.01em}
 h2{font-size:16px;font-weight:800}
@@ -421,19 +422,19 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
 
     <!-- Partner vouchers -->
     <section id="v-partner" hidden>
-      <div class="head"><div><h1>Partner vouchers</h1><p class="sub">Gift vouchers for partners, from Biyinzika Poultry Uganda Limited. Valid until 31 January 2027. Codes start with PG, so they never mix with customer vouchers. Shops redeem them on their own page with a PIN.</p></div>
+      <div class="head"><div><h1>Partner vouchers</h1><p class="sub">Gifts from Biyinzika Poultry Uganda Limited. Valid until 31 January 2027.</p></div>
         <div class="head-r"><button class="btn ghost sm" id="p-refresh" type="button">Refresh</button></div></div>
       <div class="kpis" id="p-tiles"></div>
       <div class="grid2">
-        <div class="card"><h2>Create vouchers</h2><p class="sub">One batch for each person giving vouchers out. You can download each batch as images.</p>
+        <div class="card"><h2>Create vouchers</h2><p class="sub">One batch per giver.</p>
           <form id="f-pb" class="fg" novalidate autocomplete="off">
             <div class="full"><label class="f" for="pb-iss">Given out by</label><input class="in" id="pb-iss" maxlength="60" placeholder="e.g. CFO, Joseph Kaaria" required></div>
             <div><label class="f" for="pb-5">5 kg vouchers</label><input class="in" id="pb-5" inputmode="numeric" placeholder="0"></div>
             <div><label class="f" for="pb-2">2 kg vouchers</label><input class="in" id="pb-2" inputmode="numeric" placeholder="0"></div>
-            <div class="full"><label class="f" for="pb-note">Note (optional, only you see it)</label><input class="in" id="pb-note" maxlength="120" placeholder="e.g. Partners in the north"></div>
+            <div class="full"><label class="f" for="pb-note">Note (optional)</label><input class="in" id="pb-note" maxlength="120" placeholder="e.g. Partners in the north"></div>
             <div class="full"><button class="btn" type="submit" id="pb-go">Create vouchers</button><p class="msg err" id="pb-msg" role="alert"></p></div>
           </form></div>
-        <div class="card"><h2>Batches</h2><p class="sub">Images come as a ZIP of voucher pictures, ready to send on WhatsApp or email.</p><div id="p-batches"></div></div>
+        <div class="card"><h2>Batches</h2><p class="sub">Download each batch as voucher images.</p><div id="p-batches"></div></div>
       </div>
       <div class="card" style="margin-top:16px;padding:20px 20px 8px"><h2>All partner vouchers</h2>
         <div class="tools" style="margin-top:8px"><input class="in" id="pq" type="search" placeholder="Search code, giver or partner" aria-label="Search partner vouchers">
@@ -442,11 +443,11 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
         <div class="tscroll tall"><table style="min-width:900px" class="vt"><thead><tr><th>Gift</th><th>Code</th><th>Given out by</th><th>Given to</th><th>Status</th><th>Redeemed</th><th>Shop</th><th></th></tr></thead><tbody id="p-rows"></tbody></table></div>
       </div>
       <div class="grid2">
-        <div class="card"><h2>Shop PINs</h2><p class="sub">All shops use one link: <b id="k-link"></b>. Each shop has its own 4-digit PIN, which tells us which shop is redeeming. A PIN shows only once, when you set it. Four wrong PINs lock the phone until you unlock it here.</p>
+        <div class="card"><h2>Shop PINs</h2><p class="sub">One link for all shops: <b id="k-link"></b>. The PIN tells us the shop. 4 wrong PINs lock the phone.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn sm" id="k-all" type="button">Set PINs for all shops</button><button class="btn ghost sm" id="k-copy" type="button">Copy link</button><span class="sub" id="k-sum" style="align-self:center"></span></div>
           <div id="k-locked" hidden><h3 class="lk-h">Locked phones</h3><table><tbody id="k-lrows"></tbody></table></div>
           <div class="tscroll"><table><tbody id="k-rows"></tbody></table></div></div>
-        <div class="card"><h2>Reconciliation</h2><p class="sub">Redeemed partner vouchers by shop and by giver.</p>
+        <div class="card"><h2>Reconciliation</h2><p class="sub">Redeemed vouchers by shop and giver.</p>
           <div class="tscroll"><table><thead><tr><th>Shop</th><th class="num">5 kg</th><th class="num">2 kg</th><th class="num">Total kg</th></tr></thead><tbody id="r-shop"></tbody></table>
           <table style="margin-top:14px"><thead><tr><th>Given out by</th><th class="num">Issued</th><th class="num">Redeemed</th></tr></thead><tbody id="r-iss"></tbody></table></div>
           <button class="btn ghost sm" id="r-csv" type="button" style="margin-top:12px">Download reconciliation CSV</button></div>
@@ -528,7 +529,7 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
   <div class="dlg-foot"><button class="btn ghost" type="button" id="n-cancel">Cancel</button><button class="btn" type="submit" id="n-save">Save</button></div>
 </form></dialog>
 <dialog id="dlg-p"><form class="dlg" id="f-pin" method="dialog" novalidate>
-  <h2 id="kp-t">Shop PIN</h2><p class="sub">The shop types this PIN on its redeem page. Share it only with the shop.</p>
+  <h2 id="kp-t">Shop PIN</h2><p class="sub">Share it only with the shop. It shows once.</p>
   <div id="kp-form"><div style="margin-top:14px"><label class="f" for="kp-in">4-digit PIN</label><div style="display:flex;gap:10px"><input class="in" id="kp-in" inputmode="numeric" maxlength="4" autocomplete="off" style="font-size:22px;letter-spacing:.3em;font-weight:800;text-align:center"><button class="btn ghost" type="button" id="kp-rand">Make one</button></div></div>
   </div>
   <div id="kp-done" hidden><div class="cbox" style="margin-top:14px"><span class="sub">Redeem link (same for all shops)</span><div id="kp-link" style="font-weight:700;word-break:break-all"></div><span class="sub" style="display:block;margin-top:8px">PIN</span><span class="big" id="kp-pin"></span></div></div>
@@ -536,7 +537,7 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
   <div class="dlg-foot"><button class="btn ghost" type="button" id="kp-cancel">Cancel</button><button class="btn" type="submit" id="kp-go">Save PIN</button></div>
 </form></dialog>
 <dialog id="dlg-i"><form class="dlg" id="f-to" method="dialog" novalidate>
-  <h2>Who is this voucher for?</h2><p class="sub" id="ki-sub">A private note for your records. It is not printed on the voucher.</p>
+  <h2>Who is this voucher for?</h2><p class="sub" id="ki-sub">Private note. Not printed on the voucher.</p>
   <div style="margin-top:14px"><label class="f" for="ki-in">Given to</label><input class="in" id="ki-in" maxlength="80" autocomplete="off" placeholder="e.g. Kampala Serena Hotel"></div>
   <p class="msg err" id="ki-msg" role="alert"></p>
   <div class="dlg-foot"><button class="btn ghost" type="button" id="ki-cancel">Cancel</button><button class="btn" type="submit" id="ki-go">Save</button></div>
@@ -843,7 +844,7 @@ function showRes(kind,d,note){var P=$("c-res");P.innerHTML="";var tone=kind==="o
   var h=el("div","rc-h"),ic=el("span","rc-i");ic.setAttribute("aria-hidden","true");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">'+IC[tone]+'</svg>';h.appendChild(ic);
   var tx=el("div"),h3=el("h3","",kind==="ok"?"Valid voucher":kind==="used"?"Already redeemed":kind==="err"?"Could not check the voucher":"No voucher with that code");
   if(hasD&&d.is_test)h3.appendChild(el("span","tg","Test voucher"));tx.appendChild(h3);
-  tx.appendChild(el("p","",kind==="ok"?(d.partner?"Partner voucher. Hand over "+d.kg+" kg of Pearl Mixed Portions.":"Hand over "+KGW[d.kg]+" 1 kg "+(d.kg===1?"pack":"packs")+" of mixed portions."):kind==="used"?"Do not honour it again.":kind==="err"?(note||"Try again."):"Check the code on the voucher and type it again."));h.appendChild(tx);box.appendChild(h);
+  tx.appendChild(el("p","",kind==="ok"?(d.partner?"Partner voucher. Hand over "+d.kg+" kg Mixed Portions.":"Hand over "+KGW[d.kg]+" 1 kg "+(d.kg===1?"pack":"packs")+" of mixed portions."):kind==="used"?"Do not honour it again.":kind==="err"?(note||"Try again."):"Check the code on the voucher and type it again."));h.appendChild(tx);box.appendChild(h);
   if(hasD){var g=el("div","rc-d");g.appendChild(rcLine("Voucher",d.kg+" kg"+(d.partner?" partner gift":"")));g.appendChild(rcLine("Code",d.code,"cd"));if(d.partner){g.appendChild(rcLine("Given out by",d.issuer||""));if(d.issued_to)g.appendChild(rcLine("For",d.issued_to))}else{g.appendChild(rcLine("Bought by",d.buyer||"Not recorded"));if(d.recipient)g.appendChild(rcLine("For",d.recipient))}box.appendChild(g)}
   if(kind==="ok"){var a=el("div","rc-a"),lb=el("label","f","Which shop is handing it over?");lb.id="c-shop-l";a.appendChild(lb);var pickd="",row=el("div","rc-r");
     row.appendChild(makeDD([["","Not stated"]].concat((SHOPS||[]).map(function(s){return [s.id,s.name]})),"c-shop-l",function(v){pickd=v}));
@@ -903,7 +904,7 @@ $("f-pb").addEventListener("submit",function(e){e.preventDefault();var iss=$("pb
 function voidPV(v,b){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Sure?";b.classList.add("warn");setTimeout(function(){if(b.isConnected){b.dataset.c="";b.textContent="Cancel";b.classList.remove("warn")}},4000);return}
   b.disabled=true;rpc("feast_admin_partner_void",{p_code:v.code}).then(function(){toast(v.code+" cancelled. It can no longer be redeemed.");loadPartner()}).catch(function(e){b.disabled=false;toast(e.message,true)})}
 var PTO=null;
-function openTo(v){PTO=v;$("ki-sub").textContent=v.code+" · "+v.kg+" kg · given out by "+v.issuer+". A private note, not printed on the voucher.";$("ki-in").value=v.issued_to||"";msg("ki-msg","");$("dlg-i").showModal();$("ki-in").focus()}
+function openTo(v){PTO=v;$("ki-sub").textContent=v.code+" · "+v.kg+" kg · "+v.issuer+". Not printed on the voucher.";$("ki-in").value=v.issued_to||"";msg("ki-msg","");$("dlg-i").showModal();$("ki-in").focus()}
 $("ki-cancel").onclick=function(){$("dlg-i").close()};
 $("f-to").addEventListener("submit",function(e){e.preventDefault();var v=PTO,t=$("ki-in").value.replace(/\s+/g," ").trim();$("ki-go").disabled=true;
   rpc("feast_admin_partner_set_to",{p_code:v.code,p_to:t}).then(function(){$("ki-go").disabled=false;v.issued_to=t||null;$("dlg-i").close();renderPV()}).catch(function(err){$("ki-go").disabled=false;msg("ki-msg",err.message,"err")})});
@@ -938,7 +939,7 @@ function renderLocked(){var W=$("k-locked"),B=$("k-lrows");B.innerHTML="";W.hidd
 function loadLocked(){return rpc("feast_admin_locked").then(function(r){LOCKED=r||[];renderLocked();var bd=$("p-badge");if(bd){bd.textContent=LOCKED.length;bd.hidden=!LOCKED.length}}).catch(function(){})}
 function copy(t,ok){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(ok)}).catch(function(){prompt("Copy this",t)})}
 function randPin(){var a=new Uint32Array(1),p;do{crypto.getRandomValues(a);p=("000"+(a[0]%10000)).slice(-4)}while(/^(\d)\1{3}$/.test(p)||"0123456789".indexOf(p)>-1||"9876543210".indexOf(p)>-1||/^(19|20)\d\d$/.test(p));return p}
-function shopMsg(k,pin){return "Pearl Chicken partner gift vouchers: "+shopLabel(k.name)+"\n\nTo check and redeem a partner voucher (code starting with PG), open:\n"+RLINK+"\n\nYour shop PIN: "+pin+"\n\nKeep the PIN private to the shop. If the PIN is typed wrong 4 times the phone locks; call 0764 727 337 to unlock it."}
+function shopMsg(k,pin){return "Pearl Chicken partner vouchers: "+shopLabel(k.name)+"\n\nRedeem here: "+RLINK+"\nShop PIN: "+pin+"\n\nKeep the PIN private. 4 wrong PINs lock the phone. To unlock, call 0764 727 337."}
 var PK=null,PKDONE=null;
 function openPin(k){PK=k;PKDONE=null;$("kp-t").textContent="PIN for "+shopLabel(k.name);$("kp-in").value=randPin();$("kp-form").hidden=false;$("kp-done").hidden=true;$("kp-go").textContent=k.has_pin?"Save new PIN":"Save PIN";$("kp-cancel").textContent="Cancel";msg("kp-msg",k.has_pin?"The old PIN stops working when you save.":"");$("kp-msg").className="msg";$("dlg-p").showModal();$("kp-in").select()}
 $("kp-rand").onclick=function(){$("kp-in").value=randPin()};
