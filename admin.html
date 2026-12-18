@@ -567,8 +567,9 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
   <div class="dlg-foot"><button class="btn ghost" type="button" id="kp-cancel">Cancel</button><button class="btn" type="submit" id="kp-go">Save PIN</button></div>
 </form></dialog>
 <dialog id="dlg-i"><form class="dlg" id="f-to" method="dialog" novalidate>
-  <h2>Who is this voucher for?</h2><p class="sub" id="ki-sub">Private note. Not printed on the voucher.</p>
-  <div style="margin-top:14px"><label class="f" for="ki-in">Given to</label><input class="in" id="ki-in" maxlength="80" autocomplete="off" placeholder="e.g. Kampala Serena Hotel"></div>
+  <h2>Who is this voucher for?</h2><p class="sub" id="ki-sub"></p>
+  <div style="margin-top:14px"><label class="f" for="ki-pr">Name on the voucher</label><input class="in" id="ki-pr" maxlength="60" autocomplete="off" placeholder="Leave empty for no name"></div>
+  <div style="margin-top:12px"><label class="f" for="ki-in">Private note (not printed)</label><input class="in" id="ki-in" maxlength="80" autocomplete="off" placeholder="e.g. Kampala Serena Hotel, Procurement"></div>
   <p class="msg err" id="ki-msg" role="alert"></p>
   <div class="dlg-foot"><button class="btn ghost" type="button" id="ki-cancel">Cancel</button><button class="btn" type="submit" id="ki-go">Save</button></div>
 </form></dialog>
@@ -917,10 +918,10 @@ function renderBatches(){var B=$("p-batches");B.innerHTML="";
     var c=el("td","nw",vwhen(b.created_at));if(b.created_by)c.appendChild(el("span","mu","by "+b.created_by));tr.appendChild(c);
     var a=el("td","num nw"),vb=el("button","btn ghost sm","Vouchers"),zb=el("button","btn sm","Images (ZIP)"),cb=el("button","btn ghost sm","Codes (CSV)");vb.type=zb.type=cb.type="button";zb.style.margin="0 6px";
     vb.onclick=function(){PGIV=b.issuer;giverDD();PPAGE=0;renderPV();ptab("v")};zb.onclick=function(){zipBatch(b,zb)};cb.onclick=function(){batchCsv(b)};a.appendChild(vb);a.appendChild(zb);a.appendChild(cb);tr.appendChild(a);B.appendChild(tr)})}
-function pshown(){var q=$("pq").value.trim().toLowerCase();return PV.vouchers.filter(function(v){return (PST==="all"||pstat(v)===PST)&&(!PGIV||v.issuer===PGIV)&&(!q||[v.code,v.issuer,v.issued_to].some(function(x){return (x||"").toLowerCase().indexOf(q)>-1}))})}
+function pshown(){var q=$("pq").value.trim().toLowerCase();return PV.vouchers.filter(function(v){return (PST==="all"||pstat(v)===PST)&&(!PGIV||v.issuer===PGIV)&&(!q||[v.code,v.issuer,v.issued_to,v.print_to].some(function(x){return (x||"").toLowerCase().indexOf(q)>-1}))})}
 function renderPV(){var B=$("p-rows");B.innerHTML="";var list=pshown(),pages=Math.max(1,Math.ceil(list.length/PSIZE));if(PPAGE>=pages)PPAGE=pages-1;var from=PPAGE*PSIZE,page=list.slice(from,from+PSIZE);
   page.forEach(function(v){var tr=el("tr"),st=pstat(v);tr.appendChild(el("td","nw",v.kg+" kg"));tr.appendChild(el("td","cd",v.code));tr.appendChild(el("td","",v.issuer));
-    var to=el("td"),tb=el("button","link",v.issued_to||(st==="valid"?"Add":"–"));tb.type="button";if(!v.issued_to)tb.style.color="var(--mute)";tb.onclick=function(){openTo(v)};to.appendChild(tb);tr.appendChild(to);
+    var shown=v.print_to||v.issued_to,to=el("td"),tb=el("button","link",shown||(st==="valid"?"Add":"–"));tb.type="button";if(!shown)tb.style.color="var(--mute)";tb.onclick=function(){openTo(v)};to.appendChild(tb);if(v.issued_to&&!v.print_to)to.appendChild(el("span","mu","Not on the voucher"));tr.appendChild(to);
     var s=el("td");s.appendChild(el("span","st "+(st==="valid"?"st-confirmed":st==="used"?"st-closed":"st-new"),st==="valid"?"Valid":st==="used"?"Redeemed":"Cancelled"));tr.appendChild(s);
     tr.appendChild(el("td","nw",v.redeemed_at?vwhen(v.redeemed_at):"–"));
     var sh=el("td","",v.shop||"");if(v.redeemed_name)sh.appendChild(el("span","mu","by "+v.redeemed_name+(v.redeemed_via==="head office"?" (head office)":"")));tr.appendChild(sh);
@@ -946,14 +947,16 @@ $("f-pb").addEventListener("submit",function(e){e.preventDefault();var iss=$("pb
 function voidPV(v,b){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Sure?";b.classList.add("warn");setTimeout(function(){if(b.isConnected){b.dataset.c="";b.textContent="Cancel";b.classList.remove("warn")}},4000);return}
   b.disabled=true;rpc("feast_admin_partner_void",{p_code:v.code}).then(function(){toast(v.code+" cancelled. It can no longer be redeemed.");loadPartner()}).catch(function(e){b.disabled=false;toast(e.message,true)})}
 var PTO=null;
-function openTo(v){PTO=v;$("ki-sub").textContent=v.code+" · "+v.kg+" kg · "+v.issuer+". Not printed on the voucher.";$("ki-in").value=v.issued_to||"";msg("ki-msg","");$("dlg-i").showModal();$("ki-in").focus()}
+function openTo(v){PTO=v;$("ki-sub").textContent=v.code+" · "+v.kg+" kg · given out by "+v.issuer;$("ki-pr").value=v.print_to||"";$("ki-in").value=v.issued_to||"";msg("ki-msg","");$("dlg-i").showModal();$("ki-in").focus()}
 $("ki-cancel").onclick=function(){$("dlg-i").close()};
-$("f-to").addEventListener("submit",function(e){e.preventDefault();var v=PTO,t=$("ki-in").value.replace(/\s+/g," ").trim();$("ki-go").disabled=true;
-  rpc("feast_admin_partner_set_to",{p_code:v.code,p_to:t}).then(function(){$("ki-go").disabled=false;v.issued_to=t||null;$("dlg-i").close();renderPV()}).catch(function(err){$("ki-go").disabled=false;msg("ki-msg",err.message,"err")})});
+$("f-to").addEventListener("submit",function(e){e.preventDefault();var v=PTO,cl=function(id){return $(id).value.replace(/\s+/g," ").trim()},t=cl("ki-in"),pr=cl("ki-pr"),jobs=[];$("ki-go").disabled=true;
+  if(t!==(v.issued_to||""))jobs.push(rpc("feast_admin_partner_set_to",{p_code:v.code,p_to:t}).then(function(){v.issued_to=t||null}));
+  if(pr!==(v.print_to||""))jobs.push(rpc("feast_admin_partner_set_print",{p_code:v.code,p_print:pr}).then(function(){v.print_to=pr||null}));
+  Promise.all(jobs).then(function(){$("ki-go").disabled=false;$("dlg-i").close();renderPV()}).catch(function(err){$("ki-go").disabled=false;msg("ki-msg",err.message,"err");renderPV()})});
 
 /* CSV: codes of one batch, and the full reconciliation */
-function pRow(v){var st=pstat(v);return [v.kg+" kg",v.code,csvT(v.issuer),csvT(v.issued_to),st==="valid"?"Valid":st==="used"?"Redeemed":"Cancelled",v.redeemed_at?vwhen(v.redeemed_at):"",csvT(v.shop),csvT(v.redeemed_name),csvT(v.redeemed_via)]}
-var PHEAD=["Gift","Code","Given out by","Given to","Status","Redeemed","Shop","Redeemed by","Via"];
+function pRow(v){var st=pstat(v);return [v.kg+" kg",v.kg+"K-"+("00"+v.serial).slice(-3),v.code,csvT(v.issuer),csvT(v.print_to),csvT(v.issued_to),st==="valid"?"Valid":st==="used"?"Redeemed":"Cancelled",v.redeemed_at?vwhen(v.redeemed_at):"",csvT(v.shop),csvT(v.redeemed_name),csvT(v.redeemed_via)]}
+var PHEAD=["Gift","Voucher No.","Code","Given out by","Name on voucher","Private note","Status","Redeemed","Shop","Redeemed by","Via"];
 function slug(t){return String(t||"").normalize("NFKD").replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/\s+/g,"-").slice(0,30)||"batch"}
 function batchCsv(b){dlCsv([PHEAD].concat(PV.vouchers.filter(function(v){return v.batch_id===b.id}).map(pRow)),"partner-vouchers-"+slug(b.issuer))}
 $("p-csv").onclick=function(){dlCsv([PHEAD].concat(pshown().map(pRow)),"partner-vouchers")};
@@ -1017,9 +1020,12 @@ function drawPartner(v){return Promise.all([pimg("voucher-front.jpg"),pimg("vouc
   x.drawImage(a[0],0,0,1600,755);x.drawImage(a[1],0,755,1600,755);
   var OY=755,BLUE="#0A578B",BG="rgb(10,87,139)",YEL="#FFCC00",RED="#D0021B",OS=function(z){return "700 "+z+"px \"Open Sans\", Montserrat, sans-serif"};x.textBaseline="middle";
   /* blue panel: the For/From row becomes one official line, the company name fills the cream panel */
-  x.fillStyle=BG;x.fillRect(490,OY+52,1090,76);
-  x.textAlign="left";x.fillStyle="#fff";x.font=OS(29);x.fillText("With compliments from:",511,OY+88);
-  x.textAlign="center";x.fillStyle=BLUE;var MF=function(z){return "900 "+z+"px Montserrat, sans-serif"},z=Math.min(pfit(x,"Biyinzika Poultry",900,84,40,MF),pfit(x,"Uganda Limited",900,84,40,MF));x.font=MF(z);
+  x.fillStyle=BG;x.fillRect(440,OY+14,1140,172);x.textAlign="center";var who=(v.print_to||"").replace(/\s+/g," ").trim();
+  if(who){x.fillStyle="#fff";x.font=OS(25);x.fillText("This Feast is for:",991,OY+42);
+    var WF=function(z){return "800 "+z+"px Montserrat, sans-serif"};pfit(x,who,1080,46,22,WF);x.fillStyle=YEL;x.fillText(who,991,OY+92);
+    x.fillStyle="#fff";x.font=OS(24);x.fillText("With compliments from:",991,OY+158)}
+  else{x.fillStyle="#fff";x.font=OS(32);x.fillText("With compliments from:",991,OY+112)}
+  x.fillStyle=BLUE;var MF=function(z){return "900 "+z+"px Montserrat, sans-serif"},z=Math.min(pfit(x,"Biyinzika Poultry",900,84,40,MF),pfit(x,"Uganda Limited",900,84,40,MF));x.font=MF(z);
   var lh=Math.round(z*1.12);x.fillText("Biyinzika Poultry",991,OY+326-lh/2);x.fillText("Uganda Limited",991,OY+326+lh/2);
   /* redeem line for this gift size */
   x.fillStyle=BG;x.fillRect(440,OY+518,1130,40);
@@ -1035,10 +1041,11 @@ function drawPartner(v){return Promise.all([pimg("voucher-front.jpg"),pimg("vouc
   var cs=46,JF=function(q){return "800 "+q+"px \"JetBrains Mono\", ui-monospace, Menlo, Consolas, monospace"};x.font=JF(cs);
   while(x.measureText(v.code).width+2*(v.code.length-1)>bw-40&&cs>24){cs-=2;x.font=JF(cs)}x.textAlign="left";x.fillStyle="#18181C";pspaced(x,v.code,181,by+bh/2+2,2);
   return new Promise(function(res,rej){c.toBlob(function(b){c.width=c.height=0;b?res(b):rej(new Error("Could not draw the voucher"))},"image/jpeg",0.9)})})}
-function pfile(v){return "Pearl-Chicken-partner-voucher-"+v.kg+"kg-"+v.code+".jpg"}
+function pfile(v){var who=String(v.print_to||"").normalize("NFKD").replace(/,/g," -").replace(/&/g,"and").replace(/[^A-Za-z0-9 ._-]/g,"").replace(/\s+/g," ").trim().slice(0,60);
+  return v.kg+"K-"+("00"+v.serial).slice(-3)+(who?" "+who:"")+" - "+v.code+".jpg"}
 function saveBlob(b,name){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},5000)}
 var KV=null;
-function viewPV(v){KV={v:v,b:null};$("kv-t").textContent=v.kg+" kg partner voucher";$("kv-sub").textContent=v.code+" · given out by "+v.issuer+(v.issued_to?" · for "+v.issued_to:"");var I=$("kv-img");I.innerHTML="";I.appendChild(el("p","sub","Drawing the voucher…"));$("kv-dl").disabled=true;$("dlg-v").showModal();
+function viewPV(v){KV={v:v,b:null};$("kv-t").textContent=v.kg+" kg partner voucher";$("kv-sub").textContent=v.code+" · given out by "+v.issuer+(v.print_to?" · for "+v.print_to:"");var I=$("kv-img");I.innerHTML="";I.appendChild(el("p","sub","Drawing the voucher…"));$("kv-dl").disabled=true;$("dlg-v").showModal();
   drawPartner(v).then(function(b){if(!KV||KV.v!==v)return;KV.b=b;I.innerHTML="";var im=new Image();im.src=URL.createObjectURL(b);im.alt="Voucher "+v.code;im.style.cssText="width:100%;height:auto;border-radius:10px;box-shadow:0 1px 0 var(--line)";I.appendChild(im);$("kv-dl").disabled=false}).catch(function(e){I.innerHTML="";I.appendChild(el("p","msg err",e.message))})}
 $("kv-close").onclick=function(){$("dlg-v").close()};$("kv-dl").onclick=function(){if(KV&&KV.b)saveBlob(KV.b,pfile(KV.v))};
 /* A small ZIP writer (stored, no compression: JPEGs do not shrink further) */
@@ -1101,9 +1108,9 @@ function feast_s(){if(!demo.s)demo(("feast_admin_shops"))}
 function demoP(){if(demoP.P)return demoP.P;var AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",sn={2:0,5:0},P={b:[],v:[],k:{ntinda:{pin:"4821"}},locked:[{device:"QW7KPLMN2X3Z9H4R",phone_code:"9H4R",last_at:"2026-12-17T10:42:00Z",last_shop:"Kisasi"}]};
   function g(){var c="";for(var i=0;i<6;i++)c+=AL[Math.floor(Math.random()*32)];return c}
   P.mk=function(iss,n5,n2,note){var b={id:"b"+(P.b.length+1),issuer:iss,note:note||null,created_at:new Date(Date.now()-86400000*(3-P.b.length)).toISOString(),created_by:"Charles"};P.b.push(b);
-    [[5,n5],[2,n2]].forEach(function(q){for(var i=0;i<(+q[1]||0);i++){sn[q[0]]++;P.v.push({code:"PG"+q[0]+"-"+g(),kg:q[0],serial:sn[q[0]],batch_id:b.id,issuer:iss,issued_to:null,created_at:b.created_at,redeemed_at:null,shop:null,redeemed_name:null,redeemed_via:null,voided_at:null})}})};
+    [[5,n5],[2,n2]].forEach(function(q){for(var i=0;i<(+q[1]||0);i++){sn[q[0]]++;P.v.push({code:"PG"+q[0]+"-"+g(),kg:q[0],serial:sn[q[0]],batch_id:b.id,issuer:iss,issued_to:null,print_to:null,created_at:b.created_at,redeemed_at:null,shop:null,redeemed_name:null,redeemed_via:null,voided_at:null})}})};
   P.mk("CFO",10,40,"Banks and insurers");P.mk("Joseph Kaaria",20,60);P.mk("Eugene Kisheija",8,60);P.mk("Joel Mwalye",6,57,"Upcountry partners");P.mk("Commercial Director",6,50);
-  P.v[0].issued_to="Stanbic Bank";P.v[1].redeemed_at="2026-12-22T08:15:00Z";P.v[1].shop="Ntinda";P.v[1].redeemed_name="Sarah";P.v[1].redeemed_via="shop";P.v[12].redeemed_at="2026-12-23T10:40:00Z";P.v[12].shop="Bukoto";P.v[12].redeemed_name="Joan";P.v[12].redeemed_via="shop";P.v[3].voided_at="2026-12-21T09:00:00Z";
+  P.v[0].issued_to="Stanbic Bank – Mary (Finance)";P.v[0].print_to="Mary, Stanbic Bank";P.v[2].print_to="Florence, Victoria Resort Hotel Entebbe Ltd(Protea)";P.v[1].redeemed_at="2026-12-22T08:15:00Z";P.v[1].shop="Ntinda";P.v[1].redeemed_name="Sarah";P.v[1].redeemed_via="shop";P.v[12].redeemed_at="2026-12-23T10:40:00Z";P.v[12].shop="Bukoto";P.v[12].redeemed_name="Joan";P.v[12].redeemed_via="shop";P.v[3].voided_at="2026-12-21T09:00:00Z";
   return demoP.P=P}
 function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala","Kajjansi","Kansanga","Kireka","Kisasi","Kitebi","Ntinda","Wandegeya"];
   if(!demo.s)demo.s=names.map(function(n,i){return {id:n.toLowerCase(),name:n,lat:.3+i/100,lng:32.6,phone:(n==="Gulu"||n==="Kisasi")?"":"07"+(69443189+i*1111),pin_confirmed:n!=="Kisasi",active:n!=="Kitebi"}});
@@ -1154,6 +1161,7 @@ function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala",
   else if(/^feast_admin_(partner|shop_)/.test(fn)){var P=demoP();
     if(fn==="feast_admin_partner_list"){var bs=P.b.map(function(b){var vs=P.v.filter(function(v){return v.batch_id===b.id}),f=function(k,u){return vs.filter(function(v){return v.kg===k&&!v.voided_at&&(!u||v.redeemed_at)}).length};return Object.assign({},b,{n5:f(5),n2:f(2),r5:f(5,1),r2:f(2,1),voided:vs.filter(function(v){return v.voided_at}).length})});r={batches:bs.slice().reverse(),vouchers:P.v.map(function(v){return Object.assign({},v)})}}
     else if(fn==="feast_admin_partner_create"){P.mk(a.p_issuer,a.p_qty5,a.p_qty2,a.p_note);r={}}
+    else if(fn==="feast_admin_partner_set_print"){P.v.forEach(function(v){if(v.code===a.p_code)v.print_to=a.p_print||null});r={}}
     else if(fn==="feast_admin_partner_set_to"){P.v.forEach(function(v){if(v.code===a.p_code)v.issued_to=a.p_to||null});r={}}
     else if(fn==="feast_admin_partner_void"){P.v.forEach(function(v){if(v.code===a.p_code)v.voided_at=new Date().toISOString()});r={}}
     else if(fn==="feast_admin_shop_keys"){feast_s();r=demo.s.map(function(s){var k=P.k[s.id]||{};return {id:s.id,name:s.name,active:s.active,has_pin:!!k.pin,updated_by:k.pin?"Charles":null,updated_at:k.pin?"2026-12-17T09:00:00Z":null,redeemed:P.v.filter(function(v){return v.shop===s.name}).length}})}
