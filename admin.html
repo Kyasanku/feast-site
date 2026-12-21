@@ -265,11 +265,13 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
 .ppane .tscroll.pfill{max-height:max(300px,calc(100vh - 430px))}#pp-b .tscroll.pfill{max-height:max(300px,calc(100vh - 330px));margin-top:-6px}
 .pager{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.pager .sp{flex:1}
 .pbar{display:inline-block;vertical-align:middle;width:64px;height:8px;border-radius:4px;background:#E9E9F0;overflow:hidden;margin-right:10px}.pbar i{display:block;height:100%;background:var(--ok)}
-.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:10px;margin:14px 0 12px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:14px 0 12px}
 .krow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 12px 14px;border:1.5px solid var(--line);border-radius:13px;background:#fff;transition:border-color .12s,box-shadow .12s}
 .krow:hover{border-color:#B9C3DE;box-shadow:0 2px 10px rgba(20,10,30,.06)}
 .krow.has-pin{background:#F6FBF8;border-color:#CFE8D9}.krow.is-off{background:var(--bg)}.krow.is-off .shop-n{color:var(--off)}
-.krow .sub{display:flex;align-items:center;gap:6px;margin-top:2px;white-space:nowrap}.krow .dot{width:8px;height:8px;border-radius:50%;background:#C4C4CF;flex:none}.krow.has-pin .dot{background:#13994F}.krow>div{min-width:0}
+.krow .sub{display:flex;align-items:center;gap:6px;margin-top:2px;white-space:nowrap}.krow .dot{width:8px;height:8px;border-radius:50%;background:#C4C4CF;flex:none}.krow.has-pin .dot{background:#13994F}.krow>div{min-width:0}.krow .kl{display:flex;align-items:center;gap:11px;min-width:0;flex:1}.krow .kl>div{min-width:0}.krow .sub{overflow:hidden;text-overflow:ellipsis}
+.tick{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #B9C3DE;background:#fff;display:grid;place-items:center;color:transparent;padding:0;transition:background .12s,border-color .12s}.tick svg{width:17px;height:17px}.tick:hover{border-color:#13994F;color:#B7DCC6}.tick[aria-pressed=true]{background:#13994F;border-color:#13994F;color:#fff}.tick:disabled{opacity:.45;cursor:default;border-color:#D5D5DE;color:transparent}
+.sentc{display:flex;align-items:center;gap:9px;white-space:nowrap;font-weight:700}.sentc.no{color:var(--mute);font-weight:600}
 .rgrid{margin:0 0 10px;gap:28px}.rgrid .tscroll{max-height:max(300px,calc(100vh - 400px))}tr.tot td{font-weight:800;border-top:1.5px solid var(--line)}
 @media(max-width:760px){.rgrid{grid-template-columns:1fr}.ppane{padding:14px 14px 6px}#p-tiles{gap:8px}#p-tiles .kpi{min-height:0;padding:11px 12px}#p-tiles .kpi b{font-size:19px}#p-tiles .kpi small{font-size:10px;letter-spacing:.04em}.ptabs{margin-top:14px}.ppane .tools .in{width:100%}#p-giver,#p-giver .dd,#p-giver .dd-b{width:100%}.ppane .tscroll.pfill{max-height:70vh}}
 .btn.warn{background:var(--red);color:#fff;box-shadow:none}
@@ -457,11 +459,12 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
         <div class="pager"><span class="sub" id="p-count"></span><span class="sp"></span><button class="btn ghost sm" id="p-prev" type="button">Previous</button><button class="btn ghost sm" id="p-next" type="button">Next</button></div>
       </div>
       <div class="card ppane" id="pp-b" hidden>
-        <div class="tscroll tall pfill"><table style="min-width:820px" class="vt"><thead><tr><th>Given out by</th><th class="num">5 kg</th><th class="num">2 kg</th><th>Redeemed</th><th>Created</th><th></th></tr></thead><tbody id="p-batches"></tbody></table></div>
+        <p class="sub" style="margin-bottom:14px">Tick a giver once you have sent their vouchers. <b id="b-sum"></b></p>
+        <div class="tscroll tall pfill"><table style="min-width:920px" class="vt"><thead><tr><th>Given out by</th><th>Sent</th><th class="num">5 kg</th><th class="num">2 kg</th><th>Redeemed</th><th>Created</th><th></th></tr></thead><tbody id="p-batches"></tbody></table></div>
       </div>
       <div class="card ppane" id="pp-k" hidden>
         <div class="tools"><span>One link for all shops: <b id="k-link"></b></span><button class="btn ghost sm" id="k-copy" type="button">Copy link</button><span class="sp"></span><span class="sub" id="k-sum"></span><button class="btn sm" id="k-all" type="button">Set PINs for all shops</button></div>
-        <p class="sub" style="margin-top:12px">The PIN tells us the shop. A PIN shows only once, when you set it.</p>
+        <p class="sub" style="margin-top:12px">The PIN tells us the shop. A PIN shows only once, when you set it. Tick a shop once you have given it its PIN.</p>
         <div class="kgrid" id="k-rows"></div>
       </div>
       <div class="card ppane" id="pp-r" hidden>
@@ -910,9 +913,13 @@ function renderPartner(){var live=PV.vouchers.filter(function(v){return !v.voide
 var PTAB="v",PGIV="",PPAGE=0,PSIZE=50;
 function ptab(t){PTAB=t;[].forEach.call(document.querySelectorAll("#p-tabs .ptab"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});["v","b","k","r"].forEach(function(x){$("pp-"+x).hidden=x!==t})}
 [].forEach.call(document.querySelectorAll("#p-tabs .ptab"),function(b){b.onclick=function(){ptab(b.dataset.t)}});
-function renderBatches(){var B=$("p-batches");B.innerHTML="";
-  if(!PV.batches.length){var t0=el("tr"),d0=el("td","empty","No batches yet. Press Create vouchers to make the first one.");d0.colSpan=6;t0.appendChild(d0);B.appendChild(t0);return}
+function tick(on,label){var b=el("button","tick");b.type="button";b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",label);b.title=label;b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';return b}
+function dshort(iso){var d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("en-GB",{timeZone:"Africa/Kampala",day:"numeric",month:"short"})}
+function renderBatches(){var B=$("p-batches");B.innerHTML="";$("b-sum").textContent=PV.batches.length?PV.batches.filter(function(b){return b.sent_at}).length+" of "+PV.batches.length+" sent.":"";
+  if(!PV.batches.length){var t0=el("tr"),d0=el("td","empty","No batches yet. Press Create vouchers to make the first one.");d0.colSpan=7;t0.appendChild(d0);B.appendChild(t0);return}
   PV.batches.forEach(function(b){var tr=el("tr"),n=b.n5+b.n2,r=b.r5+b.r2,td=el("td");td.appendChild(el("div","shop-n",b.issuer));if(b.note)td.appendChild(el("span","mu",b.note));tr.appendChild(td);
+    var sd=el("td"),sc=el("div","sentc"+(b.sent_at?"":" no")),tk=tick(!!b.sent_at,(b.sent_at?"Sent to ":"Mark as sent to ")+b.issuer);sc.appendChild(tk);sc.appendChild(document.createTextNode(b.sent_at?"Sent "+dshort(b.sent_at):"Not sent"));sd.appendChild(sc);tr.appendChild(sd);
+    tk.onclick=function(){var on=!b.sent_at;tk.disabled=true;rpc("feast_admin_partner_set_sent",{p_batch:b.id,p_on:on}).then(function(){b.sent_at=on?new Date().toISOString():null;renderBatches();toast(on?b.issuer+" marked as sent":b.issuer+" marked as not sent")}).catch(function(e){tk.disabled=false;toast(e.message,true)})};
     tr.appendChild(el("td","num",num(b.n5)));tr.appendChild(el("td","num",num(b.n2)));
     var rd=el("td","nw"),bar=el("span","pbar"),fill=el("i");fill.style.width=(n?Math.round(r/n*100):0)+"%";bar.appendChild(fill);rd.appendChild(bar);rd.appendChild(document.createTextNode(num(r)+" of "+num(n)));if(b.voided)rd.appendChild(el("span","mu",b.voided+" cancelled"));tr.appendChild(rd);
     var c=el("td","nw",vwhen(b.created_at));if(b.created_by)c.appendChild(el("span","mu","by "+b.created_by));tr.appendChild(c);
@@ -974,9 +981,11 @@ var RLINK=SITE+"/redeem",LOCKED=[];
 $("k-link").textContent=RLINK.replace(/^https?:\/\//,"");
 $("k-copy").onclick=function(){copy(RLINK,"Redeem link copied")};
 function renderKeys(){var R=$("k-rows");R.innerHTML="";var act=PKEYS.filter(function(k){return k.active}),ready=act.filter(function(k){return k.has_pin}).length;
-  $("k-sum").textContent=ready+" of "+act.length+" live shops have a PIN";$("pt-k").textContent=ready+"/"+act.length;$("k-all").hidden=ready===act.length;
-  PKEYS.forEach(function(k){var r=el("div","krow"+(k.active?"":" is-off")+(k.has_pin?" has-pin":"")),t=el("div");t.appendChild(el("div","shop-n",shopLabel(k.name)));
-    var sb=el("span","sub");sb.appendChild(el("i","dot"));sb.appendChild(document.createTextNode((!k.active?"Switched off":k.has_pin?"PIN set":"No PIN yet")+(k.redeemed?" · "+k.redeemed+" redeemed":"")));t.appendChild(sb);r.appendChild(t);
+  $("k-sum").textContent=ready+" of "+act.length+" live shops have a PIN · "+act.filter(function(k){return k.has_pin&&k.given_at}).length+" given";$("pt-k").textContent=ready+"/"+act.length;$("k-all").hidden=ready===act.length;
+  PKEYS.forEach(function(k){var r=el("div","krow"+(k.active?"":" is-off")+(k.has_pin?" has-pin":"")),l=el("div","kl"),t=el("div"),given=k.has_pin&&k.given_at;t.appendChild(el("div","shop-n",shopLabel(k.name)));
+    var tk=tick(!!given,!k.has_pin?"Set a PIN first":(given?"PIN given to ":"Mark PIN as given to ")+shopLabel(k.name));tk.disabled=!k.has_pin;l.appendChild(tk);
+    tk.onclick=function(){var on=!given;tk.disabled=true;rpc("feast_admin_shop_set_given",{p_shop:k.id,p_on:on}).then(function(){k.given_at=on?new Date().toISOString():null;renderKeys();toast(on?"PIN marked as given to "+shopLabel(k.name):shopLabel(k.name)+" marked as not given")}).catch(function(e){tk.disabled=false;toast(e.message,true)})};
+    var sb=el("span","sub");sb.appendChild(el("i","dot"));sb.appendChild(document.createTextNode((!k.active?"Switched off":given?"Given "+dshort(k.given_at):k.has_pin?"PIN set, not given":"No PIN yet")+(k.redeemed?" · "+k.redeemed+" redeemed":"")));t.appendChild(sb);l.appendChild(t);r.appendChild(l);
     var pb=el("button",k.has_pin?"btn ghost sm":"btn sm",k.has_pin?"New PIN":"Set PIN");pb.type="button";pb.onclick=function(){openPin(k)};r.appendChild(pb);R.appendChild(r)});
   renderLocked()}
 function renderLocked(){var W=$("k-locked"),B=$("k-lrows");B.innerHTML="";W.hidden=!LOCKED.length;$("k-lh").textContent=LOCKED.length===1?"1 phone is locked":LOCKED.length+" phones are locked";
@@ -1163,9 +1172,11 @@ function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala",
     else if(fn==="feast_admin_partner_create"){P.mk(a.p_issuer,a.p_qty5,a.p_qty2,a.p_note);r={}}
     else if(fn==="feast_admin_partner_set_print"){P.v.forEach(function(v){if(v.code===a.p_code)v.print_to=a.p_print||null});r={}}
     else if(fn==="feast_admin_partner_set_to"){P.v.forEach(function(v){if(v.code===a.p_code)v.issued_to=a.p_to||null});r={}}
+    else if(fn==="feast_admin_partner_set_sent"){P.b.forEach(function(b){if(b.id===a.p_batch)b.sent_at=a.p_on?new Date().toISOString():null});r={ok:true}}
+    else if(fn==="feast_admin_shop_set_given"){if(!(P.k[a.p_shop]||{}).pin)return Promise.reject(new Error("Set a PIN for this shop first"));P.k[a.p_shop].given=a.p_on?new Date().toISOString():null;r={ok:true}}
     else if(fn==="feast_admin_partner_void"){P.v.forEach(function(v){if(v.code===a.p_code)v.voided_at=new Date().toISOString()});r={}}
-    else if(fn==="feast_admin_shop_keys"){feast_s();r=demo.s.map(function(s){var k=P.k[s.id]||{};return {id:s.id,name:s.name,active:s.active,has_pin:!!k.pin,updated_by:k.pin?"Charles":null,updated_at:k.pin?"2026-12-17T09:00:00Z":null,redeemed:P.v.filter(function(v){return v.shop===s.name}).length}})}
-    else if(fn==="feast_admin_shop_set_pin"){if(Object.keys(P.k).some(function(id){return id!==a.p_shop&&P.k[id].pin===a.p_pin}))return Promise.reject(new Error("Another shop already uses that PIN. Choose a different one."));(P.k[a.p_shop]||(P.k[a.p_shop]={})).pin=a.p_pin;r={ok:true}}}
+    else if(fn==="feast_admin_shop_keys"){feast_s();r=demo.s.map(function(s){var k=P.k[s.id]||{};return {id:s.id,name:s.name,active:s.active,has_pin:!!k.pin,given_at:k.given||null,updated_by:k.pin?"Charles":null,updated_at:k.pin?"2026-12-17T09:00:00Z":null,redeemed:P.v.filter(function(v){return v.shop===s.name}).length}})}
+    else if(fn==="feast_admin_shop_set_pin"){if(Object.keys(P.k).some(function(id){return id!==a.p_shop&&P.k[id].pin===a.p_pin}))return Promise.reject(new Error("Another shop already uses that PIN. Choose a different one."));(P.k[a.p_shop]||(P.k[a.p_shop]={})).pin=a.p_pin;P.k[a.p_shop].given=null;r={ok:true}}}
   else if(fn==="feast_admin_locked"){r=(demoP().locked||[]).slice()}
   else if(fn==="feast_admin_unlock"){var P2=demoP();P2.locked=(P2.locked||[]).filter(function(l){return l.device!==a.p_device});r={ok:true}}
   else r=true;return Promise.resolve(r)}
