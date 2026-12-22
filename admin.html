@@ -1218,7 +1218,7 @@ function renderPartner(){var live=PV.vouchers.filter(function(v){return !v.voide
   renderBatches();renderPV();renderKeys();renderWait()}
 /* Tabs: one list on screen at a time, each scrolling inside its own card */
 var PTAB="v",PGIV="",PPAGE=0,PSIZE=50;
-function ptab(t,quiet){PTAB=t;if(!quiet&&CUR==="partner")setUrl(href("partner",PSLUG[t]),true);[].forEach.call(document.querySelectorAll("#p-tabs .ptab"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});["v","b","k","f"].forEach(function(x){$("pp-"+x).hidden=x!==t})}
+function ptab(t,quiet){PTAB=t;if(!quiet&&CUR==="partner")setUrl(href("partner",PSLUG[t]),true);[].forEach.call(document.querySelectorAll("#p-tabs .ptab"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});["v","b","k","f"].forEach(function(x){$("pp-"+x).hidden=x!==t});var tb=$("p-tabs"),on=tb.querySelector("[aria-selected=true]");if(on)tb.scrollLeft=on.offsetLeft-tb.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}
 [].forEach.call(document.querySelectorAll("#p-tabs .ptab"),function(b){b.onclick=function(){if(b.dataset.t==="r")return go("recon");ptab(b.dataset.t)}});
 function tick(on,label){var b=el("button","tick");b.type="button";b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",label);b.title=label;b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';return b}
 function dshort(iso){var d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("en-GB",{timeZone:"Africa/Kampala",day:"numeric",month:"short"})}
