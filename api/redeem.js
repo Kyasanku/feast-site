@@ -3,7 +3,7 @@
 const sb = require("./_sb");
 const ACT = {
   open: ["feast_shop_open", (b) => ({ p_pin: b.pin, p_ip: b.ip, p_dev: b.dev })],
-  check: ["feast_shop_check", (b) => ({ p_pin: b.pin, p_ip: b.ip, p_dev: b.dev, p_code: b.code })],
+  check: ["feast_shop_check", (b) => ({ p_pin: b.pin, p_ip: b.ip, p_dev: b.dev, p_code: b.code, p_name: b.name })],
   redeem: ["feast_shop_redeem", (b) => ({ p_pin: b.pin, p_ip: b.ip, p_dev: b.dev, p_code: b.code, p_name: b.name })],
 };
 const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");

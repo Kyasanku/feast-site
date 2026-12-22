@@ -176,7 +176,7 @@ function done(d){var R=$("res");R.innerHTML="";var c=card("ok","Redeemed");c.app
   var nx=el("button","btn","Next voucher");nx.type="button";nx.onclick=function(){R.innerHTML="";$("code").value="";LASTAUTO="";$("code").focus();window.scrollTo(0,0)};c.appendChild(nx);R.appendChild(c);$("code").value="";LASTAUTO="";nx.focus()}
 var CHECKING=false;
 function check(code){if(CHECKING)return;CHECKING=true;var R=$("res");R.innerHTML="";var w=el("div","res r-none wait");w.appendChild(el("span","spin dark"));w.appendChild(el("p","do","Checking…"));R.appendChild(w);
-  return api("check",{pin:PIN,code:code}).then(function(d){CHECKING=false;show(d)}).catch(function(e){CHECKING=false;R.innerHTML="";if(e.locked)return;if(LOCKERR.test(e.message))return toLock(e.message);show(null,e.message,code)})}
+  return api("check",{pin:PIN,code:code,name:NAME}).then(function(d){CHECKING=false;show(d)}).catch(function(e){CHECKING=false;R.innerHTML="";if(e.locked)return;if(LOCKERR.test(e.message))return toLock(e.message);show(null,e.message,code)})}
 $("f-chk").addEventListener("submit",function(e){e.preventDefault();if(CHECKING)return;var code=normCode($("code").value);$("code").value=code;
   if(!code){$("code").focus();return}
   if(!CODE_OK.test(code)){show({found:false});return}

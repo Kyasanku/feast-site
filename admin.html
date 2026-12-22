@@ -255,6 +255,9 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
 .ob td{vertical-align:top}.ob .acts{display:flex;gap:6px;flex-wrap:wrap}
 .pb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}.pb:last-child{border-bottom:0}.pb-t{min-width:0;flex:1 1 220px}.pb-t b{display:block;font-weight:800}.pb-t .sub{display:block}.pb-a{display:flex;gap:8px;flex-wrap:wrap}
 .lk-h{font-size:14px;font-weight:800;color:var(--red-d)}
+#f-wait{background:#FFF7DB;border:1px solid #EFDC93;border-radius:16px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}#f-wait[hidden]{display:none}#f-wait b{font-weight:800}#f-wait .sp{flex:1}
+.fw-st{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800;background:#FFF1C2;color:#7A5B00;white-space:nowrap}.fw-st.ok{background:#E3F5EA;color:#0A7A3C}
+#rx-c-wait{grid-area:wait}#rx-body.rx-openv.rx-hasw{grid-template-areas:"wait wait" "giver list"}@media(max-width:1180px){#rx-body.rx-openv.rx-hasw{grid-template-areas:"wait" "giver" "list"}}
 #k-locked{background:#FDECEF;border:1px solid #F3C9D1;border-radius:16px;padding:14px 16px;margin-bottom:14px}
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px}.lrow b{display:block;font-weight:800}.lrow .sub{display:block}
 .ptabs{display:flex;gap:2px;border-bottom:1.5px solid var(--line);margin:18px 0 14px;overflow-x:auto;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}
@@ -482,11 +485,13 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
       <div class="head"><div><h1>Partner vouchers</h1><p class="sub">Gifts from Biyinzika Poultry Uganda Limited. Valid until 31 January 2027.</p></div>
         <div class="head-r"><button class="btn ghost sm" id="p-refresh" type="button">Refresh</button><button class="btn sm adm" id="p-new" type="button">Create vouchers</button></div></div>
       <div id="k-locked" hidden><h3 class="lk-h" id="k-lh">Locked phones</h3><div id="k-lrows"></div></div>
+      <div id="f-wait" hidden><span><b id="f-wh"></b> <span class="sub" id="f-ws"></span></span><span class="sp"></span><button class="btn sm" id="f-go" type="button">Follow up</button></div>
       <div class="kpis" id="p-tiles"></div>
       <div class="ptabs" id="p-tabs" role="tablist">
         <button class="ptab" role="tab" data-t="v" aria-selected="true" type="button">Vouchers<i id="pt-v"></i></button>
         <button class="ptab" role="tab" data-t="b" aria-selected="false" type="button">Batches<i id="pt-b"></i></button>
         <button class="ptab" role="tab" data-t="k" aria-selected="false" type="button">Shop PINs<i id="pt-k"></i></button>
+        <button class="ptab" role="tab" data-t="f" aria-selected="false" type="button">Follow up<i id="pt-f"></i></button>
         <button class="ptab" role="tab" data-t="r" aria-selected="false" type="button">Reconciliation</button>
       </div>
       <div class="card ppane" id="pp-v">
@@ -500,6 +505,10 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
       <div class="card ppane" id="pp-b" hidden>
         <p class="sub" style="margin-bottom:14px">Tick a giver once you have sent their vouchers. <b id="b-sum"></b></p>
         <div class="tscroll tall pfill"><table style="min-width:920px" class="vt"><thead><tr><th>Given out by</th><th>Sent</th><th class="num">5 kg</th><th class="num">2 kg</th><th>Redeemed</th><th>Created</th><th></th></tr></thead><tbody id="p-batches"></tbody></table></div>
+      </div>
+      <div class="card ppane" id="pp-f" hidden>
+        <p class="sub" style="margin-bottom:14px">Valid vouchers a shop checked but did not redeem. First call the shop and ask if they handed over the chicken. If they did, tap <b>Redeem</b>. If they did not, reach the person through the giver once they can redeem, then tick it.</p>
+        <div class="tscroll tall pfill"><table style="min-width:900px" class="vt"><thead><tr><th>Followed up</th><th>Voucher</th><th>Given out by</th><th>For</th><th>Checked at</th><th>When</th><th></th></tr></thead><tbody id="f-rows"></tbody></table></div>
       </div>
       <div class="card ppane" id="pp-k" hidden>
         <div class="tools"><span>One link for all shops: <b id="k-link"></b></span><button class="btn ghost sm" id="k-copy" type="button">Copy link</button><span class="sp"></span><span class="sub" id="k-sum"></span><button class="btn sm" id="k-all" type="button">Set PINs for all shops</button></div>
@@ -522,6 +531,8 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
         </div>
         <div class="card ppane" id="rx-c-day"><div class="rx-h"><h2>By day</h2><span class="sub">Tap a day to filter by it.</span></div>
           <div class="tscroll"><table id="rx-t-day" class="vt"><thead><tr><th data-k="day" data-n="1"><button class="sortb" type="button">Day</button></th><th class="num" data-k="n" data-n="1"><button class="sortb" type="button">Vouchers</button></th><th class="num" data-k="kg" data-n="1"><button class="sortb" type="button">Kg</button></th><th></th></tr></thead><tbody id="rx-day"></tbody></table></div></div>
+        <div class="card ppane" id="rx-c-wait" hidden><div class="rx-h"><h2>Checked at a shop, not redeemed<i id="rx-wait-n"></i></h2><span class="sub">Valid vouchers that left without their chicken.</span></div>
+          <div class="tscroll"><table class="vt" style="min-width:700px"><thead><tr><th>When</th><th>Shop</th><th>Voucher no.</th><th>Gift</th><th>Given out by</th><th>Given to</th><th>Follow up</th></tr></thead><tbody id="rx-wait"></tbody></table></div></div>
         <div class="card ppane" id="rx-c-giver"><div class="rx-h"><h2>By giver</h2><span class="sub">Issued and left are all time.</span></div>
           <div class="tscroll"><table id="rx-t-giver" class="vt"><thead><tr><th data-k="issuer"><button class="sortb" type="button">Given out by</button></th><th class="num" data-k="n" data-n="1"><button class="sortb" type="button">Issued</button></th><th class="num" data-k="r" data-n="1"><button class="sortb" type="button">Redeemed</button></th><th class="num" data-k="left" data-n="1"><button class="sortb" type="button">Left</button></th><th class="num" data-k="pct" data-n="1"><button class="sortb" type="button">Rate</button></th></tr></thead><tbody id="rx-giver"></tbody></table></div></div>
         <div class="card ppane" id="rx-list-card">
@@ -967,7 +978,7 @@ $("f-chk").addEventListener("submit",function(e){e.preventDefault();if($("c-go")
 /* ---------- Partner vouchers ---------- */
 var PV={batches:[],vouchers:[]},PST="all",PKEYS=[],SITE=DEMO?"https://feast.pearlchicken.com":location.origin;
 var CO="Biyinzika Poultry Uganda Limited";
-function loadPartner(){return Promise.all([rpc("feast_admin_partner_list").then(function(r){PV=r||{batches:[],vouchers:[]}}),rpc("feast_admin_shop_keys").then(function(r){PKEYS=r||[]}),loadLocked()]).then(renderPartner).catch(function(e){toast(e.message,true)})}
+function loadPartner(){return Promise.all([rpc("feast_admin_partner_list").then(function(r){PV=r||{batches:[],vouchers:[]}}),rpc("feast_admin_shop_keys").then(function(r){PKEYS=r||[]}),rpc("feast_admin_partner_waiting").then(function(r){PWAIT=r||[]}).catch(function(){PWAIT=[]}),loadLocked()]).then(renderPartner).catch(function(e){toast(e.message,true)})}
 $("p-refresh").onclick=loadPartner;
 function pstat(v){return v.voided_at?"void":v.redeemed_at?"used":"valid"}
 function tile(T,label,big,small){var d=el("div","kpi");d.appendChild(el("small","",label));d.appendChild(el("b","",big));d.appendChild(el("span","",small));T.appendChild(d)}
@@ -977,10 +988,10 @@ function renderPartner(){var live=PV.vouchers.filter(function(v){return !v.voide
   tile(T,"Still valid",num(live.length-used.length),"until 31 Jan 2027");
   $("pt-v").textContent=num(live.length);$("pt-b").textContent=num(PV.batches.length);
   giverDD();
-  renderBatches();renderPV();renderKeys()}
+  renderBatches();renderPV();renderKeys();renderWait()}
 /* Tabs: one list on screen at a time, each scrolling inside its own card */
 var PTAB="v",PGIV="",PPAGE=0,PSIZE=50;
-function ptab(t){PTAB=t;[].forEach.call(document.querySelectorAll("#p-tabs .ptab"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});["v","b","k"].forEach(function(x){$("pp-"+x).hidden=x!==t})}
+function ptab(t){PTAB=t;[].forEach.call(document.querySelectorAll("#p-tabs .ptab"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});["v","b","k","f"].forEach(function(x){$("pp-"+x).hidden=x!==t})}
 [].forEach.call(document.querySelectorAll("#p-tabs .ptab"),function(b){b.onclick=function(){if(b.dataset.t==="r")return go("recon");ptab(b.dataset.t)}});
 function tick(on,label){var b=el("button","tick");b.type="button";b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",label);b.title=label;b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';return b}
 function dshort(iso){var d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("en-GB",{timeZone:"Africa/Kampala",day:"numeric",month:"short"})}
@@ -1046,7 +1057,7 @@ function dlabel(day){return new Date(day+"T12:00:00+03:00").toLocaleDateString("
 function rxToday(){return kday(new Date().toISOString())}
 function rxShopL(k){return k==="Head office"?k:shopLabel(k)}
 function rxVno(v){return v.kg+"K-"+("00"+v.serial).slice(-3)}
-function loadRecon(){$("v-recon").classList.add("loading");return rpc("feast_admin_recon").then(function(r){RC=r||{};RC.redeemed=RC.redeemed||[];RC.open=RC.open||[];RC.givers=RC.givers||[];RC.shops=RC.shops||[];
+function loadRecon(){$("v-recon").classList.add("loading");return rpc("feast_admin_recon").then(function(r){RC=r||{};RC.redeemed=RC.redeemed||[];RC.open=RC.open||[];RC.waiting=RC.waiting||[];RC.givers=RC.givers||[];RC.shops=RC.shops||[];
   RC.redeemed.forEach(function(v){v.day=kday(v.redeemed_at);v.at=+new Date(v.redeemed_at);v.vno=rxVno(v)});RC.open.forEach(function(v){v.vno=rxVno(v)});
   $("v-recon").classList.remove("loading");$("rx-upd").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+".";rxControls();renderRecon()}).catch(function(e){$("v-recon").classList.remove("loading");toast(e.message,true)})}
 $("rx-refresh").onclick=loadRecon;
@@ -1156,6 +1167,9 @@ function renderRecon(){var open=RCF.status==="open",F=rxBase().filter(rxMatch),k
     rxSorted(days,RCS.day).forEach(function(d){var on=RCF.from===d.day&&RCF.to===d.day,tr=el("tr","rx-pick"+(on?" rx-on":"")),dc=el("td","shop-n",dlabel(d.day));dc.style.whiteSpace="nowrap";tr.appendChild(dc);tr.appendChild(el("td","num",num(d.n)));tr.appendChild(el("td","num",num(d.kg)));var bt=el("td");bt.appendChild(rxBar(mx?d.kg/mx*100:0));tr.appendChild(bt);
       rxPick(tr,on,function(){if(on)RCF.from=RCF.to="";else RCF.from=RCF.to=d.day;rxChanged(true)});D.appendChild(tr)});
     if(!days.length)rxEmpty(D,4,RC.redeemed.length?"Nothing redeemed matches.":"Nothing redeemed yet.")}
+  /* turned away: valid vouchers checked at a shop and still not redeemed */
+  var WL=open?(RC.waiting||[]).filter(gOk):[],WB=$("rx-wait");WB.innerHTML="";$("rx-c-wait").hidden=!WL.length;$("rx-body").classList.toggle("rx-hasw",WL.length>0);$("rx-wait-n").textContent=WL.length||"";
+  WL.forEach(function(w){var tr=el("tr");tr.appendChild(el("td","nw",vwhen(w.last_at)));var sc=el("td");sc.appendChild(el("div","shop-n",rxShopL(w.shop)));if(w.staff)sc.appendChild(el("span","mu","by "+w.staff));tr.appendChild(sc);tr.appendChild(el("td","nw",rxVno(w)));tr.appendChild(el("td","nw",w.kg+" kg"));tr.appendChild(el("td","",w.issuer));tr.appendChild(el("td","",w.given_to||"–"));var st=el("td");st.appendChild(el("span","fw-st"+(w.followed?" ok":""),w.followed?"Followed up":"To follow up"));tr.appendChild(st);WB.appendChild(tr)});
   /* by giver */
   var G=$("rx-giver");G.innerHTML="";
   rxSorted(gs,RCS.giver).forEach(function(g){var on=!!RCF.givers[g.issuer],tr=el("tr","rx-pick"+(on?" rx-on":""));tr.appendChild(el("td","shop-n",g.issuer));[g.n,g.r,g.left].forEach(function(x){tr.appendChild(el("td","num",num(x)))});tr.appendChild(el("td","num",g.pct+"%"));
@@ -1193,7 +1207,24 @@ function renderLocked(){var W=$("k-locked"),B=$("k-lrows");B.innerHTML="";W.hidd
   LOCKED.forEach(function(l){var r=el("div","lrow"),t=el("div");t.appendChild(el("b","","Phone code "+l.phone_code));
     t.appendChild(el("span","sub","Locked "+vwhen(l.last_at)+(l.last_shop?" · last used at "+shopLabel(l.last_shop):"")));r.appendChild(t);
     var ub=el("button","btn sm","Unlock");ub.type="button";ub.onclick=function(){ub.disabled=true;rpc("feast_admin_unlock",{p_device:l.device}).then(function(){toast("Phone "+l.phone_code+" unlocked. They can type the PIN again.");loadLocked()}).catch(function(e){ub.disabled=false;toast(e.message,true)})};r.appendChild(ub);B.appendChild(r)})}
-function loadLocked(){return rpc("feast_admin_locked").then(function(r){LOCKED=r||[];renderLocked();var bd=$("p-badge");if(bd){bd.textContent=LOCKED.length;bd.hidden=!LOCKED.length}}).catch(function(){})}
+function pBadge(){var bd=$("p-badge"),n=LOCKED.length+PWAIT.filter(function(w){return w.open}).length;if(bd){bd.textContent=n;bd.hidden=!n}}
+function loadLocked(){return rpc("feast_admin_locked").then(function(r){LOCKED=r||[];renderLocked();pBadge()}).catch(function(){})}
+/* valid vouchers that were checked at a shop and left without being redeemed */
+var PWAIT=[];
+function renderWait(){var B=$("f-rows"),open=PWAIT.filter(function(w){return w.open}),W=$("f-wait");B.innerHTML="";$("pt-f").textContent=open.length||"";pBadge();
+  W.hidden=!open.length;if(open.length){$("f-wh").textContent=open.length===1?"1 valid voucher was checked but not redeemed.":open.length+" valid vouchers were checked but not redeemed.";var sh={};open.forEach(function(w){sh[shopLabel(w.last_shop)]=1});$("f-ws").textContent="Last checked at "+Object.keys(sh).slice(0,3).join(", ")+(Object.keys(sh).length>3?" and more":"")+"."}
+  if(!PWAIT.length){var t0=el("tr"),d0=el("td","empty","Nobody is waiting. Every valid voucher that was checked has been redeemed.");d0.colSpan=7;t0.appendChild(d0);B.appendChild(t0);return}
+  PWAIT.forEach(function(w){var tr=el("tr"),c0=el("td"),sc=el("div","sentc"+(w.open?" no":"")),who=w.print_to||w.issued_to,tk=tick(!w.open,(w.open?"Mark as followed up: ":"Followed up: ")+w.kg+"K-"+("00"+w.serial).slice(-3));
+    sc.appendChild(tk);sc.appendChild(document.createTextNode(w.open?"Not yet":"Done "+dshort(w.followed_at)));c0.appendChild(sc);tr.appendChild(c0);
+    tk.onclick=function(){var on=w.open;tk.disabled=true;rpc("feast_admin_partner_set_followed",{p_code:w.code,p_on:on}).then(function(){return rpc("feast_admin_partner_waiting")}).then(function(r){PWAIT=r||[];renderWait();toast(on?"Marked as followed up":"Marked as not followed up")}).catch(function(e){tk.disabled=false;toast(e.message,true)})};
+    var c1=el("td");c1.appendChild(el("div","shop-n",w.kg+" kg · "+w.kg+"K-"+("00"+w.serial).slice(-3)));c1.appendChild(el("span","cd",w.code));tr.appendChild(c1);
+    tr.appendChild(el("td","",w.issuer));tr.appendChild(el("td","",who||"–"));
+    var c4=el("td");c4.appendChild(el("div","shop-n",shopLabel(w.last_shop)));c4.appendChild(el("span","mu",(w.last_name?"by "+w.last_name:"")+(w.shops>1?(w.last_name?" · ":"")+"and "+(w.shops-1)+" other shop"+(w.shops>2?"s":""):"")));if(w.last_phone){var ph=el("a","link",w.last_phone);ph.href="tel:"+String(w.last_phone).replace(/[^+0-9]/g,"");ph.style.cssText="display:block;font-size:13px;margin-top:2px";c4.appendChild(ph)}tr.appendChild(c4);
+    var c5=el("td","nw");c5.appendChild(document.createTextNode(vwhen(w.last_at)));if(w.checks>1)c5.appendChild(el("span","mu","Checked "+w.checks+" times"));tr.appendChild(c5);
+    var c6=el("td","num nw"),pv=PV.vouchers.filter(function(v){return v.code===w.code})[0],rb=el("button","btn sm","Redeem");rb.type="button";rb.style.marginRight="6px";rb.title="The shop handed over the chicken but did not redeem";
+    rb.onclick=function(){if(rb.dataset.c!=="1"){rb.dataset.c="1";rb.textContent="Shop gave it out?";setTimeout(function(){if(rb.isConnected){rb.dataset.c="";rb.textContent="Redeem"}},5000);return}
+      rb.disabled=true;rpc("feast_admin_redeem_voucher",{p_code:w.code,p_shop:w.last_shop_id||""}).then(function(){toast(w.kg+"K-"+("00"+w.serial).slice(-3)+" redeemed as given out at "+shopLabel(w.last_shop));loadPartner()}).catch(function(e){rb.disabled=false;rb.dataset.c="";rb.textContent="Redeem";toast(e.message,true)})};c6.appendChild(rb);if(pv){var vb=el("button","btn ghost sm","View");vb.type="button";vb.onclick=function(){viewPV(pv)};c6.appendChild(vb)}tr.appendChild(c6);B.appendChild(tr)})}
+$("f-go").onclick=function(){ptab("f");$("p-tabs").scrollIntoView({block:"start",behavior:"smooth"})};
 function copy(t,ok){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(ok)}).catch(function(){prompt("Copy this",t)})}
 function randPin(){var a=new Uint32Array(1),p;do{crypto.getRandomValues(a);p=("000"+(a[0]%10000)).slice(-4)}while(/^(\d)\1{3}$/.test(p)||"0123456789".indexOf(p)>-1||"9876543210".indexOf(p)>-1||/^(19|20)\d\d$/.test(p));return p}
 function shopMsg(k,pin){return "Pearl Chicken partner vouchers: "+shopLabel(k.name)+"\n\nRedeem here: "+RLINK+"\nShop PIN: "+pin+"\n\nKeep the PIN private. 4 wrong PINs lock the phone. To unlock, call 0764 727 337."}
@@ -1376,9 +1407,11 @@ function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala",
   else if(fn==="feast_admin_team"){if(!demo.t)demo.t=[{email:"you@biyinzika.co.ug",name:"Charles",role:"admin",signed_up:true},{email:"najib@biyinzika.co.ug",name:"Najib",role:"overview",signed_up:true},{email:"colleague@biyinzika.co.ug",name:null,role:"recon",signed_up:false}];r=demo.t.map(function(x){return Object.assign({},x)})}
   else if(fn==="feast_admin_add"){feast_t();demo.t=demo.t.filter(function(x){return x.email!==a.p_email});demo.t.push({email:a.p_email,name:null,role:a.p_role||"admin",signed_up:false});r=true}
   else if(fn==="feast_admin_set_access"){feast_t();demo.t=demo.t.filter(function(x){return x.email!==a.p_email});r=true}
+  else if(fn==="feast_admin_partner_waiting"){var PW=demoP();if(!demo.w){var un=PW.v.filter(function(v){return !v.redeemed_at&&!v.voided_at&&v.kg===5}).slice(0,2);demo.w=un.map(function(v,i){return {code:v.code,kg:v.kg,serial:v.serial,issuer:v.issuer||"CFO",print_to:v.print_to||null,issued_to:v.issued_to||null,last_at:new Date(Date.now()-(i+1)*5400000).toISOString(),checks:i+1,shops:1,last_shop:i?"Ntinda":"Kisasi",last_shop_id:i?"ntinda":"kisasi",last_phone:i?"0700 111 222":"0700 333 444",last_name:i?"Brian":"Sarah",followed_at:null,followed_by:null,open:true}})}r=demo.w.filter(function(w){return !PW.v.some(function(v){return v.code===w.code&&v.redeemed_at})})}
+  else if(fn==="feast_admin_partner_set_followed"){(demo.w||[]).forEach(function(w){if(w.code===a.p_code){w.followed_at=a.p_on?new Date().toISOString():null;w.open=!a.p_on}});r={ok:true}}
   else if(fn==="feast_admin_set_role"){feast_t();demo.t.forEach(function(x){if(x.email===a.p_email)x.role=a.p_role});r=true}
   else if(fn==="feast_admin_recon"){var PR=demoP(),bi={};PR.b.forEach(function(b){bi[b.id]=b.issuer});var gm={};PR.v.forEach(function(v){if(v.voided_at)return;var g=gm[v.issuer||bi[v.batch_id]]||(gm[v.issuer||bi[v.batch_id]]={issuer:v.issuer||bi[v.batch_id],n5:0,n2:0,r5:0,r2:0});g["n"+v.kg]++;if(v.redeemed_at)g["r"+v.kg]++});feast_s();
-    r={open:PR.v.filter(function(v){return !v.redeemed_at&&!v.voided_at}).map(function(v){return {kg:v.kg,serial:v.serial,issuer:v.issuer||bi[v.batch_id],given_to:v.print_to||v.issued_to||null}}),redeemed:PR.v.filter(function(v){return v.redeemed_at&&!v.voided_at}).map(function(v){return {code:v.code,kg:v.kg,serial:v.serial,issuer:v.issuer||bi[v.batch_id],given_to:v.print_to||v.issued_to||null,redeemed_at:v.redeemed_at,shop:v.shop||"Head office",redeemed_name:v.redeemed_name,redeemed_via:v.redeemed_via}}),givers:Object.keys(gm).map(function(k){return gm[k]}),shops:demo.s.filter(function(x){return x.active}).map(function(x){return x.name})}}
+    r={waiting:(demo.w||[]).map(function(w){return {kg:w.kg,serial:w.serial,issuer:w.issuer,given_to:w.print_to||w.issued_to,last_at:w.last_at,shop:w.last_shop,staff:w.last_name,followed:!w.open}}),open:PR.v.filter(function(v){return !v.redeemed_at&&!v.voided_at}).map(function(v){return {kg:v.kg,serial:v.serial,issuer:v.issuer||bi[v.batch_id],given_to:v.print_to||v.issued_to||null}}),redeemed:PR.v.filter(function(v){return v.redeemed_at&&!v.voided_at}).map(function(v){return {code:v.code,kg:v.kg,serial:v.serial,issuer:v.issuer||bi[v.batch_id],given_to:v.print_to||v.issued_to||null,redeemed_at:v.redeemed_at,shop:v.shop||"Head office",redeemed_name:v.redeemed_name,redeemed_via:v.redeemed_via}}),givers:Object.keys(gm).map(function(k){return gm[k]}),shops:demo.s.filter(function(x){return x.active}).map(function(x){return x.name})}}
   else if(fn==="feast_admin_set_name"){if(!a||!a.p_name||a.p_name.length<2||a.p_name.length>40)return Promise.reject(new Error("Name must be 2 to 40 characters"));feast_t();demo.t.forEach(function(x){if(x.email===a.p_email)x.name=a.p_name});if(a.p_email===demo.me.email)demo.me.name=a.p_name;r={}}
   else if(fn==="feast_admin_stats"){var days=[];for(var i=0;i<14;i++)days.push({day:"2026-12-"+("0"+(i+1)).slice(-2),visits:40+Math.round(60*Math.abs(Math.sin(i))),actions:12+Math.round(20*Math.abs(Math.cos(i)))});
     r={wholesale:{opened:96,calls:18,whatsapp:27},by_product:[{product:"whole",calls:120,whatsapp:80,directions:50,total:250},{product:"fillet",calls:50,whatsapp:52,directions:22,total:124},{product:"none",calls:42,whatsapp:32,directions:26,total:100}],totals:{visit:1240,call:212,whatsapp:164,directions:98,nearest_shown:610,shop_picked:150,area_picked:90,locate_failed:74,hq_call:22,hq_whatsapp:31},by_shop:names.slice(0,9).map(function(n,i){return {name:n,calls:40-i*4,whatsapp:30-i*3,directions:18-i*2,views:120-i*9,total:88-i*9,whole:50-i*5,fillet:22-i*2}}),by_day:days,by_source:[{source:"tiktok_ad",visits:520,actions:190,wholesale:9},{source:"fb_ad",visits:410,actions:150,wholesale:24},{source:"direct",visits:310,actions:134,wholesale:12}]}}
