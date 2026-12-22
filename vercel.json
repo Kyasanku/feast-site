@@ -10,5 +10,5 @@
   { "source": "/admin", "headers": [ { "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Cache-Control", "value": "private, no-cache" } ] },
   { "source": "/redeem", "headers": [ { "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Referrer-Policy", "value": "no-referrer" }, { "key": "Cache-Control", "value": "no-store" } ] },
   { "source": "/order", "headers": [ { "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Referrer-Policy", "value": "no-referrer" }, { "key": "Cache-Control", "value": "no-store" } ] },
-  { "source": "/(voucher-front|voucher-back|logo|bpul|wa|geist|geist-mono)\\.(jpg|png|woff2)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=604800" } ] }
+  { "source": "/(voucher-front|voucher-back|logo|bpul|wa|geist|geist-mono|qrcode)\\.(jpg|png|woff2|js)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=604800" } ] }
 ] }
