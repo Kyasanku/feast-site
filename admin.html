@@ -1215,7 +1215,7 @@ function renderPartner(){var live=PV.vouchers.filter(function(v){return !v.voide
   tile(T,"Still valid",num(live.length-used.length),"until 31 Jan 2027");
   $("pt-v").textContent=num(live.length);$("pt-b").textContent=num(PV.batches.length);
   giverDD();
-  renderBatches();renderPV();renderKeys();renderWait()}
+  renderBatches();renderPV();renderKeys();renderWait();if(!AT.partner)ptab(PTAB,true)}
 /* Tabs: one list on screen at a time, each scrolling inside its own card */
 var PTAB="v",PGIV="",PPAGE=0,PSIZE=50;
 function ptab(t,quiet){PTAB=t;if(!quiet&&CUR==="partner")setUrl(href("partner",PSLUG[t]),true);[].forEach.call(document.querySelectorAll("#p-tabs .ptab"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});["v","b","k","f"].forEach(function(x){$("pp-"+x).hidden=x!==t});var tb=$("p-tabs"),on=tb.querySelector("[aria-selected=true]");if(on)tb.scrollLeft=on.offsetLeft-tb.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}
