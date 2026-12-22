@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Feast shop finder · Admin</title>
+<title>Pearl Chicken dashboard</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&family=Open+Sans:wght@700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--red:#C8102E;--red-d:#9E0B22;--blue:#003399;--yel:#FFCC00;--ink:#18181C;--mute:#6A6A75;--line:#E7E7EE;--bg:#F4F4F8;--card:#fff;--ok:#0A7A3C;--ok-bg:#E6F6EC;--warn:#7A5B00;--warn-bg:#FFF4D1;--off:#8A8A94}
@@ -18,7 +19,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 a{color:var(--blue);font-weight:700;text-decoration:none}
 [hidden]{display:none!important}
-h1,h2,h3{text-wrap:balance}p,.sub{text-wrap:pretty}
+h1,h2,h3,h2+.sub{text-wrap:balance}p,.sub{text-wrap:pretty}
 :focus-visible{outline:3px solid rgba(0,51,153,.35);outline-offset:2px}
 h1{font-size:24px;font-weight:800;letter-spacing:-.01em}
 h2{font-size:16px;font-weight:800}
@@ -42,14 +43,14 @@ label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bo
 .auth-brand:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(158,11,34,0) 72%,rgba(158,11,34,.92) 100%),linear-gradient(180deg,rgba(30,3,8,.62) 0%,rgba(30,3,8,0) 28%,rgba(120,8,26,0) 46%,rgba(150,10,32,.8) 78%,rgba(158,11,34,.97) 100%)}
 .auth-brand>*{position:relative;z-index:1}
 .auth-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.auth-top>img{height:clamp(128px,21vh,196px);width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.28))}
+.auth-top>img{height:clamp(128px,21vh,196px);width:auto}
 .auth-brand b{display:block;font-size:clamp(50px,min(5.3vw,10.4vh),94px);font-weight:900;line-height:.98;letter-spacing:-.025em}
 .auth-brand b span{display:block}
 .auth-brand b span{color:var(--yel)}
-.auth-brand p{margin-top:16px;font-weight:600;font-size:clamp(15px,2vh,18px);max-width:38ch}
+.auth-brand p{margin-top:16px;font-weight:600;font-size:clamp(15px,2vh,18px);max-width:38ch;text-wrap:balance}
 .auth-form{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px;background:linear-gradient(180deg,#A30C24 0%,var(--red-d) 45%,#7C0A1D 100%)}
 .auth-box{width:100%;max-width:440px;background:#fff;border-radius:28px;padding:clamp(28px,4.4vh,44px) clamp(26px,2.6vw,40px);box-shadow:0 30px 70px rgba(40,0,8,.45)}
-.auth-logo{display:none;height:110px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.28))}
+.auth-logo{display:none;height:110px;width:auto}
 .auth-end{color:#fff;font-size:clamp(12px,1.7vh,15px);font-weight:700;text-align:right;line-height:1;letter-spacing:.03em}
 .auth-end img{display:block;height:clamp(58px,9.4vh,88px);width:auto;margin:6px 0 0 auto}
 .auth-box h1{margin-bottom:6px}
@@ -62,20 +63,54 @@ label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bo
 .note{background:var(--bg);border-radius:12px;padding:14px;font-size:13px;margin-top:18px}
 
 /* ---------- App shell ---------- */
-.shell{min-height:100%;display:grid;grid-template-columns:256px minmax(0,1fr)}
-.side{background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-.brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:4px 8px 22px;margin-bottom:14px;border-bottom:1px solid var(--line)}
-.brand img{height:104px;width:auto}
-.brand b{display:block;font-size:15px;font-weight:800;line-height:1.15}
-.brand span{font-size:12px;color:var(--mute);font-weight:600}
-.nav{display:grid;gap:4px}
-.nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 12px;border-radius:11px;font-weight:700;color:var(--mute)}
-.nav button svg{width:18px;height:18px;flex:none}
-.nav button:hover{background:var(--bg);color:var(--ink)}
-.nav button[aria-current=page]{background:#FDECEF;color:var(--red-d)}
-.side-foot{margin-top:auto;padding:12px 8px 0;border-top:1px solid var(--line);font-size:12px}
-.side-foot b{display:block;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.side-foot small{display:block;color:var(--mute);font-weight:600;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:1px 0 8px}.side-foot small:empty{display:none}
-.side-foot .link{font-size:12px;display:inline-block;margin-top:6px}
+:root{--div:var(--red);--div-d:var(--red-d);--div-bg:#FDECEF;--side-w:252px;--top-h:56px}
+.shell{min-height:100%;display:grid;grid-template-columns:var(--side-w) minmax(0,1fr)}
+.skip{position:absolute;left:-999px;top:8px;z-index:90;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700}.skip:focus{left:8px}
+.top,.scrim,.dv-x{display:none}
+.side{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;height:100dvh;min-height:0}
+/* Division: who the pages below belong to. One today, a switcher once there are more. */
+.dv{position:relative;display:flex;align-items:center;gap:4px;padding:12px;border-bottom:1px solid var(--line)}
+.dv-b{display:flex;align-items:center;gap:11px;flex:1;min-width:0;text-align:left;padding:6px 8px;border-radius:12px;color:var(--ink)}
+.dv-b img{height:48px;width:auto;flex:none}
+.dv-b>span{min-width:0;flex:1}
+.dv-b b{display:block;font-size:15px;font-weight:800;line-height:1.15}
+.dv-b small{display:block;font-size:11.5px;color:var(--mute);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv-b .chev{width:16px;height:16px;color:var(--mute);flex:none;transition:transform .15s}
+.dv-b[aria-expanded=true] .chev{transform:rotate(180deg)}
+.dv-b:disabled{cursor:default}.dv-b:disabled .chev{display:none}
+.dv-b:not(:disabled):hover,.dv-b[aria-expanded=true]{background:var(--bg)}
+.dd-m.dv-m{left:12px;right:12px;top:calc(100% - 4px);min-width:0;z-index:70}
+.dv-m li{white-space:normal;padding-top:9px;padding-bottom:9px}
+.dv-m li small{display:block;font-size:11.5px;color:var(--mute);font-weight:600;margin-top:1px}
+.dv-m li[aria-disabled=true]{cursor:default;color:var(--mute)}.dv-m li[aria-disabled=true]:hover{background:none}
+.nav{flex:1;min-height:0;overflow-y:auto;padding:12px 10px;scrollbar-width:thin;scrollbar-color:#D5D5DE transparent}
+.nav::-webkit-scrollbar{width:6px}.nav::-webkit-scrollbar-thumb{background:#D5D5DE;border-radius:6px}
+.nav-g+.nav-g{margin-top:14px}
+.nav-h{font-size:11.5px;font-weight:700;color:var(--mute);padding:0 10px 5px}
+.nav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;font-weight:700;font-size:13.5px;line-height:1.25;color:#4B4B57}
+.nav a+a{margin-top:2px}
+.nav a svg{width:18px;height:18px;flex:none}
+.nav a:hover{background:var(--bg);color:var(--ink)}
+.nav a[aria-current=page]{background:var(--div-bg);color:var(--div-d)}
+.side-foot{padding:14px 20px 16px;border-top:1px solid var(--line);font-size:12px}
+.me{display:flex;align-items:center;gap:10px;min-width:0}
+.me-a{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;text-transform:uppercase}
+.me-t{min-width:0}
+.side-foot b{display:block;font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.side-foot small{display:block;color:var(--mute);font-weight:600;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}.side-foot small:empty{display:none}
+.me-l{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
+.me-l a,.me-l .link{font-size:12px;font-weight:700}
+.me-l a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+/* A thin line across the top while anything is loading */
+.pbar{position:fixed;left:0;right:0;top:0;height:3px;z-index:95;pointer-events:none;background:linear-gradient(90deg,transparent,var(--div) 30%,var(--div) 70%,transparent) 0 0/40% 100% no-repeat;animation:pbar 1.05s linear infinite}
+@keyframes pbar{from{background-position:-67% 0}to{background-position:167% 0}}
+/* Placeholders while a page loads for the first time */
+.sk{display:block;height:12px;border-radius:6px;background:linear-gradient(100deg,#EAEAF0 35%,#F5F5F9 50%,#EAEAF0 65%) 0 0/300% 100%;animation:sk 1.3s linear infinite}
+@keyframes sk{from{background-position:150% 0}to{background-position:-150% 0}}
+.sk+.sk{margin-top:10px}.sk.big{height:26px;width:46%}.sk.w3{width:30%}.sk.w5{width:52%}.sk.w7{width:72%}
+.kpi.sk-x{justify-content:center}.sk-c{border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+tr.sk-x td{padding:15px 10px}tr.sk-x:nth-child(3n+1) .sk{width:64%}tr.sk-x:nth-child(3n+2) .sk{width:82%}tr.sk-x:nth-child(3n) .sk{width:48%}
+.loaderr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#FDECEF;border:1px solid #F3C9D1;border-radius:16px;padding:12px 16px;margin-bottom:16px}.loaderr .sp{flex:1}.loaderr b{font-weight:800}
+@media (prefers-reduced-motion:reduce){.pbar{animation:none;background:var(--div);opacity:.55}.sk{animation:none}.side{transition:none!important}}
 main{padding:32px clamp(20px,3vw,44px) 64px;max-width:1280px;width:100%;margin:0 auto;min-width:0}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -153,7 +188,7 @@ tr.is-off .shop-n,tr.is-off .ph{color:var(--off)}
 .sw[aria-checked=true]{background:var(--ok)}
 .sw[aria-checked=true]:after{transform:translateX(20px)}
 .sw:disabled{opacity:.6}
-.sw-l{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:13px;white-space:nowrap}
+.sw-l{vertical-align:middle;display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:13px;white-space:nowrap}
 .sw-l span{min-width:52px}
 .sw-l.on span{color:var(--ok)}.sw-l.offl span{color:var(--off)}
 
@@ -275,7 +310,7 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
 .krow .sub{display:flex;align-items:center;gap:6px;margin-top:2px;white-space:nowrap}.krow .dot{width:8px;height:8px;border-radius:50%;background:#C4C4CF;flex:none}.krow.has-pin .dot{background:#13994F}.krow>div{min-width:0}.krow .kl{display:flex;align-items:center;gap:11px;min-width:0;flex:1}.krow .kl>div{min-width:0}.krow .sub{overflow:hidden;text-overflow:ellipsis}
 .tick{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #B9C3DE;background:#fff;display:grid;place-items:center;color:transparent;padding:0;transition:background .12s,border-color .12s}.tick svg{width:17px;height:17px}.tick:hover{border-color:#13994F;color:#B7DCC6}.tick[aria-pressed=true]{background:#13994F;border-color:#13994F;color:#fff}.tick:disabled{opacity:.45;cursor:default;border-color:#D5D5DE;color:transparent}
 .sentc{display:flex;align-items:center;gap:9px;white-space:nowrap;font-weight:700}.sentc.no{color:var(--mute);font-weight:600}
-[data-role=overview] .adm,[data-role=recon] .adm{display:none!important}[data-role=recon] .nav button:not([data-v=recon]){display:none}
+[data-role=overview] .adm,[data-role=recon] .adm{display:none!important}[data-role=recon] .nav a:not([data-v=recon]),[data-role=recon] .nav-h{display:none}[data-role=recon] .nav-g+.nav-g{margin-top:0}
 .sortb{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;display:inline-flex;align-items:center;gap:5px;padding:4px 0;min-height:28px}.sortb::after{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #C4C4CF}
 th.num .sortb{flex-direction:row-reverse}th[aria-sort=ascending] .sortb,th[aria-sort=descending] .sortb{color:var(--ink)}th[aria-sort=descending] .sortb::after{border-top-color:var(--red)}th[aria-sort=ascending] .sortb::after{border-top:0;border-bottom:5px solid var(--red)}
 .rx-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}.rx-h h2{margin:0}.rx-h .sp{flex:1}.rx-h .in{flex:1 1 200px;max-width:280px}.rx-h .sdd .dd-b{min-width:170px}
@@ -325,18 +360,96 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
 .pf h3{grid-column:1/-1;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:800;margin-top:4px}
 .pf .full{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .pre{position:relative}.pre:before{content:"UGX";position:absolute;left:13px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--mute);font-size:13px}.pre .in{padding-left:52px;font-weight:700;font-variant-numeric:tabular-nums}
-@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid-a{grid-template-columns:1fr}}
+/* ---------- Alignment and rhythm ---------- */
+/* One left edge and one right edge inside every card: headings, search boxes, table text and row buttons all line up on them. */
+.tcard{padding:14px 20px 8px}.tcard.list{padding-bottom:20px}
+main section:not(#v-recon) th:first-child,main section:not(#v-recon) td:first-child{padding-left:0}
+main section:not(#v-recon) th:last-child,main section:not(#v-recon) td:last-child{padding-right:0}
+/* Page header: title on the left, actions on the right, centred on each other. Long intros wrap instead of pushing the actions down. */
+.head{align-items:center;gap:12px 20px}
+.head>div:first-child{flex:1 1 300px;min-width:0}
+.head .sub{max-width:78ch;margin-top:2px;text-wrap:balance}
+.show-m{display:none}
+/* Tiles: same inset as the cards below them, and every line starts at the same height across a row */
+section:not(#v-recon) .kpis{gap:16px}
+section:not(#v-recon) .kpi{padding:16px 20px;min-height:112px}
+section:not(#v-recon) .kpi span{margin-top:8px;padding-top:0;text-wrap:balance}
+section:not(#v-recon) .kpi span.tl{margin-top:2px}
+.tiles{gap:16px}
+/* Partner vouchers: banners share the card inset and spacing; each row's status, text and buttons sit on one line */
+#k-locked,#f-wait{padding:14px 20px;margin-bottom:16px}
+#f-wait{flex-wrap:nowrap}#f-wait>span:first-child{flex:1;min-width:0}#f-wait .sp{display:none}#f-wait .btn{flex:none}
+#rx-tiles .kpi span{text-wrap:balance}
+#v-partner .ppane{padding-top:20px}
+#v-partner .vt td{padding-top:18px;padding-bottom:18px}
+#v-partner .vt td .st{margin-top:-5px;margin-bottom:-5px}
+#v-partner .vt td .btn.sm{margin-top:-7px;margin-bottom:-7px}
+#p-rows td .mu{white-space:nowrap}
+#v-partner .vt td .sentc{margin-top:-7px;margin-bottom:-7px}
+.krow .sub{white-space:normal;flex-wrap:wrap;overflow:visible}
+/* Bulk requests: fixed tracks so quantity, date and actions line up from one card to the next */
+.bc{grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,.7fr) 264px}
+/* Team: person on the left, actions in one row on the right; they drop below the name when space runs out */
+#v-team .grid2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+#v-team table,#team-rows{display:block}
+#team-rows tr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+#team-rows tr:last-child{border-bottom:0;padding-bottom:4px}
+#team-rows td{display:block;border:0;padding:0;min-width:0}
+#team-rows td:first-child{flex:1 1 220px}
+#team-rows td:first-child .shop-n{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;white-space:normal;overflow-wrap:anywhere}#team-rows .tbadge{margin-left:0}
+#team-rows td:first-child .sub{display:block;margin-top:2px;overflow-wrap:anywhere}
+#team-rows td.num{display:flex;flex-wrap:wrap;gap:6px}
+#team-rows td.num .btn{margin-left:0!important}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid-a{grid-template-columns:minmax(0,1fr)}
+  /* Sidebar becomes a slide-in menu under a slim top bar */
+  .shell{display:block}
+  .top{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:40;height:var(--top-h);padding:0 20px 0 9px;background:#fff;border-bottom:1px solid var(--line)}
+  .top-b{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:11px;color:var(--ink);flex:none}.top-b:hover{background:var(--bg)}
+  .top-b svg{width:22px;height:22px}
+  .top-dot{display:none;position:absolute;right:8px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #fff}
+  .shell:has(.nav .nbadge:not([hidden])) .top-dot{display:block}
+  .top-logo{height:36px;width:auto;flex:none}
+  .top-t{font-size:16px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .side{position:fixed;left:0;top:0;bottom:0;z-index:60;width:min(304px,86vw);height:auto;border-right:0;transform:translateX(-103%);visibility:hidden;transition:transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s .22s}
+  .shell.nav-open .side{transform:none;visibility:visible;transition:transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s}
+  .scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(24,24,28,.44)}
+  .dv-x{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;color:var(--mute)}.dv-x:hover{background:var(--bg);color:var(--ink)}.dv-x svg{width:20px;height:20px}
+  .nav a{padding:11px 10px;font-size:14px}
+  html.lock{overflow:hidden}
+  main{padding:20px 20px 56px}
+  #v-team .grid2{grid-template-columns:minmax(0,1fr)}
+  /* the bar already names the page, so the big title steps aside (still read out by screen readers) */
+  .head h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .head .sub{margin-top:0}
+}
+@media (max-width:1240px){.oc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.oc-x{align-items:flex-start;text-align:left}.oc-x .acts{justify-content:flex-start}}
+@media (max-width:640px){.oc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .card:not(.ppane){padding:16px}.card.tcard{padding:10px 16px 6px}.card.tcard.list{padding-bottom:16px}
+  section:not(#v-recon) .kpis{gap:10px}section:not(#v-recon) .kpi{padding:12px 14px;min-height:0}
+  #k-locked,#f-wait{padding:12px 16px}
+  h1{font-size:22px}
+  /* Redeem: one tidy row per size instead of three cramped tiles; a full-width Check button */
+  .tiles{grid-template-columns:minmax(0,1fr);gap:8px}
+  #c-tiles .kpi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:12px 14px}
+  #c-tiles .kpi small{grid-column:1;font-size:11px;letter-spacing:.07em}#c-tiles .kpi b{grid-column:2;grid-row:1/span 3;font-size:20px;margin:0}#c-tiles .kpi span{grid-column:1;margin-top:2px}
+  .chk .btn{flex:1 1 100%;min-height:50px}.in.code{min-width:0;font-size:19px;min-height:54px}
+  .tools .in{width:100%}
+  .tools>.sp{display:none}.tools>.btn:not(.sm){flex:1 1 100%}
+  .sw-l span{min-width:0}
+  #kpis .kpi small{min-height:2.7em}
+  #f-team .btn{order:3;flex:1 1 100%}#f-team .chips{order:2}
+}
+@media (max-width:400px){.rx-tl .ptab{padding-left:9px;padding-right:9px}.sw-l span{display:none}}
+/* Short laptop screens: tighten the menu so every page stays in view without scrolling it */
+@media (min-width:1001px) and (max-height:700px){.dv{padding:8px 12px}.dv-b img{height:40px}.nav{padding-top:10px;padding-bottom:8px}.nav a{padding:7px 10px}.nav-g+.nav-g{margin-top:8px}.nav-h{padding-bottom:3px}.side-foot{padding:10px 20px 12px}.me-l{margin-top:8px}}
 @media (max-width:820px){
   .auth{grid-template-columns:1fr}.auth-brand{display:none}.auth-form{padding:20px 14px}.auth-logo{display:block}
-  .shell{grid-template-columns:minmax(0,1fr)}
-  .side{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;align-items:center;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);gap:8px}
-  .brand{padding:0;margin:0;border:0}.brand div{display:none}.brand img{height:40px}
-  .nav{display:flex;flex:1;justify-content:flex-start;min-width:0;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{flex:none;width:auto;white-space:nowrap;padding:9px 8px;font-size:12.5px;gap:6px}.nav button svg{display:none}
-  .side-foot{margin:0;padding:0;border:0}.side-foot b,.side-foot small,.side-foot .live{display:none}
   main{padding:18px 14px 60px}
   .bar{grid-template-columns:88px minmax(0,1fr) auto}
-  .hide-m{display:none}
+  .hide-m{display:none}.show-m{display:inline}
   .fg{grid-template-columns:1fr}
+  .top{padding:0 14px 0 3px}
 }
 </style>
 </head>
@@ -346,14 +459,14 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
 <div class="auth" id="auth" hidden>
   <div class="auth-brand">
     <div class="auth-top"><img src="logo.png" alt="Pearl Chicken"><div class="auth-end">A product of:<img src="bpul.png" alt="Biyinzika Poultry Uganda Limited"></div></div>
-    <div><b>Bring Home <span>the Feast.</span></b><p>Shop finder admin: keep shop details right and see which shops the campaign is sending customers to.</p></div>
+    <div><b>Bring Home <span>the Feast.</span></b><p>Orders, vouchers, shops and results for the campaign, in one place.</p></div>
   </div>
   <div class="auth-form">
     <img class="auth-logo" src="logo.png" alt="Pearl Chicken">
     <div class="auth-box">
       <!-- sign in / create -->
       <div id="a-main">
-        <h1>Shop finder admin</h1>
+        <h1>Pearl Chicken dashboard</h1>
         <p class="sub">Sign in with your Biyinzika email.</p>
         <div class="seg" role="tablist"><button id="t-in" type="button" role="tab" aria-selected="true">Sign in</button><button id="t-up" type="button" role="tab" aria-selected="false">Create account</button></div>
         <form id="f-auth">
@@ -394,24 +507,48 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
 </div>
 
 <!-- App -->
+<div class="pbar" id="pbar" hidden></div>
 <div class="shell" id="shell" hidden>
-  <aside class="side">
-    <div class="brand"><img src="logo.png" alt="Pearl Chicken"><div><b>Shop finder</b><span>Bring Home the Feast</span></div></div>
-    <nav class="nav" aria-label="Sections">
-      <button data-v="overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Results</button>
-      <button data-v="shops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>Shops</button>
-      <button data-v="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l2 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7zM4 7h16M9 11a3 3 0 0 0 6 0"/></svg>Orders<span class="nbadge" id="o-badge" hidden></span></button>
-      <button data-v="vouchers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1zM14 5v14" stroke-dasharray="2 2.6"/></svg>Bulk requests<span class="nbadge" id="v-badge" hidden></span></button>
-      <button data-v="redeem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Redeem vouchers</button>
-      <button data-v="partner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-1.5-3.5-6-4.5-6-1.5S10 8 12 8zM12 8c1.5-3.5 6-4.5 6-1.5S14 8 12 8z"/></svg>Partner vouchers<span class="nbadge" id="p-badge" hidden></span></button>
-      <button data-v="recon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Reconciliation</button>
-      <button data-v="campaign" class="adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2zM16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg>Campaign</button>
-      <button data-v="team" class="adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Team</button>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="top">
+    <button class="top-b" id="menu" type="button" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><i class="top-dot"></i></button>
+    <img class="top-logo" src="logo.png" alt="Pearl Chicken">
+    <b class="top-t" id="top-t"></b>
+  </header>
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="side" id="side">
+    <div class="dv">
+      <button class="dv-b" id="dv-b" type="button" aria-haspopup="listbox" aria-expanded="false" disabled><img src="logo.png" alt=""><span><b id="dv-n">Pearl Chicken</b><small id="dv-s">Bring Home the Feast</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button class="dv-x" id="menu-x" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <ul class="dd-m dv-m" id="dv-m" role="listbox" tabindex="-1" hidden></ul>
+    </div>
+    <nav class="nav" id="nav" aria-label="Pages">
+      <div class="nav-g"><p class="nav-h">Shop finder</p>
+        <a data-v="overview" href="#/pearl/results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Results</a>
+        <a data-v="shops" href="#/pearl/shops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>Shops</a>
+      </div>
+      <div class="nav-g"><p class="nav-h">Customer orders</p>
+        <a data-v="orders" href="#/pearl/orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l2 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7zM4 7h16M9 11a3 3 0 0 0 6 0"/></svg>Orders<span class="nbadge" id="o-badge" hidden></span></a>
+        <a data-v="vouchers" href="#/pearl/bulk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1zM14 5v14" stroke-dasharray="2 2.6"/></svg>Bulk requests<span class="nbadge" id="v-badge" hidden></span></a>
+      </div>
+      <div class="nav-g"><p class="nav-h">Vouchers</p>
+        <a data-v="redeem" href="#/pearl/redeem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Redeem vouchers</a>
+        <a data-v="partner" href="#/pearl/partner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-1.5-3.5-6-4.5-6-1.5S10 8 12 8zM12 8c1.5-3.5 6-4.5 6-1.5S14 8 12 8z"/></svg>Partner vouchers<span class="nbadge" id="p-badge" hidden></span></a>
+        <a data-v="recon" href="#/pearl/reconciliation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Reconciliation</a>
+      </div>
+      <div class="nav-g adm"><p class="nav-h">Setup</p>
+        <a data-v="campaign" href="#/pearl/campaign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2zM16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg>Campaign</a>
+        <a data-v="team" href="#/pearl/team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Team</a>
+      </div>
     </nav>
-    <div class="side-foot"><b id="me"></b><small id="me-e"></small><a class="live" href="/" target="_blank" rel="noopener">Open live page</a><br><button class="link" id="out" type="button">Sign out</button></div>
+    <div class="side-foot">
+      <div class="me"><span class="me-a" id="me-a" aria-hidden="true"></span><span class="me-t"><b id="me"></b><small id="me-e"></small></span></div>
+      <div class="me-l"><a class="live" href="/" target="_blank" rel="noopener">Open live page</a><button class="link" id="out" type="button">Sign out</button></div>
+    </div>
   </aside>
 
-  <main>
+  <main id="main" tabindex="-1">
+    <div class="loaderr" id="loaderr" role="alert" hidden><span><b>This page did not load.</b> <span class="sub" id="loaderr-m"></span></span><span class="sp"></span><button class="btn sm" id="loaderr-go" type="button">Try again</button></div>
     <!-- Results -->
     <section id="v-overview">
       <div class="head"><div><h1>Results</h1><p class="sub">Taps show interest, not confirmed sales. Compare them with each shop's sales.</p></div>
@@ -434,11 +571,11 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
     <!-- Shops -->
     <section id="v-shops" hidden>
       <div class="head"><div><h1>Shops</h1><p class="sub" id="shop-sum"></p></div></div>
-      <div class="card" style="padding:14px 20px 8px">
+      <div class="card tcard">
         <div class="tools"><input class="in" id="sq" type="search" placeholder="Search shops" aria-label="Search shops">
           <div class="chips" id="filters"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="on" aria-pressed="false">Live</button><button class="chip" data-f="off" aria-pressed="false">Switched off</button><button class="chip" data-f="info" aria-pressed="false">Needs info</button></div>
           <span class="sp"></span><button class="btn adm" id="add" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add shop</button></div>
-        <div class="tscroll tall"><table><thead><tr><th>Shop</th><th class="hide-m">Phone customers see</th><th>On the live page</th><th></th></tr></thead><tbody id="shop-rows"></tbody></table></div>
+        <div class="tscroll tall"><table><thead><tr><th>Shop</th><th class="hide-m">Phone customers see</th><th><span class="hide-m">On the live page</span><span class="show-m">Status</span></th><th></th></tr></thead><tbody id="shop-rows"></tbody></table></div>
       </div>
     </section>
 
@@ -446,7 +583,7 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
     <section id="v-orders" hidden>
       <div class="head"><div><h1>Orders</h1><p class="sub" id="o-sum"></p></div>
         <div class="head-r"><button class="btn ghost sm" id="o-refresh" type="button">Refresh</button><button class="btn sm" id="o-csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div></div>
-      <div class="card" style="padding:14px 20px 16px">
+      <div class="card tcard list">
         <div class="tools"><input class="in" id="oq" type="search" placeholder="Search name, phone or transaction ID" aria-label="Search orders">
           <div class="chips" id="o-filters"><button class="chip" data-f="pending" aria-pressed="true">Waiting</button><button class="chip" data-f="confirmed" aria-pressed="false">Confirmed</button><button class="chip" data-f="rejected" aria-pressed="false">Rejected</button><button class="chip" data-f="all" aria-pressed="false">All</button></div></div>
         <div class="olist" id="o-rows"></div>
@@ -457,7 +594,7 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
     <section id="v-vouchers" hidden>
       <div class="head"><div><h1>Bulk requests</h1><p class="sub" id="v-sum"></p></div>
         <div class="head-r"><button class="btn ghost sm" id="v-refresh" type="button">Refresh</button><button class="btn sm" id="v-csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div></div>
-      <div class="card" style="padding:14px 20px 18px">
+      <div class="card tcard list">
         <div class="tools"><input class="in" id="vq" type="search" placeholder="Search business, name or phone" aria-label="Search bulk requests">
           <div class="chips" id="v-filters"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="new" aria-pressed="false">New</button><button class="chip" data-f="called" aria-pressed="false">Contacted</button><button class="chip" data-f="quoted" aria-pressed="false">Quoted</button><button class="chip" data-f="won" aria-pressed="false">Won</button><button class="chip" data-f="lost" aria-pressed="false">Lost</button></div></div>
         <div class="olist" id="v-rows"></div>
@@ -470,7 +607,7 @@ button.link{color:var(--blue);font-weight:700;text-align:left}
       <div class="card"><h2>Check a voucher</h2><p class="sub">Type the code printed on the voucher, with or without the dash.</p>
         <form class="chk" id="f-chk" autocomplete="off"><input class="in code" id="c-in" type="text" placeholder="PC1-XXXXXX or PG5-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" aria-label="Voucher code"><button class="btn" id="c-go" type="submit">Check</button></form>
         <div id="c-res" role="status" aria-live="polite"></div></div>
-      <div class="card" style="margin-top:16px;padding:20px 20px 8px"><h2>All vouchers</h2>
+      <div class="card" style="margin-top:16px;padding-bottom:8px"><h2>All vouchers</h2>
         <div class="tiles" id="c-tiles"></div>
         <div class="tools"><input class="in" id="cq" type="search" placeholder="Search code or name" aria-label="Search vouchers">
           <div class="chips" id="c-st"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="valid" aria-pressed="false">Valid</button><button class="chip" data-f="used" aria-pressed="false">Redeemed</button></div>
@@ -665,19 +802,24 @@ var KEY="feast_admin_session",S=null,SHOPS=[],FILTER="all";
 function load(){try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}}
 function store(){try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}}
 function setSession(d){S={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+((d.expires_in||3600)*1000),email:d.email||(S&&S.email)||""};store()}
-function post(url,body,token){return fetch(url,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},token?{Authorization:"Bearer "+token}:{}),body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok){var e=new Error(j.message||"Something went wrong");e.status=r.status;throw e}return j})})}
+function post(url,body,token){return fetch(url,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},token?{Authorization:"Bearer "+token}:{}),body:JSON.stringify(body)}).catch(function(){var e=new Error("No connection. Check your internet, then try again.");e.offline=true;throw e}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok){var e=new Error(j.message||"Something went wrong");e.status=r.status;throw e}return j})})}
 function auth(action,body,token){return post("/api/auth",Object.assign({action:action},body||{}),token)}
 function fresh(){if(!S)return Promise.reject(new Error("Sign in first"));if(S.expires_at-60000>Date.now())return Promise.resolve(S.access_token);
-  return auth("refresh",{refresh_token:S.refresh_token}).then(function(d){setSession(d);return S.access_token})}
-function rpc(fn,args){if(DEMO)return demo(fn,args);return fresh().then(function(t){return post("/api/admin",{fn:fn,args:args||{}},t)}).catch(function(e){if(e.status===401){signOut(true)}throw e})}
+  if(!REFRESHING)REFRESHING=auth("refresh",{refresh_token:S.refresh_token}).then(function(d){REFRESHING=null;setSession(d);return S.access_token},function(e){REFRESHING=null;throw e});return REFRESHING}
+var REFRESHING=null,PEND=0,PEND_T=0;
+/* the line across the top shows while anything is loading, after a short wait so quick calls do not flicker */
+function pend(d){PEND=Math.max(0,PEND+d);if(PEND){if(!PEND_T)PEND_T=setTimeout(function(){PEND_T=0;if(PEND)$("pbar").hidden=false},140)}else{clearTimeout(PEND_T);PEND_T=0;$("pbar").hidden=true}}
+function rpc(fn,args){pend(1);var p=DEMO?demo(fn,args):fresh().then(function(t){return post("/api/admin",{fn:fn,args:args||{}},t)}).catch(function(e){if(e.status===401){signOut(true)}throw e});
+  return p.then(function(r){pend(-1);return r},function(e){pend(-1);throw e})}
 function toast(t,err){var e=$("toast");e.textContent=t;e.className="toast show"+(err?" err":"");clearTimeout(toast.t);toast.t=setTimeout(function(){e.className="toast"},3200)}
 function msg(id,t,cls){var e=$(id);e.textContent=t||"";e.className="msg "+(cls||"")}
-function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function nb(t){return typeof t==="string"?t.replace(/ · /g,"\u00a0· "):t}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=nb(text);return e}
 function num(n){return (n||0).toLocaleString()}
 function pretty(p){return (p||"").replace(/^(\d{4})(\d{3})(\d{3})$/,"$1 $2 $3")}
 
 /* ---------- Sign in ---------- */
-function authView(v){["a-main","a-sent","a-new","a-denied"].forEach(function(i){$(i).hidden=i!==v});$("auth").hidden=false;$("shell").hidden=true}
+function authView(v){["a-main","a-sent","a-new","a-denied"].forEach(function(i){$(i).hidden=i!==v});$("auth").hidden=false;$("shell").hidden=true;document.title="Sign in · Pearl Chicken dashboard"}
 var MODE="in";
 function setMode(m){MODE=m||"in";$("t-in").setAttribute("aria-selected",MODE==="in");$("t-up").setAttribute("aria-selected",MODE==="up");$("r-pass2").hidden=MODE!=="up";$("pass2").required=MODE==="up";$("a-note").hidden=MODE!=="up";$("a-forgot").parentNode.hidden=MODE==="up";$("a-go").textContent=MODE==="in"?"Sign in":"Create account";$("pass").autocomplete=MODE==="in"?"current-password":"new-password";msg("a-msg","")}
 $("t-in").onclick=function(){setMode("in")};$("t-up").onclick=function(){setMode("up")};
@@ -695,27 +837,110 @@ $("a-forgot").onclick=function(){var em=$("email").value.trim();if(!em)return ms
 $("a-back").onclick=function(){setMode();authView("a-main")};
 $("f-new").addEventListener("submit",function(e){e.preventDefault();if($("np1").value!==$("np2").value)return msg("n-msg","The two passwords don't match.","err");
   fresh().then(function(t){return auth("setpass",{password:$("np1").value},t)}).then(function(){$("np1").value="";$("np2").value="";toast("Password saved");enter()}).catch(function(err){msg("n-msg",err.message,"err")})});
-function signOut(silent){var t=S&&S.access_token;S=null;store();if(t&&!DEMO)auth("logout",{},t).catch(function(){});setMode();authView("a-main");if(silent===true)msg("a-msg","Your session ended. Sign in again.","err")}
+var OUT=false,MEKEY="feast_admin_me",NOTE="feast_admin_note";
+function signOut(silent){if(OUT)return;OUT=true;var t=S&&S.access_token;S=null;store();
+  try{localStorage.removeItem(MEKEY);if(silent===true)sessionStorage.setItem(NOTE,"Your session ended. Sign in again.")}catch(e){}
+  if(t&&!DEMO)try{fetch("/api/auth",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:JSON.stringify({action:"logout"})}).catch(function(){})}catch(e){}
+  location.reload()}
 $("out").onclick=signOut;$("d-out").onclick=signOut;
 
 var ME={email:"",name:""},ROLE="admin",ROLE_L={admin:"Full access",overview:"Overview",recon:"Reconciliation only"};
-function setMe(me){ME={email:me.email||"",name:(me.name||"").trim()};$("me").textContent=ME.name||ME.email;$("me-e").textContent=ME.name?ME.email:""}
+function setMe(me){ME={email:me.email||"",name:(me.name||"").trim()};var n=ME.name||ME.email;$("me").textContent=n;$("me").title=ME.email;$("me-a").textContent=(n||"?").charAt(0);$("me-e").textContent=ROLE_L[ROLE]||""}
+function meRole(me){return me&&(me.role||(me.admin?"admin":null))}
+var BOOTED=false;
+function openShell(me,role){ROLE=role;document.documentElement.dataset.role=role;setMe(me);divSetup();$("auth").hidden=true;$("shell").hidden=false;
+  if(!BOOTED&&role!=="recon")skel();
+  var r=parseRoute();show(r?r.v:"overview",r?r.sub:"",{replace:true});
+  if(BOOTED||role==="recon")return;BOOTED=true;
+  /* what the badges and shop names need first, then the other pages so they open without a wait */
+  ["shops","vouchers","orders"].forEach(function(v){need(v,1)});loadLocked();
+  setTimeout(function(){["overview","redeem","partner"].forEach(function(v){need(v,1)})},350)}
 function enter(){
+  /* open straight away for someone this browser already knows, then confirm their access with the server */
+  var c=null;try{c=JSON.parse(localStorage.getItem(MEKEY)||"null")}catch(e){}
+  var early=!!(c&&c.role&&c.email&&S&&(!S.email||S.email.toLowerCase()===String(c.email).toLowerCase()));
+  if(early)openShell(c,c.role);
   rpc("feast_admin_me").then(function(me){
-    var role=me&&(me.role||(me.admin?"admin":null));
-    if(!role){$("d-email").textContent=(me&&me.email)||(S&&S.email)||"This email";authView("a-denied");return}
-    ROLE=role;document.documentElement.dataset.role=role;
-    setMe(me);$("auth").hidden=true;$("shell").hidden=false;
-    if(role==="recon"){go("recon");return}
-    go("overview");loadShops();loadVouchers(true);loadOrders(true);loadLocked();
-  }).catch(function(err){authView("a-main");msg("a-msg",err.message,"err")});
+    var role=meRole(me);
+    if(!role){try{localStorage.removeItem(MEKEY)}catch(e){}$("d-email").textContent=(me&&me.email)||(S&&S.email)||"This email";authView("a-denied");return}
+    try{localStorage.setItem(MEKEY,JSON.stringify({email:me.email||"",name:me.name||"",role:role}))}catch(e){}
+    if(!early||role!==ROLE)openShell(me,role);else setMe(me);
+  }).catch(function(err){if(early){if(!err.offline&&err.status!==401)toast(err.message,true);return}authView("a-main");msg("a-msg",err.message,"err")});
 }
 
 /* ---------- Navigation ---------- */
-function go(v){if(ROLE==="recon")v="recon";else if(ROLE!=="admin"&&(v==="campaign"||v==="team"))v="overview";["overview","shops","orders","vouchers","redeem","partner","recon","campaign","team"].forEach(function(n){$("v-"+n).hidden=n!==v});
-  [].forEach.call(document.querySelectorAll(".nav button"),function(b){if(b.dataset.v===v){b.setAttribute("aria-current","page");var nv=b.parentNode;if(nv.scrollWidth>nv.clientWidth){var rb=b.getBoundingClientRect(),rn=nv.getBoundingClientRect();nv.scrollLeft+=rb.left-rn.left-(nv.clientWidth-rb.width)/2}}else b.removeAttribute("aria-current")});
-  if(v==="overview")loadStats();if(v==="team")loadTeam();if(v==="orders")loadOrders();if(v==="vouchers")loadVouchers();if(v==="redeem"){loadCodes();setTimeout(function(){$("c-in").focus()},0)}if(v==="campaign")loadCampaign();if(v==="partner")loadPartner();if(v==="recon")loadRecon();window.scrollTo(0,0)}
-[].forEach.call(document.querySelectorAll(".nav button"),function(b){b.onclick=function(){go(b.dataset.v)}});
+/* Every page has its own address (#/pearl/orders), so refresh, back, forward and shared links all land on the right page. */
+var DIVS=[{id:"pearl",name:"Pearl Chicken",sub:"Bring Home the Feast"},{id:"agric",name:"Agric",sub:"Chicks and Feed. Not set up yet.",off:true}];
+var VIEWS=["overview","shops","orders","vouchers","redeem","partner","recon","campaign","team"],
+  SLUG={overview:"results",shops:"shops",orders:"orders",vouchers:"bulk",redeem:"redeem",partner:"partner",recon:"reconciliation",campaign:"campaign",team:"team"},
+  TITLE={overview:"Results",shops:"Shops",orders:"Orders",vouchers:"Bulk requests",redeem:"Redeem vouchers",partner:"Partner vouchers",recon:"Reconciliation",campaign:"Campaign",team:"Team"},
+  PSLUG={v:"",b:"batches",k:"shop-pins",f:"follow-up"},PT_OF={batches:"b","shop-pins":"k","follow-up":"f"},VIEW_OF={},CUR="",STALE=15000;
+VIEWS.forEach(function(v){VIEW_OF[SLUG[v]]=v});
+function parseRoute(){var p=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);if(p[0]===DIVS[0].id)p.shift();var v=VIEW_OF[p[0]];return v?{v:v,sub:p[1]||""}:null}
+function href(v,sub){return "#/"+DIVS[0].id+"/"+SLUG[v]+(sub?"/"+sub:"")}
+function setUrl(h,replace){if(location.hash===h)return;try{history[replace?"replaceState":"pushState"](null,"",h)}catch(e){}}
+/* sub: a tab inside the page. Leave it out to keep the tab that was open. */
+function show(v,sub,o){o=o||{};if(ROLE==="recon")v="recon";else if(ROLE!=="admin"&&(v==="campaign"||v==="team"))v="overview";
+  var moved=v!==CUR;CUR=v;VIEWS.forEach(function(n){$("v-"+n).hidden=n!==v});
+  [].forEach.call(document.querySelectorAll(".nav a"),function(a){if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $("top-t").textContent=TITLE[v];document.title=TITLE[v]+" · Pearl Chicken dashboard";
+  if(v==="partner"&&sub!==undefined)ptab(PT_OF[sub]||"v",true);
+  setUrl(href(v,v==="partner"?PSLUG[PTAB]:""),o.replace||!moved);menu(false);
+  $("loaderr").hidden=true;
+  if(!AT[v])need(v);else if(Date.now()-AT[v]>STALE)need(v,1);
+  if(moved){window.scrollTo(0,0);if(v==="redeem")setTimeout(function(){$("c-in").focus()},0)}}
+function go(v,sub){show(v,sub)}
+function onRoute(){if($("shell").hidden)return;var r=parseRoute();if(!r)return;if(r.v===CUR&&(r.v!=="partner"||(PT_OF[r.sub]||"v")===PTAB))return;show(r.v,r.sub,{replace:true})}
+window.addEventListener("popstate",onRoute);window.addEventListener("hashchange",onRoute);
+$("nav").addEventListener("click",function(e){var a=e.target.closest("a[data-v]");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();go(a.dataset.v)});
+/* the slide-in menu on phones and tablets */
+function menu(o){var sh=$("shell");if(o===sh.classList.contains("nav-open"))return;sh.classList.toggle("nav-open",o);$("menu").setAttribute("aria-expanded",o);$("scrim").hidden=!o;document.documentElement.classList.toggle("lock",o);
+  if(o)setTimeout(function(){var a=document.querySelector(".nav a[aria-current=page]");(a||$("menu-x")).focus()},80);else if($("side").contains(document.activeElement))$("menu").focus()}
+$("menu").onclick=function(){menu(!$("shell").classList.contains("nav-open"))};$("scrim").onclick=$("menu-x").onclick=function(){menu(false)};
+/* division: a plain heading until there is more than one to choose from */
+function dvOpen(o){$("dv-m").hidden=!o;$("dv-b").setAttribute("aria-expanded",o)}
+function divSetup(){var b=$("dv-b"),m=$("dv-m"),on=ROLE==="admin"&&DIVS.length>1;b.disabled=!on;m.innerHTML="";dvOpen(false);if(!on)return;
+  DIVS.forEach(function(d,i){var li=el("li","",d.name);li.setAttribute("role","option");li.appendChild(el("small","",d.sub));if(d.off)li.setAttribute("aria-disabled","true");else{li.setAttribute("aria-selected",i===0);li.onclick=function(){dvOpen(false)}}m.appendChild(li)})}
+$("dv-b").onclick=function(){dvOpen($("dv-m").hidden)};
+document.addEventListener("click",function(e){if(!e.target.closest(".dv"))dvOpen(false)});
+document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(!$("dv-m").hidden){dvOpen(false);$("dv-b").focus()}else if($("shell").classList.contains("nav-open"))menu(false)});
+
+/* ---------- Loading pages ---------- */
+/* Each page keeps what it last loaded, so moving between pages is instant; it then checks for anything newer in the background. */
+var AT={},INF={},SIG={},PULSE=0;
+var LOADERS={overview:function(q){loadStats(q)},shops:function(q){loadShops(q)},orders:function(q){loadOrders(q)},vouchers:function(q){loadVouchers(q)},redeem:function(q){loadCodes(q)},partner:function(q){loadPartner(q)},recon:function(){loadRecon()},campaign:function(){loadCampaign()},team:function(){loadTeam()}};
+/* q: 0 the person asked, 1 a background check after moving pages, 2 a timed check (stays silent) */
+function need(v,q){if(INF[v])return;INF[v]=1;LOADERS[v](q||0)}
+function ready(v){INF[v]=0;AT[v]=Date.now();$("v-"+v).dataset.ld="1";if(CUR===v)$("loaderr").hidden=true}
+function fail(v,e,q){INF[v]=0;if($("shell").hidden)return;var sec=$("v-"+v);
+  if(sec.dataset.ld==="1"){if(q!==2)toast(e.message,true);return}
+  [].forEach.call(sec.querySelectorAll(".sk-x"),function(n){n.remove()});sec.dataset.ld="x";
+  if(CUR===v){$("loaderr-m").textContent=e.message||"";$("loaderr").hidden=false}}
+$("loaderr-go").onclick=function(){$("loaderr").hidden=true;need(CUR)};
+function same(k,r){var j;try{j=JSON.stringify(r)}catch(e){return false}if(SIG[k]===j)return true;SIG[k]=j;return false}
+/* redraw without losing the place someone has scrolled to inside a list */
+function paint(v,fn,q){if(!q)return fn();var a=[].map.call($("v-"+v).querySelectorAll(".tscroll"),function(n){return [n,n.scrollTop,n.scrollLeft]});fn();a.forEach(function(x){x[0].scrollTop=x[1];x[0].scrollLeft=x[2]})}
+function skel(){function ln(c){return el("i","sk"+(c?" "+c:""))}
+  [["kpis","k",4],["p-tiles","k",4],["c-tiles","k",3],["o-rows","c",2],["v-rows","c",2],["k-rows","c",6],["tbl","r",6],["shop-rows","r",8],["c-rows","r",6],["p-rows","r",9],["p-batches","r",5],["f-rows","r",3],["daysc","d",1],["srcs","l",4]].forEach(function(x){var C=$(x[0]),n,i,td;if(!C||C.children.length)return;
+    for(i=0;i<x[2];i++){
+      if(x[1]==="k"){n=el("div","kpi sk-x");n.appendChild(ln("w5"));n.appendChild(ln("big"));n.appendChild(ln("w7"))}
+      else if(x[1]==="c"){n=el("div","sk-c sk-x");n.appendChild(ln("w3"));n.appendChild(ln("w7"));n.appendChild(ln("w5"))}
+      else if(x[1]==="r"){n=el("tr","sk-x");td=el("td");td.colSpan=12;td.appendChild(ln());n.appendChild(td)}
+      else if(x[1]==="d"){n=ln();n.className+=" sk-x";n.style.cssText="height:100%;width:100%;border-radius:10px"}
+      else{n=ln(i%2?"w5":"w7");n.className+=" sk-x";n.style.marginTop="14px"}
+      C.appendChild(n)}})}
+/* hands off while someone is in the middle of something */
+function busy(){if(document.querySelector("dialog[open]")||$("shell").classList.contains("nav-open"))return true;if(document.querySelector('#main [aria-expanded="true"],#main [data-c="1"]'))return true;
+  var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="search"&&a.id!=="c-in"&&$("main").contains(a))}
+/* keeps the red counts current: new orders, bulk requests, locked phones and vouchers to follow up */
+function pulse(){if($("shell").hidden||ROLE==="recon"||document.visibilityState!=="visible"||busy())return;PULSE=Date.now();
+  loadOrders(2);loadVouchers(2);loadLocked();
+  rpc("feast_admin_partner_waiting").then(function(r){r=r||[];if(same("wait",r))return;PWAIT=r;if(AT.partner)paint("partner",renderWait,2);else pBadge()}).catch(function(){})}
+setInterval(pulse,90000);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible"||$("shell").hidden||busy())return;
+  if(/^(overview|shops|orders|vouchers|redeem|partner)$/.test(CUR)&&AT[CUR]&&Date.now()-AT[CUR]>60000)need(CUR,2);
+  if(Date.now()-PULSE>60000)pulse()});
+
 
 /* ---------- Results ---------- */
 var DAYS=30,LAST=null;
@@ -729,10 +954,11 @@ var DAYS=30,LAST=null;
   b.addEventListener("keydown",function(e){if(e.key==="ArrowDown"){open(true);e.preventDefault()}});
   document.addEventListener("click",function(e){if(!$("dd").contains(e.target))open(false)});
 })();
-$("refresh").onclick=loadStats;
+$("refresh").onclick=function(){loadStats()};
 $("csv").onclick=function(){if(!LAST)return;var rows=[["Shop","Shown","Calls","WhatsApp","Directions","All actions"]].concat((LAST.by_shop||[]).map(function(r){return [r.name,r.views,r.calls,r.whatsapp,r.directions,r.total]}));
   var blob=new Blob([rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="feast-shops-last-"+DAYS+"-days.csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
-function loadStats(){$("v-overview").classList.add("loading");rpc("feast_admin_stats",{p_days:DAYS}).then(function(d){
+function loadStats(q){if(!q&&LAST)$("v-overview").classList.add("loading");return rpc("feast_admin_stats",{p_days:DAYS}).then(function(d){
+  var ks=null;if(q&&same("overview",[DAYS,d])&&LAST){$("v-overview").classList.remove("loading");$("upd").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});return ready("overview")}same("overview",[DAYS,d]);if(q)ks=[].map.call($("v-overview").querySelectorAll(".tscroll"),function(n){return [n,n.scrollTop]});
   LAST=d;$("v-overview").classList.remove("loading");$("upd").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
   var TB=$("tbl");TB.innerHTML="";(d.by_shop||[]).slice().sort(function(x,y){return (y.total-x.total)||(y.views-x.views)}).forEach(function(r){var tr=el("tr");tr.appendChild(el("td","shop-n",r.name));
     var mx=el("td"),m=el("div","mix");[["c-call",r.calls],["c-wa",r.whatsapp],["c-dir",r.directions]].forEach(function(p){if(p[1]){var i=el("i",p[0]);i.style.width=(p[1]/r.total*100)+"%";m.appendChild(i)}});m.title=r.calls+" calls, "+r.whatsapp+" WhatsApp, "+r.directions+" directions";mx.appendChild(m);tr.appendChild(mx);
@@ -747,15 +973,16 @@ function loadStats(){$("v-overview").classList.add("loading");rpc("feast_admin_s
   var Sx=$("srcs");Sx.innerHTML="";var tb=el("table");var h=el("tr");["Source","Visits","To shops"].forEach(function(x,i){var th=el("th",i?"num":"",x);h.appendChild(th)});var hd=el("thead");hd.appendChild(h);tb.appendChild(hd);
   if(!(d.by_source||[]).length){var e0=el("tr"),e1=el("td","empty","No visits in this period yet.");e1.colSpan=3;e0.appendChild(e1);tb.appendChild(e0)}
   (d.by_source||[]).slice().sort(function(x,y){return y.visits-x.visits}).forEach(function(r){var tr=el("tr");tr.appendChild(el("td","",r.source));tr.appendChild(el("td","num",num(r.visits)));tr.appendChild(el("td","num",num(r.actions)));tb.appendChild(tr)});Sx.appendChild(tb);
-}).catch(function(e){$("v-overview").classList.remove("loading");toast(e.message,true)})}
+  if(ks)ks.forEach(function(x){x[0].scrollTop=x[1]});ready("overview");
+}).catch(function(e){$("v-overview").classList.remove("loading");fail("overview",e,q)})}
 function fmtDay(s){var d=new Date(s+"T00:00:00");return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
 
 /* ---------- Shops ---------- */
-function loadShops(){return rpc("feast_admin_shops").then(function(r){SHOPS=r;renderShops()}).catch(function(e){toast(e.message,true)})}
+function loadShops(q){return rpc("feast_admin_shops").then(function(r){var sm=same("shops",r);SHOPS=r;if(!(q&&sm))paint("shops",renderShops,q);ready("shops")}).catch(function(e){fail("shops",e,q)})}
 function needs(s){return !s.phone||!s.pin_confirmed}
 function renderShops(){var PUB=SHOPS.filter(function(x){return !x.internal}); /* internal shops (e.g. Kigunga) redeem vouchers but are not on the public finder */
   var q=$("sq").value.trim().toLowerCase(),live=PUB.filter(function(s){return s.active}).length,info=PUB.filter(needs).length;
-  $("shop-sum").textContent=PUB.length+" shops · "+live+" live · "+(PUB.length-live)+" switched off · "+info+" need info";
+  $("shop-sum").textContent=nb(PUB.length+" shops · "+live+" live · "+(PUB.length-live)+" switched off · "+info+" need info");
   var T=$("shop-rows");T.innerHTML="";
   var list=PUB.filter(function(s){return (!q||s.name.toLowerCase().indexOf(q)>-1)&&(FILTER==="all"||(FILTER==="on"&&s.active)||(FILTER==="off"&&!s.active)||(FILTER==="info"&&needs(s)))});
   list.forEach(function(s){
@@ -799,11 +1026,11 @@ function vwhen(iso){var d=new Date(iso);if(isNaN(d))return "";var o={};new Intl.
 function vprod(r){return (r.products||[]).map(function(x){return x==="whole"&&r.bird_size?BP[x]+" ("+BS[r.bird_size]+")":BP[x]||x}).join(", ")}
 function vtel(p){return (p||"").replace(/[^\d+]/g,"")}
 function vcounts(){var n=0,nw=0,won=0;VR.forEach(function(r){n++;if(r.status==="new")nw++;if(r.status==="won")won++});
-  $("v-sum").textContent=n+(n===1?" request":" requests")+" · "+nw+" new · "+won+" won";
+  $("v-sum").textContent=nb(n+(n===1?" request":" requests")+" · "+nw+" new · "+won+" won");
   var b=$("v-badge");b.textContent=nw;b.hidden=!nw}
 function vshown(){var q=$("vq").value.trim().toLowerCase(),qd=q.replace(/[^\d+]/g,"");
   return VR.filter(function(r){return (VF==="all"||r.status===VF)&&(!q||(r.business||"").toLowerCase().indexOf(q)>-1||(r.contact||"").toLowerCase().indexOf(q)>-1||(r.area||"").toLowerCase().indexOf(q)>-1||(qd&&vtel(r.phone).indexOf(qd)>-1))})}
-function loadVouchers(quiet){return rpc("feast_admin_bulk_requests").then(function(r){VR=r||[];renderVouchers()}).catch(function(e){if(!quiet)toast(e.message,true)})}
+function loadVouchers(q){return rpc("feast_admin_bulk_requests").then(function(r){r=r||[];var sm=same("vouchers",r);VR=r;if(!(q&&sm))paint("vouchers",renderVouchers,q);ready("vouchers")}).catch(function(e){fail("vouchers",e,q)})}
 function vpill(r){var b=el("button","st st-"+r.status,VLAB[r.status]||r.status);b.type="button";b.title="Click to move to the next step";
   b.onclick=function(){var old=r.status,next=VNEXT[old]||"new";b.disabled=true;r.status=next;b.className="st st-"+next;b.textContent=VLAB[next];vcounts();
     rpc("feast_admin_set_bulk_status",{p_id:r.id,p_status:next}).then(function(){b.disabled=false;toast((r.business||"Request")+" marked "+VLAB[next])}).catch(function(e){r.status=old;b.disabled=false;b.className="st st-"+old;b.textContent=VLAB[old];vcounts();toast(e.message,true)})};return b}
@@ -858,11 +1085,11 @@ function dlCsv(rows,base){var csv=rows.map(function(r){return r.map(function(c){
   var blob=new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a"),d=new Date(),pz=function(n){return (n<10?"0":"")+n};a.href=URL.createObjectURL(blob);a.download=base+"-"+d.getFullYear()+"-"+pz(d.getMonth()+1)+"-"+pz(d.getDate())+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
 function onet(n){return n==="airtel"?"Airtel":"MTN"}
 function ocount(){var real=OR.filter(function(o){return !o.is_test}),w=real.filter(function(o){return o.status==="pending"}).length,c=real.filter(function(o){return o.status==="confirmed"}),sum=0;c.forEach(function(o){sum+=+o.total_ugx||0});
-  $("o-sum").textContent=real.length+(real.length===1?" order":" orders")+" · "+w+" waiting · "+c.length+" confirmed · UGX "+ugx(sum)+" confirmed";
+  $("o-sum").textContent=nb(real.length+(real.length===1?" order":" orders")+" · "+w+" waiting · "+c.length+" confirmed · UGX\u00a0"+ugx(sum)+" confirmed");
   var pend=OR.filter(function(o){return o.status==="pending"}).length,b=$("o-badge");b.textContent=pend;b.hidden=!pend}
 function oshown(){var q=$("oq").value.trim().toLowerCase(),qd=q.replace(/[^\d+]/g,"");
   return OR.filter(function(o){return (OF==="all"||o.status===OF)&&(!q||(o.buyer||"").toLowerCase().indexOf(q)>-1||(o.txn_id||"").toLowerCase().indexOf(q)>-1||(o.phone||"").toLowerCase().indexOf(q)>-1||(qd&&vtel(o.phone).indexOf(qd)>-1))})}
-function loadOrders(quiet){return rpc("feast_admin_orders").then(function(r){OR=r||[];renderOrders()}).catch(function(e){if(!quiet)toast(e.message,true)})}
+function loadOrders(q){return rpc("feast_admin_orders").then(function(r){r=r||[];var sm=same("orders",r);OR=r;if(!(q&&sm))paint("orders",renderOrders,q);ready("orders")}).catch(function(e){fail("orders",e,q)})}
 function waLink(o){var d=(o.phone||"").replace(/\D/g,"");if(/^0\d{9}$/.test(d))d="256"+d.slice(1);var first=(o.buyer||"").trim().split(/\s+/)[0]||"there";
   return "https://wa.me/"+d+"?text="+encodeURIComponent("Hi "+first+", your Pearl Chicken vouchers are ready. Download them here: https://feast.pearlchicken.com/order?o="+o.token)}
 function copyBtn(text,label){var b=el("button","cpb");b.type="button";b.setAttribute("aria-label",label);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
@@ -895,12 +1122,12 @@ function openConfirm(o){ODEC=o;$("oc-txn").textContent=o.txn_id||"";$("oc-amt").
 $("oc-cancel").onclick=function(){$("dlg-c").close()};
 $("oc-go").onclick=function(){var o=ODEC;if(!o)return;$("oc-go").disabled=true;
   rpc("feast_admin_confirm_order",{p_id:o.id}).then(function(r){$("dlg-c").close();o.status="confirmed";o.decided_by=$("me").textContent;o.decided_at=new Date().toISOString();renderOrders();var n=r&&r.vouchers!=null?r.vouchers:nvouch(o);toast("Order confirmed, "+n+(n===1?" voucher":" vouchers")+" issued");loadCodes()})
-  .catch(function(e){$("dlg-c").close();toast(e.message,true);loadOrders(true)})};
+  .catch(function(e){$("dlg-c").close();toast(e.message,true);loadOrders(2)})};
 function openReject(o){ODEC=o;$("or-sub").textContent=(o.buyer||"")+" · UGX "+ugx(o.total_ugx)+" · "+(o.txn_id||"");$("or-reason").value="";msg("or-msg","");$("or-go").disabled=false;$("dlg-r").showModal()}
 $("or-cancel").onclick=function(){$("dlg-r").close()};
 $("or-go").onclick=function(){var o=ODEC;if(!o)return;var reason=$("or-reason").value.trim();$("or-go").disabled=true;
   rpc("feast_admin_reject_order",{p_id:o.id,p_reason:reason}).then(function(){$("dlg-r").close();o.status="rejected";o.reject_reason=reason||null;o.decided_by=$("me").textContent;o.decided_at=new Date().toISOString();renderOrders();toast("Order rejected")})
-  .catch(function(e){$("dlg-r").close();toast(e.message,true);loadOrders(true)})};
+  .catch(function(e){$("dlg-r").close();toast(e.message,true);loadOrders(2)})};
 $("o-csv").onclick=function(){var rows=[["Received","Buyer","Phone","For","1 kg","2 kg","3 kg","Total UGX","Network","Transaction ID","Status","Decided by","Decided at","Reason","Source","Test"]];
   oshown().forEach(function(o){rows.push([vwhen(o.created_at),csvT(o.buyer),{raw:o.phone},csvT(o.recipient),o.qty_1kg||0,o.qty_2kg||0,o.qty_3kg||0,o.total_ugx||0,onet(o.network),{raw:o.txn_id},OL[o.status]||o.status,csvT(o.decided_by),o.decided_at?vwhen(o.decided_at):"",csvT(o.reject_reason),csvT(o.source),o.is_test?"Yes":"No"])});
   dlCsv(rows,"feast-orders")};
@@ -910,13 +1137,13 @@ var CODES=[],CST="all",CKG="all",CODE_RE=/^P(C[123]|G[25])-[A-HJ-NP-Z2-9]{6}$/,K
 function pad3(n){return ("00"+n).slice(-3)}
 function normCode(v){var r=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,9);return r.length>3?r.slice(0,3)+"-"+r.slice(3):r}
 function shopLabel(n){return n?(/shop$/i.test(n)?n:n+" Shop"):""}
-function loadCodes(){return rpc("feast_admin_vouchers").then(function(r){CODES=r||[];renderCodes()}).catch(function(e){toast(e.message,true)})}
+function loadCodes(q){return rpc("feast_admin_vouchers").then(function(r){r=r||[];var sm=same("redeem",r);CODES=r;if(!(q&&sm))paint("redeem",renderCodes,q);ready("redeem")}).catch(function(e){fail("redeem",e,q)})}
 function cshown(){var q=$("cq").value.trim().toLowerCase();
   return CODES.filter(function(c){return (CST==="all"||(CST==="valid"?!c.redeemed_at:!!c.redeemed_at))&&(CKG==="all"||String(c.kg)===CKG)&&(!q||c.code.toLowerCase().indexOf(q)>-1||(c.buyer||"").toLowerCase().indexOf(q)>-1||(c.recipient||"").toLowerCase().indexOf(q)>-1)})}
 function renderCodes(){
   var real=CODES.filter(function(c){return !c.is_test}),used=real.filter(function(c){return c.redeemed_at}).length;
   var tests=CODES.filter(function(c){return c.is_test}).length;
-  $("c-sum").textContent=real.length+" issued · "+used+" redeemed · "+(real.length-used)+" still valid"+(tests?" · "+tests+" test":"");
+  $("c-sum").textContent=nb(real.length+" issued · "+used+" redeemed · "+(real.length-used)+" still valid"+(tests?" · "+tests+" test":""));
   var T=$("c-tiles");T.innerHTML="";[1,2,3].forEach(function(k){var all=real.filter(function(c){return c.kg===k}),u=all.filter(function(c){return c.redeemed_at}).length,d=el("div","kpi");d.appendChild(el("small","",k+" kg vouchers"));d.appendChild(el("b","",all.length+" issued"));d.appendChild(el("span","",u+" redeemed"));var tk=CODES.filter(function(c){return c.is_test&&c.kg===k}).length;if(tk)d.appendChild(el("span","tl","+ "+tk+" test"));T.appendChild(d)});
   var B=$("c-rows");B.innerHTML="";var list=cshown();
   list.forEach(function(c){var tr=el("tr");tr.appendChild(el("td","nw",c.kg+" kg"));tr.appendChild(el("td","cd",c.code));
@@ -978,8 +1205,8 @@ $("f-chk").addEventListener("submit",function(e){e.preventDefault();if($("c-go")
 /* ---------- Partner vouchers ---------- */
 var PV={batches:[],vouchers:[]},PST="all",PKEYS=[],SITE=DEMO?"https://feast.pearlchicken.com":location.origin;
 var CO="Biyinzika Poultry Uganda Limited";
-function loadPartner(){return Promise.all([rpc("feast_admin_partner_list").then(function(r){PV=r||{batches:[],vouchers:[]}}),rpc("feast_admin_shop_keys").then(function(r){PKEYS=r||[]}),rpc("feast_admin_partner_waiting").then(function(r){PWAIT=r||[]}).catch(function(){PWAIT=[]}),loadLocked()]).then(renderPartner).catch(function(e){toast(e.message,true)})}
-$("p-refresh").onclick=loadPartner;
+function loadPartner(q){return Promise.all([rpc("feast_admin_partner_list").then(function(r){PV=r||{batches:[],vouchers:[]}}),rpc("feast_admin_shop_keys").then(function(r){PKEYS=r||[]}),rpc("feast_admin_partner_waiting").then(function(r){PWAIT=r||[]}).catch(function(){PWAIT=[]}),loadLocked()]).then(function(){var sm=same("partner",[PV,PKEYS,PWAIT]);if(!(q&&sm))paint("partner",renderPartner,q);ready("partner")}).catch(function(e){fail("partner",e,q)})}
+$("p-refresh").onclick=function(){loadPartner()};
 function pstat(v){return v.voided_at?"void":v.redeemed_at?"used":"valid"}
 function tile(T,label,big,small){var d=el("div","kpi");d.appendChild(el("small","",label));d.appendChild(el("b","",big));d.appendChild(el("span","",small));T.appendChild(d)}
 function renderPartner(){var live=PV.vouchers.filter(function(v){return !v.voided_at}),T=$("p-tiles");T.innerHTML="";
@@ -991,7 +1218,7 @@ function renderPartner(){var live=PV.vouchers.filter(function(v){return !v.voide
   renderBatches();renderPV();renderKeys();renderWait()}
 /* Tabs: one list on screen at a time, each scrolling inside its own card */
 var PTAB="v",PGIV="",PPAGE=0,PSIZE=50;
-function ptab(t){PTAB=t;[].forEach.call(document.querySelectorAll("#p-tabs .ptab"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});["v","b","k","f"].forEach(function(x){$("pp-"+x).hidden=x!==t})}
+function ptab(t,quiet){PTAB=t;if(!quiet&&CUR==="partner")setUrl(href("partner",PSLUG[t]),true);[].forEach.call(document.querySelectorAll("#p-tabs .ptab"),function(b){b.setAttribute("aria-selected",b.dataset.t===t)});["v","b","k","f"].forEach(function(x){$("pp-"+x).hidden=x!==t})}
 [].forEach.call(document.querySelectorAll("#p-tabs .ptab"),function(b){b.onclick=function(){if(b.dataset.t==="r")return go("recon");ptab(b.dataset.t)}});
 function tick(on,label){var b=el("button","tick");b.type="button";b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",label);b.title=label;b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';return b}
 function dshort(iso){var d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("en-GB",{timeZone:"Africa/Kampala",day:"numeric",month:"short"})}
@@ -1059,7 +1286,7 @@ function rxShopL(k){return k==="Head office"?k:shopLabel(k)}
 function rxVno(v){return v.kg+"K-"+("00"+v.serial).slice(-3)}
 function loadRecon(){$("v-recon").classList.add("loading");return rpc("feast_admin_recon").then(function(r){RC=r||{};RC.redeemed=RC.redeemed||[];RC.open=RC.open||[];RC.waiting=RC.waiting||[];RC.givers=RC.givers||[];RC.shops=RC.shops||[];
   RC.redeemed.forEach(function(v){v.day=kday(v.redeemed_at);v.at=+new Date(v.redeemed_at);v.vno=rxVno(v)});RC.open.forEach(function(v){v.vno=rxVno(v)});
-  $("v-recon").classList.remove("loading");$("rx-upd").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+".";rxControls();renderRecon()}).catch(function(e){$("v-recon").classList.remove("loading");toast(e.message,true)})}
+  $("v-recon").classList.remove("loading");$("rx-upd").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+".";rxControls();renderRecon();ready("recon")}).catch(function(e){$("v-recon").classList.remove("loading");fail("recon",e,0)})}
 $("rx-refresh").onclick=loadRecon;
 function rxRangeKey(){var t=rxToday();return !RCF.from&&!RCF.to?"all":RCF.from===t&&RCF.to===t?"today":RCF.from===dshift(t,-1)&&RCF.to===RCF.from?"yday":RCF.from===dshift(t,-6)&&RCF.to===t?"7":""}
 function rxHas(o){return Object.keys(o).length>0}
@@ -1315,7 +1542,7 @@ function linkRow(label,src){var url=location.origin+LPAGE+"?src="+src,tr=el("tr"
   var x=el("td","num"),b=el("button","btn ghost sm","Copy");b.type="button";b.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){toast("Copied the "+label+" link")}).catch(function(){prompt("Copy this link",url)})};x.appendChild(b);tr.appendChild(x);return tr}
 function fillLinks(){var L=$("links");L.innerHTML="";PLACES.forEach(function(p){L.appendChild(linkRow(p[0],p[1]))})}
 [].forEach.call(document.querySelectorAll("#l-page .chip"),function(b){b.onclick=function(){LPAGE=b.dataset.p;[].forEach.call(document.querySelectorAll("#l-page .chip"),function(x){x.setAttribute("aria-pressed",x===b)});fillLinks()}});
-function loadCampaign(){if(!$("links").children.length)fillLinks();
+function loadCampaign(){ready("campaign");if(!$("links").children.length)fillLinks();
   if(DEMO){showPrices();return}fetch("/api/shops",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){showPrices(d.prices)}).catch(function(){})}
 var PRF=[["pr-whole","price_whole","whole",10500],["pr-fillet","price_fillet","fillet",17000]];
 function showPrices(p){p=p||{};PRF.forEach(function(f){$(f[0]).value=(+p[f[2]]||f[3]).toLocaleString("en-US")})}
@@ -1327,12 +1554,12 @@ $("f-pr").addEventListener("submit",function(e){e.preventDefault();var vals=PRF.
 $("f-link").addEventListener("submit",function(e){e.preventDefault();var s=$("l-src").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");if(!s)return;$("links").insertBefore(linkRow($("l-src").value.trim(),s),$("links").firstChild);$("l-src").value=""});
 
 /* ---------- Team ---------- */
-function loadTeam(){rpc("feast_admin_team").then(function(list){var T=$("team-rows");T.innerHTML="";var mine=ME.email;
+function loadTeam(){return rpc("feast_admin_team").then(function(list){ready("team");var T=$("team-rows");T.innerHTML="";var mine=ME.email;
   list.forEach(function(a){var tr=el("tr"),td=el("td"),nm=(a.name||"").trim();td.appendChild(el("div","shop-n",nm||a.email));
     var st=a.email===mine?"You":(a.signed_up?"Active":"Approved: has not created an account yet");td.firstChild.appendChild(el("span","tbadge r-"+(a.role||"admin"),ROLE_L[a.role||"admin"]));td.appendChild(el("span","sub",(nm?a.email+" · ":"")+st));tr.appendChild(td);
     var x=el("td","num"),eb=el("button","btn ghost sm","Edit name");eb.type="button";eb.onclick=function(){openName(a)};x.appendChild(eb);
     if(a.email!==mine){var rb=el("button","btn ghost sm","Access");rb.type="button";rb.style.marginLeft="6px";rb.onclick=function(){openRole(a)};x.appendChild(rb);var b=el("button","btn ghost sm","Remove");b.type="button";b.style.marginLeft="6px";b.onclick=function(){b.disabled=true;rpc("feast_admin_set_access",{p_email:a.email,p_active:false}).then(function(){toast(a.email+" removed");loadTeam()}).catch(function(e){b.disabled=false;toast(e.message,true)})};x.appendChild(b)}
-    tr.appendChild(x);T.appendChild(tr)})}).catch(function(e){toast(e.message,true)})}
+    tr.appendChild(x);T.appendChild(tr)})}).catch(function(e){fail("team",e,0)})}
 var RED=null,RPICK="",TROLE="";
 function roPick(r){RPICK=r;[].forEach.call(document.querySelectorAll("#ro-opts .ropt"),function(o){o.setAttribute("aria-pressed",o.dataset.r===r)})}
 function openRole(a){RED=a;$("ro-sub").textContent="What "+((a.name||"").trim()||a.email)+" can see and do.";roPick(a.role||"admin");msg("ro-msg","");$("ro-save").disabled=false;$("dlg-role").showModal()}
@@ -1362,7 +1589,8 @@ function demoP(){if(demoP.P)return demoP.P;var AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456
   P.mk("CFO",10,40,"Banks and insurers");P.mk("Joseph Kaaria",20,60);P.mk("Eugene Kisheija",8,60);P.mk("Joel Mwalye",6,57,"Upcountry partners");P.mk("Commercial Director",6,50);
   P.v[0].issued_to="Stanbic Bank – Mary (Finance)";P.v[0].print_to="Mary, Stanbic Bank";P.v[2].print_to="Florence, Victoria Resort Hotel Entebbe Ltd(Protea)";P.v[1].redeemed_at="2026-12-22T08:15:00Z";P.v[1].shop="Ntinda";P.v[1].redeemed_name="Sarah";P.v[1].redeemed_via="shop";P.v[12].redeemed_at="2026-12-23T10:40:00Z";P.v[12].shop="Bukoto";P.v[12].redeemed_name="Joan";P.v[12].redeemed_via="shop";P.v[3].voided_at="2026-12-21T09:00:00Z";
   return demoP.P=P}
-function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala","Kajjansi","Kansanga","Kireka","Kisasi","Kitebi","Ntinda","Wandegeya"];
+var DSLOW=DEMO&&+(/[?&]slow=(\d+)/.exec(location.search)||[])[1]||0,DFAIL=DEMO&&(/[?&]fail=([\w,]+)/.exec(location.search)||[])[1]||"";
+function demo(fn,a){if(DFAIL&&DFAIL.split(",").indexOf(fn)>-1)return new Promise(function(ok,no){setTimeout(function(){var e=new Error("No connection. Check your internet, then try again.");e.offline=true;no(e)},DSLOW)});var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala","Kajjansi","Kansanga","Kireka","Kisasi","Kitebi","Ntinda","Wandegeya"];
   if(!demo.s)demo.s=names.map(function(n,i){return {id:n.toLowerCase(),name:n,lat:.3+i/100,lng:32.6,phone:(n==="Gulu"||n==="Kisasi")?"":"07"+(69443189+i*1111),pin_confirmed:n!=="Kisasi",active:n!=="Kitebi"}});
   var r;if(!demo.me){var dr=(location.search.match(/[?&]role=(admin|overview|recon)\b/)||[])[1]||"admin";demo.me={email:"you@biyinzika.co.ug",name:"Charles",admin:dr==="admin",role:dr}}
   if(/^feast_admin_(check|redeem)_voucher$/.test(fn)&&/^PG/i.test(a&&a.p_code||"")){var pv=demoP().v.filter(function(v){return v.code===a.p_code.toUpperCase()&&!v.voided_at})[0];
@@ -1427,7 +1655,7 @@ function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala",
     else if(fn==="feast_admin_shop_set_pin"){if(Object.keys(P.k).some(function(id){return id!==a.p_shop&&P.k[id].pin===a.p_pin}))return Promise.reject(new Error("Another shop already uses that PIN. Choose a different one."));(P.k[a.p_shop]||(P.k[a.p_shop]={})).pin=a.p_pin;P.k[a.p_shop].given=null;r={ok:true}}}
   else if(fn==="feast_admin_locked"){r=(demoP().locked||[]).slice()}
   else if(fn==="feast_admin_unlock"){var P2=demoP();P2.locked=(P2.locked||[]).filter(function(l){return l.device!==a.p_device});r={ok:true}}
-  else r=true;return Promise.resolve(r)}
+  else r=true;return DSLOW?new Promise(function(ok){setTimeout(function(){ok(r)},DSLOW)}):Promise.resolve(r)}
 
 /* ---------- Start ---------- */
 (function(){
@@ -1439,7 +1667,7 @@ function demo(fn,a){var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala",
     if(ty==="magiclink"||ty==="signup"||ty==="invite"){$("n-title").textContent="Set your password";$("n-sub").hidden=false;authView("a-new");return}}
   else if(h.get("error_description")){history.replaceState(null,"",location.pathname);authView("a-main");msg("a-msg",h.get("error_description").replace(/\+/g," "),"err");return}
   if(DEMO){S={email:"you@biyinzika.co.ug",expires_at:Date.now()+1e9};enter();return}
-  if(S)enter();else authView("a-main");
+  if(S)enter();else{authView("a-main");try{var nt=sessionStorage.getItem(NOTE);if(nt){sessionStorage.removeItem(NOTE);msg("a-msg",nt,"err")}}catch(e){}}
 })();
 </script>
 </body>
