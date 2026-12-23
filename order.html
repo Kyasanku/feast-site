@@ -300,7 +300,7 @@ function drawVoucher(v){var code=v.code,kg=v.kg;
     /* the For and From labels are redrawn higher than in the artwork, to leave more room above the message */
     x.fillStyle="rgb(10,87,139)";x.fillRect(500,OY+66,300,44);x.fillRect(1140,OY+66,130,44);
     x.font="700 29px \"Open Sans\", Montserrat, sans-serif";x.fillStyle="#fff";x.fillText("This Feast is for:",511,OY+58);x.fillText("From:",1154,OY+58);
-    var t=fitLine(x,to,600,64,30,"900");x.fillStyle=YEL;x.fillText(t,511,OY+112);
+    var t=fitLine(x,to,600,44,28,"800");x.fillStyle=YEL;x.fillText(t,511,OY+112);
     t=fitLine(x,from,390,40,24,"800");x.fillStyle="#fff";x.fillText(t,1154,OY+112);
     /* message, centred in the cream panel; the font shrinks until it fits in up to 4 lines */
     x.textAlign="center";
