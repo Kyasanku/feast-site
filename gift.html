@@ -174,7 +174,7 @@ body.tm{padding-top:36px}
 .pst{margin-top:10px}
 #big{margin-top:12px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#F0F0F5;border-radius:13px;padding:4px;margin-bottom:12px}
 .modes button{min-height:44px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute)}.modes button[aria-pressed=true]{background:#fff;color:var(--blue);font-weight:800;box-shadow:0 0 0 1px var(--line)}
-#big-pk{margin-top:10px}#big-pk .modes{margin-bottom:4px}#big textarea.in{min-height:150px}#big .cnt.ok{color:#0A7A3C}#big .lnk{white-space:normal;text-align:left}
+#big textarea.in{min-height:150px}#big .cnt.ok{color:#0A7A3C}#big .lnk{white-space:normal;text-align:left}
 .pst textarea.in{min-height:110px}
 .pst .row2{grid-template-columns:1fr 1fr;margin-top:8px}
 .who-f{margin-top:18px;gap:16px}
@@ -238,13 +238,13 @@ body.tm{padding-top:36px}
 
     <section class="sec" aria-labelledby="h-who">
       <h2 id="h-who">Who is it for?</h2>
-      <p class="hint" id="who-hint">One name on the voucher, e.g. Maama, Bestie, Jjajja.</p>
+      <p class="hint" id="who-hint">The name on the voucher, e.g. Maama, Bestie, Jjajja.</p>
       <div class="pst" id="pst" hidden>
         <div class="pst-l"><button type="button" class="lnk" id="pst-t" aria-expanded="false" aria-controls="pst-b">Paste a list of names</button><button type="button" class="lnk" id="same-t" aria-expanded="false" aria-controls="same-b">Same name on all</button></div>
         <p class="hint" id="pst-n" role="status"></p>
         <div id="same-b" hidden>
           <label for="same-in" style="margin-top:6px">One name for every voucher, e.g. Team</label>
-          <div class="same-r"><input class="in" id="same-in" type="text" maxlength="15" autocomplete="off" spellcheck="false" autocapitalize="words" placeholder="One name"><button class="btn b-blue" type="button" id="same-go">Apply</button></div>
+          <div class="same-r"><input class="in" id="same-in" type="text" maxlength="30" autocomplete="off" spellcheck="false" autocapitalize="words" placeholder="e.g. Team"><button class="btn b-blue" type="button" id="same-go">Apply</button></div>
         </div>
         <div id="pst-b" hidden>
           <label for="pst-in" style="margin-top:6px">Names separated by commas, in the same order as the vouchers below</label>
@@ -254,10 +254,9 @@ body.tm{padding-top:36px}
       </div>
       <div id="big" hidden>
         <div class="modes" role="group" aria-label="How to add names"><button type="button" data-m="same" aria-pressed="true">Same name on all</button><button type="button" data-m="list" aria-pressed="false">Different names</button></div>
-        <div id="big-same"><label for="big-in">Name on every voucher</label><input class="in" id="big-in" type="text" maxlength="15" autocomplete="off" spellcheck="false" autocapitalize="words" placeholder="e.g. Team"></div>
+        <div id="big-same"><label for="big-in">Name on every voucher</label><input class="in" id="big-in" type="text" maxlength="30" autocomplete="off" spellcheck="false" autocapitalize="words" placeholder="e.g. Team"></div>
         <div id="big-list" hidden><label for="big-tx">Type or paste the names, separated by commas</label><textarea class="in" id="big-tx" rows="6" autocomplete="off" spellcheck="false" placeholder="Brian, Aisha, Joseph"></textarea>
           <div class="cnt2"><span class="mh" id="big-h"></span><span class="cnt" id="big-c" role="status"></span></div>
-          <div id="big-pk" hidden><label>Which name should be printed?</label><div class="modes" role="group" aria-label="Which name should be printed"><button type="button" data-p="first" aria-pressed="true"></button><button type="button" data-p="last" aria-pressed="false"></button></div></div>
           <button type="button" class="lnk" id="big-ed" aria-expanded="false" aria-controls="rows">Edit one by one or add own messages</button></div>
       </div>
       <div class="rows" id="rows" aria-live="polite"></div>
@@ -320,7 +319,9 @@ var QS=(function(){try{return new URLSearchParams(location.search)}catch(e){retu
 var TEST=FILE||QS.get("test")==="1";
 /* who each voucher is for: one row per voucher, keyed by size and position so names survive quantity changes */
 var WHO={};
-function oneName(v){return (v||"").replace(/\s+/g,"").slice(0,15)}
+/* a name as it will be printed: full names are fine, up to 30 characters */
+function typing(v){return (v||"").replace(/\s+/g," ").replace(/^ /,"").slice(0,30)}
+function oneName(v){return typing(v).trim()}
 function rowsList(){var s=calc(),out=[];[[1,s.a],[2,s.b],[3,s.c]].forEach(function(p){for(var i=0;i<p[1];i++)out.push({kg:p[0],key:p[0]+"-"+i})});return out}
 function rowOf(key){return WHO[key]||(WHO[key]={name:"",msg:"",own:false})}
 /* larger orders: one name for all, or one box for the whole list, instead of a field per voucher */
@@ -331,30 +332,27 @@ function bigApply(){var N=bigNames();rowsList().forEach(function(r,i){rowOf(r.ke
 function bigFromRows(){var a=rowsList().map(function(r){return oneName(rowOf(r.key).name)});while(a.length&&!a[a.length-1])a.pop();return a}
 function bigCount(){var n=rowsList().length,k=bigNames().length,c=$("big-c");c.textContent=k>n?(k-n)+" more names than vouchers":k+" of "+n+" names";c.classList.toggle("ok",k===n);c.classList.toggle("full",k>n);
   var s=calc();$("big-h").textContent=(s.a?1:0)+(s.b?1:0)+(s.c?1:0)>1?"First names go on the smallest vouchers.":""}
-function bigPick(){var f=$("big-tx").value.split(/[\n,;]+/).map(lineWords).filter(function(w){return w.length>1})[0];$("big-pk").hidden=BED||!f;if(!f)return;
-  [].forEach.call(document.querySelectorAll("#big-pk button"),function(b){b.textContent=oneName(b.dataset.p==="last"?f[f.length-1]:f[0]);b.setAttribute("aria-pressed",b.dataset.p===PICK)})}
 function renderBig(){var on=isBig();$("big").hidden=!on;if(!on)return;$("big-same").hidden=BM!=="same";$("big-list").hidden=BM!=="list";
   [].forEach.call(document.querySelectorAll(".modes [data-m]"),function(b){b.setAttribute("aria-pressed",b.dataset.m===BM)});$("big-ed").textContent=BED?"Back to the list":"Edit one by one or add own messages";$("big-ed").setAttribute("aria-expanded",BED);
-  ["big-tx"].forEach(function(i){$(i).hidden=BED});document.querySelector("#big-list label").hidden=BED;document.querySelector("#big-list .cnt2").hidden=BED;bigCount();bigPick()}
+  ["big-tx"].forEach(function(i){$(i).hidden=BED});document.querySelector("#big-list label").hidden=BED;document.querySelector("#big-list .cnt2").hidden=BED;bigCount()}
 [].forEach.call(document.querySelectorAll(".modes [data-m]"),function(b){b.onclick=function(){if(BM===b.dataset.m)return;BM=b.dataset.m;BED=false;renderRows();$(BM==="same"?"big-in":"big-tx").focus()}});
-$("big-in").addEventListener("input",function(){var v=oneName(this.value);if(v!==this.value)this.value=v});
-$("big-tx").addEventListener("input",function(){bigApply();bigCount();bigPick()});
-[].forEach.call(document.querySelectorAll("#big-pk button"),function(b){b.onclick=function(){PICK=b.dataset.p;bigApply();bigPick()}});
+$("big-in").addEventListener("input",function(){var v=typing(this.value);if(v!==this.value)this.value=v});
+$("big-tx").addEventListener("input",function(){bigApply();bigCount()});
 $("big-ed").addEventListener("click",function(){if(BED)$("big-tx").value=bigFromRows().join(", ");else bigApply();BED=!BED;renderRows()});
 var WASBIG=false;
 function renderRows(){var L=rowsList(),R=$("rows"),n=L.length,big=n>=BIG;R.innerHTML="";
   if(big&&!WASBIG&&!$("big-tx").value){var had=bigFromRows();if(had.some(Boolean)){$("big-tx").value=had.filter(Boolean).join(", ");BM="list"}}
   if(big&&BM==="list"&&!BED)bigApply();if(!big&&WASBIG&&BM==="same"&&$("big-in").value)L.forEach(function(r){var w=rowOf(r.key);if(!w.name)w.name=oneName($("big-in").value)});WASBIG=big;renderBig();
   R.hidden=big&&!(BM==="list"&&BED);
-  $("pst").hidden=n<2||big;$("who-hint").textContent=big?"Every voucher carries a name.":n>1?"Add one name for each voucher, e.g. Brian, Aisha, Maama.":"One name on the voucher, e.g. Maama, Bestie, Jjajja.";
+  $("pst").hidden=n<2||big;$("who-hint").textContent=big?"Every voucher carries a name.":n>1?"Add one name for each voucher, e.g. Brian, Aisha, Maama.":"The name on the voucher, e.g. Maama, Bestie, Jjajja.";
   $("l-msg").firstChild.textContent=n>1?"A message for everyone ":"A short message ";
   if(!n){R.appendChild(el("p","empty","Choose your vouchers above first."));return}
   if(R.hidden)return;
   L.forEach(function(r,i){var w=rowOf(r.key),row=el("div","wr"+(n===1?" solo":"")),top=el("div","wr-t");
     var b=el("span","wb",r.kg+" kg");b.appendChild(el("small","","#"+(i+1)));b.setAttribute("aria-hidden","true");top.appendChild(b);
-    var inp=el("input","in");inp.type="text";inp.maxLength=15;inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("autocapitalize","words");
-    inp.placeholder=n>1?"Name":"One name";inp.value=w.name;inp.setAttribute("aria-label",n>1?"Name for voucher "+(i+1)+", "+r.kg+" kg":"This Feast is for");
-    inp.addEventListener("input",function(){var v=oneName(inp.value);if(v!==inp.value)inp.value=v;w.name=v});top.appendChild(inp);
+    var inp=el("input","in");inp.type="text";inp.maxLength=30;inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("autocapitalize","words");
+    inp.placeholder="Name";inp.value=w.name;inp.setAttribute("aria-label",n>1?"Name for voucher "+(i+1)+", "+r.kg+" kg":"This Feast is for");
+    inp.addEventListener("input",function(){var v=typing(inp.value);if(v!==inp.value)inp.value=v;w.name=v});top.appendChild(inp);
     var ta=el("textarea","in");ta.maxLength=120;ta.rows=2;ta.placeholder="Their own message";ta.value=w.msg;ta.hidden=!w.own||n===1;ta.setAttribute("aria-label","Own message for voucher "+(i+1));
     ta.addEventListener("input",function(){w.msg=ta.value});
     if(n>1){var t=el("button","lnk wm",w.own?"Remove message":"Own message");t.type="button";
@@ -363,17 +361,14 @@ function renderRows(){var L=rowsList(),R=$("rows"),n=L.length,big=n>=BIG;R.inner
 function recipients(){var one=isBig()&&BM==="same"?oneName($("big-in").value):"";return rowsList().map(function(r){var w=rowOf(r.key);if(one)return {kg:r.kg,name:one,message:""};return {kg:r.kg,name:oneName(w.name),message:w.own?w.msg.trim().slice(0,120):""}})}
 $("pst-t").addEventListener("click",function(){var o=$("pst-b").hidden;$("pst-b").hidden=!o;this.setAttribute("aria-expanded",o);if(o){$("same-b").hidden=true;$("same-t").setAttribute("aria-expanded","false");$("pst-in").focus()}});
 $("pst-x").addEventListener("click",function(){$("pst-b").hidden=true;$("pst-t").setAttribute("aria-expanded","false")});
-/* lists copied from Excel can carry row numbers and a heading; PICK says which part of a full name is printed */
-var PICK="first";
-function lineWords(t){var w=(t||"").trim().replace(/^\d+\s*[.):-]?\s*/,"").split(/\s+/).filter(Boolean);if(w.length===1&&/^names?$/i.test(w[0]))return [];if(w.length>1&&TITLES.test(w[0]))w.shift();return w}
-function lineName(t){var w=lineWords(t);return oneName((PICK==="last"?w[w.length-1]:w[0])||"")}
-var TITLES=/^(mr|mrs|ms|miss|dr|hon|eng|prof|rev|pr|madam|sir|mama|maama|mzee|jjajja)\.?$/i;
+/* lists copied from Excel can carry row numbers and a heading */
+function lineName(t){t=(t||"").trim().replace(/^\d+\s*[.):-]?\s*/,"");return /^names?$/i.test(t)?"":oneName(t)}
 $("pst-go").addEventListener("click",function(){var names=$("pst-in").value.split(/[\n,;]+/).map(lineName).filter(Boolean),L=rowsList();
   L.forEach(function(r,i){if(i<names.length)rowOf(r.key).name=names[i]});renderRows();$("pst-b").hidden=true;$("pst-t").setAttribute("aria-expanded","false");
   var extra=names.length-L.length,filled=Math.min(names.length,L.length);
   $("pst-n").textContent=extra>0?filled+" names filled. You pasted "+extra+" more than you have vouchers: add vouchers above, then paste again.":filled+(filled===1?" name":" names")+" filled. Check them below.";});
 $("same-t").addEventListener("click",function(){var o=$("same-b").hidden;$("same-b").hidden=!o;this.setAttribute("aria-expanded",o);if(o){$("pst-b").hidden=true;$("pst-t").setAttribute("aria-expanded","false");$("same-in").focus()}});
-$("same-in").addEventListener("input",function(){var v=oneName(this.value);if(v!==this.value)this.value=v});
+$("same-in").addEventListener("input",function(){var v=typing(this.value);if(v!==this.value)this.value=v});
 $("same-go").addEventListener("click",function(){var v=oneName($("same-in").value);if(!v){$("same-in").focus();return}var L=rowsList();L.forEach(function(r){rowOf(r.key).name=v});renderRows();$("same-b").hidden=true;$("same-t").setAttribute("aria-expanded","false");$("pst-n").textContent="“"+v+"” added to all "+L.length+" vouchers."});
 $("buyer").addEventListener("input",function(){var f=(this.value.trim().split(/\s+/)[0]||"").slice(0,15);$("sender").placeholder=f||"Your first name"});
 $("message").addEventListener("input",function(){var n=this.value.length,c=$("msg-cnt");c.textContent=n+" / 120";c.classList.toggle("full",n>=120)});

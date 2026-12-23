@@ -29,7 +29,7 @@ module.exports = async (req, res) => {
   const test = b.test === true, cfg = await config();
   if (!cfg.open && !test) return res.status(403).json({ message: "Voucher sales are not open yet." });
   const buyer = text(b.buyer, 80), message = text(b.message, 120), sender = text(b.sender, 15);
-  const oneName = (v) => text(v, 40).replace(/\s+/g, "").slice(0, 15);
+  const oneName = (v) => text(v, 30);
   let phone = text(b.phone, 24).replace(/[^0-9+]/g, "");
   if (/^0[0-9]{9}$/.test(phone)) phone = "+256" + phone.slice(1);
   const q1 = qty(b.qty_1kg), q2 = qty(b.qty_2kg), q3 = qty(b.qty_3kg);

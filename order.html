@@ -286,7 +286,7 @@ function wrap(x,text,maxW){var words=text.split(/\s+/),lines=[],cur="";
     var t=cur?cur+" "+w:w;if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);return lines}
 var DEFAULT_MSG="Enjoy the Feast this festive season!";
 function one(v){return ((v||"").trim().split(/\s+/)[0]||"").slice(0,15)}
-function vTo(v){var d=CUR||{};return one(v.recipient!=null?v.recipient:d.recipient)}
+function vTo(v){var d=CUR||{};return ((v.recipient!=null?v.recipient:d.recipient)||"").replace(/\s+/g," ").trim().slice(0,30)}
 function drawVoucher(v){var code=v.code,kg=v.kg;
   var d=CUR||{},to=vTo(v)||"You",from=(d.sender||"").replace(/\s+/g," ").trim().slice(0,15)||one(d.buyer)||"A friend",msg=((v.message||d.message||"")+"").replace(/\s+/g," ").trim().slice(0,120)||DEFAULT_MSG;
   return base().then(function(a){
