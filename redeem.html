@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0A578B">
-<title>Redeem partner vouchers · Pearl Chicken</title>
+<title>Redeem vouchers · Pearl Chicken</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,7 +76,7 @@ label{display:block;font-weight:700;font-size:13.5px;color:var(--mute);margin:18
 </style>
 </head>
 <body>
-<header class="top"><img src="logo.png" alt="Pearl Chicken"><div><b id="shop">Pearl Chicken</b><span>Partner gift vouchers</span></div><button id="lock" type="button" hidden>Lock</button></header>
+<header class="top"><img src="logo.png" alt="Pearl Chicken"><div><b id="shop">Pearl Chicken</b><span>Gift vouchers</span></div><button id="lock" type="button" hidden>Lock</button></header>
 <div class="strip"></div>
 <main>
   <!-- PIN -->
@@ -108,10 +108,10 @@ label{display:block;font-weight:700;font-size:13.5px;color:var(--mute);margin:18
     <div class="who"><span>Serving as <b id="me"></b></span><button id="me-ch" type="button">Not you?</button></div>
     <div class="card">
       <h1>Check a voucher</h1>
-      <p class="sub">Enter the code on the voucher.</p>
+      <p class="sub">Enter the PC or PG code on the voucher.</p>
       <form id="f-chk" autocomplete="off" novalidate>
         <label for="code" class="vh" style="position:absolute;left:-9999px">Voucher code</label>
-        <input class="in code" id="code" placeholder="PG5-XXXXXX" maxlength="10" autocapitalize="characters" autocorrect="off" spellcheck="false" style="margin-top:16px">
+        <input class="in code" id="code" placeholder="PC1-XXXXXX" maxlength="10" autocapitalize="characters" autocorrect="off" spellcheck="false" style="margin-top:16px">
 
       </form>
     </div>
@@ -135,7 +135,7 @@ function shopName(n){return /shop$/i.test(n)?n:n+" Shop"}
 function when(iso){var d=new Date(iso);return isNaN(d)?"":d.toLocaleString("en-GB",{timeZone:"Africa/Kampala",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})}
 function normCode(v){var r=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,9);return r.length>3?r.slice(0,3)+"-"+r.slice(3):r}
 
-function setShop(n){SHOP=n||"";$("shop").textContent=SHOP?shopName(SHOP):"Pearl Chicken";document.title=SHOP?"Redeem · "+shopName(SHOP):"Redeem partner vouchers · Pearl Chicken";ss("rp_shop",SHOP)}
+function setShop(n){SHOP=n||"";$("shop").textContent=SHOP?shopName(SHOP):"Pearl Chicken";document.title=SHOP?"Redeem · "+shopName(SHOP):"Redeem vouchers · Pearl Chicken";ss("rp_shop",SHOP)}
 function toLocked(){PIN="";ss("rp_pin","");setShop("");$("lk-code").textContent=DEV.slice(-4);view("v-locked")}
 $("lk-retry").onclick=function(){toLock()};
 function toLock(m){PIN="";ss("rp_pin","");setShop("");$("pin").value="";$("nm").value=NAME||ls("rp_name")||"";$("lock-msg").textContent=m||"";view("v-lock");setTimeout(function(){($("nm").value?$("pin"):$("nm")).focus()},0)}
@@ -158,11 +158,11 @@ $("code").addEventListener("input",function(){var v=normCode(this.value);if(v!==
 
 function dl(rows){var d=el("dl","dl");rows.forEach(function(r){if(!r[1])return;d.appendChild(el("dt","",r[0]));d.appendChild(el("dd",r[2]||"",r[1]))});return d}
 function card(tone,title,doText){var c=el("div","res r-"+tone),h=el("h2"),i=el("i");i.setAttribute("aria-hidden","true");i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">'+IC[tone]+'</svg>';h.appendChild(i);h.appendChild(document.createTextNode(title));c.appendChild(h);if(doText)c.appendChild(el("p","do",doText));return c}
-function gift(d){return d.kg+" kg Mixed Portions"}
+function gift(d){return d.gift?(d.kg===1?"one 1 kg pack":(d.kg===2?"two":"three")+" 1 kg packs")+" of Mixed Portions":d.kg+" kg Mixed Portions"}
 function show(d,err,code){var R=$("res");R.innerHTML="";var c;
   if(err){c=card("none","Could not check",err);if(code){var rt=el("button","btn","Try again");rt.type="button";rt.onclick=function(){check(code)};c.appendChild(rt)}}
-  else if(d.public){c=card("none","Not a partner voucher","Call head office.")}
   else if(!d.found){c=card("none","Code not found","Check it and try again.")}
+  else if(d.test){c=card("bad","Test voucher","Do not hand anything over.");c.appendChild(dl([["Code",d.code,"cd"]]))}
   else if(d.redeemed_at){c=card("bad","Already redeemed","Do not hand anything over.");c.appendChild(dl([["Code",d.code,"cd"],["Redeemed",when(d.redeemed_at)],["At",d.shop?shopName(d.shop):""],["By",d.redeemed_name]]))}
   else if(d.expired){c=card("bad","Expired","Do not hand anything over.");c.appendChild(dl([["Code",d.code,"cd"]]))}
   else{c=card("ok","Valid voucher","Hand over "+gift(d));c.appendChild(dl([["Code",d.code,"cd"]]));
