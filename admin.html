@@ -744,6 +744,18 @@ section:not(#v-recon) .chkp #c-tiles .kpi{display:grid;grid-template-columns:52p
 .av-s{display:flex;flex-direction:column;gap:5px;align-items:flex-end}.av-s b{font-weight:550;font-size:14px;white-space:nowrap;background:var(--b1);color:var(--blue);border-radius:8px;padding:6px 12px;font-variant-numeric:tabular-nums}.av-s .hot{background:var(--blue-f);color:#fff}
 .av-ok{border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--mute)}.av-m{margin-top:12px}.sh-a{background:var(--b1);color:var(--blue);border-radius:10px;padding:11px 14px;margin-bottom:14px;font-size:13.5px;font-weight:500}
 @media (max-width:700px){.adv{margin-top:26px}.av-h .chips{width:100%}.av-h .chip{flex:1;min-height:38px}.av{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}.av-w{grid-column:1/-1;grid-row:2;font-size:13.5px;margin-top:4px}.av-s{grid-column:2;grid-row:1}}
+/* Reconciliation, not yet redeemed: the same two tables, now level with each other and inside the screen. Long lists scroll in place. */
+#rx-body.rx-openv{align-items:start}
+.rx-openv #rx-c-giver,.rx-openv #rx-list-card{display:flex;flex-direction:column;min-width:0}
+.rx-openv #rx-c-giver .rx-h,.rx-openv #rx-list-card .rx-h{min-height:40px;padding-bottom:0;flex-wrap:nowrap}.rx-openv .rx-h .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rx-body.rx-openv #rx-c-giver .tscroll,#rx-body.rx-openv #rx-list-card .tscroll{max-height:clamp(340px,calc(100vh - 330px),620px);flex:none;margin:10px 0 0;padding:0 10px 0 0;border-bottom:1px solid var(--line)}
+.rx-openv #rx-c-giver td,.rx-openv #rx-list-card td{padding-top:10px;padding-bottom:10px;vertical-align:middle}
+.rx-openv #rx-c-giver th,.rx-openv #rx-list-card th{height:38px;vertical-align:middle}
+#rx-body.rx-openv #rx-t-list :is(th,td):nth-child(3){padding-left:0}
+.rx-openv #rx-giver tr.tot td{position:sticky;bottom:0;background:var(--card);border-bottom:0;border-top:0;box-shadow:inset 0 1px 0 var(--ln2)}
+.rx-openv #rx-list-card .pager{padding-top:12px}
+@media (max-width:1180px){#rx-body.rx-openv #rx-c-giver .tscroll{max-height:340px}#rx-body.rx-openv #rx-list-card .tscroll{max-height:min(560px,70vh)}}
+@media (max-width:560px){.rx-openv #rx-c-giver .rx-h .sub{display:none}}
 /* side sheet */
 dialog.sheet{margin:0 0 0 auto;height:100vh;height:100dvh;max-height:none;max-width:none;width:min(440px,100vw);border-radius:16px 0 0 16px;overflow:hidden}
 dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet .2s cubic-bezier(.2,.8,.3,1)}@keyframes sheet{from{transform:translateX(48px);opacity:0}}
