@@ -247,15 +247,15 @@ body.tm{padding-top:36px}
           <div class="same-r"><input class="in" id="same-in" type="text" maxlength="15" autocomplete="off" spellcheck="false" autocapitalize="words" placeholder="One name"><button class="btn b-blue" type="button" id="same-go">Apply</button></div>
         </div>
         <div id="pst-b" hidden>
-          <label for="pst-in" style="margin-top:6px">One name per line, in the same order as the vouchers below</label>
-          <textarea class="in" id="pst-in" rows="5" autocomplete="off" spellcheck="false" placeholder="Brian&#10;Aisha&#10;Joseph"></textarea>
+          <label for="pst-in" style="margin-top:6px">Names separated by commas, in the same order as the vouchers below</label>
+          <textarea class="in" id="pst-in" rows="5" autocomplete="off" spellcheck="false" placeholder="Brian, Aisha, Joseph"></textarea>
           <div class="row2"><button class="btn b-ghost" type="button" id="pst-x">Cancel</button><button class="btn b-blue" type="button" id="pst-go">Fill the names</button></div>
         </div>
       </div>
       <div id="big" hidden>
         <div class="modes" role="group" aria-label="How to add names"><button type="button" data-m="same" aria-pressed="true">Same name on all</button><button type="button" data-m="list" aria-pressed="false">Different names</button></div>
         <div id="big-same"><label for="big-in">Name on every voucher</label><input class="in" id="big-in" type="text" maxlength="15" autocomplete="off" spellcheck="false" autocapitalize="words" placeholder="e.g. Team"></div>
-        <div id="big-list" hidden><label for="big-tx">Type or paste the names, one per line</label><textarea class="in" id="big-tx" rows="6" autocomplete="off" spellcheck="false" placeholder="Brian&#10;Aisha&#10;Joseph"></textarea>
+        <div id="big-list" hidden><label for="big-tx">Type or paste the names, separated by commas</label><textarea class="in" id="big-tx" rows="6" autocomplete="off" spellcheck="false" placeholder="Brian, Aisha, Joseph"></textarea>
           <div class="cnt2"><span class="mh" id="big-h"></span><span class="cnt" id="big-c" role="status"></span></div>
           <button type="button" class="lnk" id="big-ed" aria-expanded="false" aria-controls="rows">Edit one by one or add own messages</button></div>
       </div>
@@ -336,10 +336,10 @@ function renderBig(){var on=isBig();$("big").hidden=!on;if(!on)return;$("big-sam
 [].forEach.call(document.querySelectorAll(".modes button"),function(b){b.onclick=function(){if(BM===b.dataset.m)return;BM=b.dataset.m;BED=false;renderRows();$(BM==="same"?"big-in":"big-tx").focus()}});
 $("big-in").addEventListener("input",function(){var v=oneName(this.value);if(v!==this.value)this.value=v});
 $("big-tx").addEventListener("input",function(){bigApply();bigCount()});
-$("big-ed").addEventListener("click",function(){if(BED)$("big-tx").value=bigFromRows().join("\n");else bigApply();BED=!BED;renderRows()});
+$("big-ed").addEventListener("click",function(){if(BED)$("big-tx").value=bigFromRows().join(", ");else bigApply();BED=!BED;renderRows()});
 var WASBIG=false;
 function renderRows(){var L=rowsList(),R=$("rows"),n=L.length,big=n>=BIG;R.innerHTML="";
-  if(big&&!WASBIG&&!$("big-tx").value){var had=bigFromRows();if(had.some(Boolean)){$("big-tx").value=had.filter(Boolean).join("\n");BM="list"}}
+  if(big&&!WASBIG&&!$("big-tx").value){var had=bigFromRows();if(had.some(Boolean)){$("big-tx").value=had.filter(Boolean).join(", ");BM="list"}}
   if(big&&BM==="list"&&!BED)bigApply();if(!big&&WASBIG&&BM==="same"&&$("big-in").value)L.forEach(function(r){var w=rowOf(r.key);if(!w.name)w.name=oneName($("big-in").value)});WASBIG=big;renderBig();
   R.hidden=big&&!(BM==="list"&&BED);
   $("pst").hidden=n<2||big;$("who-hint").textContent=big?"Every voucher carries a name.":n>1?"Add one name for each voucher, e.g. Brian, Aisha, Maama.":"One name on the voucher, e.g. Maama, Bestie, Jjajja.";
