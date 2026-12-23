@@ -134,7 +134,8 @@ function view(v){["v-lock","v-locked","v-main"].forEach(function(i){$(i).hidden=
 function busy(b,on,label){b.disabled=on;if(on){b.dataset.t=b.textContent;b.innerHTML='<span class="spin"></span>'}else b.textContent=label||b.dataset.t||b.textContent}
 function shopName(n){return /shop$/i.test(n)?n:n+" Shop"}
 function when(iso){var d=new Date(iso);return isNaN(d)?"":d.toLocaleString("en-GB",{timeZone:"Africa/Kampala",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})}
-function normCode(v){var r=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,9);return r.length>3?r.slice(0,3)+"-"+r.slice(3):r}
+/* the third character is always a number: a letter that looks like it (I or L for 1, S for 5, Z for 2) is read as that number */
+function normCode(v){var r=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,9).replace(/^(P[CG])([ILSZ])/,function(m,p,c){return p+(c==="S"?"5":c==="Z"?"2":"1")});return r.length>3?r.slice(0,3)+"-"+r.slice(3):r}
 
 function setShop(n){SHOP=n||"";$("shop").textContent=SHOP?shopName(SHOP):"Pearl Chicken";document.title=SHOP?"Redeem · "+shopName(SHOP):"Redeem vouchers · Pearl Chicken";ss("rp_shop",SHOP)}
 function toLocked(){PIN="";ss("rp_pin","");setShop("");$("lk-code").textContent=DEV.slice(-4);view("v-locked")}
@@ -162,6 +163,7 @@ function card(tone,title,doText){var c=el("div","res r-"+tone),h=el("h2"),i=el("
 function gift(d){return d.gift?(d.kg===1?"one 1 kg pack":(d.kg===2?"two":"three")+" 1 kg packs")+" of Mixed Portions":d.kg+" kg Mixed Portions"}
 function show(d,err,code){var R=$("res");R.innerHTML="";var c;
   if(err){c=card("none","Could not check",err);if(code){var rt=el("button","btn","Try again");rt.type="button";rt.onclick=function(){check(code)};c.appendChild(rt)}}
+  else if(d.bad){c=card("none","Code not complete","Type all 9 letters and numbers, like PC1-ABC234.")}
   else if(!d.found){c=card("none","Code not found","Check it and try again.")}
   else if(d.test){c=card("bad","Test voucher","Do not hand anything over.");c.appendChild(dl([["Code",d.code,"cd"]]))}
   else if(d.redeemed_at){c=card("bad","Already redeemed","Do not hand anything over.");c.appendChild(dl([["Code",d.code,"cd"],["Redeemed",when(d.redeemed_at)],["At",d.shop?shopName(d.shop):""],["By",d.redeemed_name]]))}
@@ -186,7 +188,7 @@ function check(code){if(CHECKING)return;CHECKING=true;var R=$("res");R.innerHTML
   return api("check",{pin:PIN,code:code,name:NAME}).then(function(d){CHECKING=false;show(d)}).catch(function(e){CHECKING=false;R.innerHTML="";if(e.locked)return;if(LOCKERR.test(e.message))return toLock(e.message);show(null,e.message,code)})}
 $("f-chk").addEventListener("submit",function(e){e.preventDefault();if(CHECKING)return;var code=normCode($("code").value);$("code").value=code;
   if(!code){$("code").focus();return}
-  if(!CODE_OK.test(code)){show({found:false});return}
+  if(!CODE_OK.test(code)){show({bad:true});return}
   LASTAUTO=code;
   $("code").blur();check(code)});
 

@@ -1494,7 +1494,8 @@ $("o-csv").onclick=function(){var rows=[["Received","Buyer","Phone","For","1 kg"
 /* ---------- Redeem vouchers ---------- */
 var CODES=[],CST="all",CKG="all",CODE_RE=/^P(C[123]|G[25])-[A-HJ-NP-Z2-9]{6}$/,KGW=["","one","two","three"];
 function pad3(n){return ("00"+n).slice(-3)}
-function normCode(v){var r=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,9);return r.length>3?r.slice(0,3)+"-"+r.slice(3):r}
+/* the third character is always a number: a letter that looks like it (I or L for 1, S for 5, Z for 2) is read as that number */
+function normCode(v){var r=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,9).replace(/^(P[CG])([ILSZ])/,function(m,p,c){return p+(c==="S"?"5":c==="Z"?"2":"1")});return r.length>3?r.slice(0,3)+"-"+r.slice(3):r}
 function shopLabel(n){return n?(/shop$/i.test(n)?n:n+" Shop"):""}
 function loadCodes(q){return rpc("feast_admin_vouchers").then(function(r){r=r||[];var sm=same("redeem",r);CODES=r;if(!(q&&sm))paint("redeem",renderCodes,q);ready("redeem")}).catch(function(e){fail("redeem",e,q)})}
 function cshown(){var q=$("cq").value.trim().toLowerCase();
