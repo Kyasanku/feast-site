@@ -744,12 +744,6 @@ section:not(#v-recon) .chkp #c-tiles .kpi{display:grid;grid-template-columns:52p
 .av-s{display:flex;flex-direction:column;gap:5px;align-items:flex-end}.av-s b{font-weight:550;font-size:14px;white-space:nowrap;background:var(--b1);color:var(--blue);border-radius:8px;padding:6px 12px;font-variant-numeric:tabular-nums}.av-s .hot{background:var(--blue-f);color:#fff}
 .av-ok{border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--mute)}.av-m{margin-top:12px}.sh-a{background:var(--b1);color:var(--blue);border-radius:10px;padding:11px 14px;margin-bottom:14px;font-size:13.5px;font-weight:500}
 @media (max-width:700px){.adv{margin-top:26px}.av-h .chips{width:100%}.av-h .chip{flex:1;min-height:38px}.av{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}.av-w{grid-column:1/-1;grid-row:2;font-size:13.5px;margin-top:4px}.av-s{grid-column:2;grid-row:1}}
-/* reconciliation */
-.rx-pn .mt-b{margin-top:24px}.rx-ln{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mute)}
-.rx-vb{display:flex;align-items:center;gap:12px;margin:32px 0 16px}.rx-vb .sp{flex:1}.rx-vb .chip{min-height:36px;padding:0 14px}
-#v-recon #rx-body{display:block;margin:0}#v-recon #rx-p-list .tscroll{max-height:none;margin-top:0}#rx-p-list .pager{padding-top:14px}#rx-p-cards .gr{grid-template-columns:repeat(auto-fill,minmax(196px,1fr))}
-.fw-st{flex:none}.rx-fbar{padding-bottom:18px!important}
-@media (max-width:700px){#rx-p-cards .gr{grid-template-columns:repeat(2,minmax(0,1fr))}.rx-vb{flex-wrap:wrap;margin-top:24px}.rx-vb .chips{width:100%}.rx-vb .chip{flex:1;padding:0 6px}.rx-vb .sp{display:none}}
 /* side sheet */
 dialog.sheet{margin:0 0 0 auto;height:100vh;height:100dvh;max-height:none;max-width:none;width:min(440px,100vw);border-radius:16px 0 0 16px;overflow:hidden}
 dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet .2s cubic-bezier(.2,.8,.3,1)}@keyframes sheet{from{transform:translateX(48px);opacity:0}}
@@ -987,14 +981,21 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet .2s cubic-
       <div class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input class="in" id="rx-q" type="search" placeholder="Find a voucher by code, number, name or staff" aria-label="Find a voucher"><kbd>/</kbd></div>
       <div class="ptabs rx-tabs"><div class="rx-tl" id="rx-status" role="tablist"><button class="ptab" role="tab" data-f="redeemed" aria-selected="true" type="button">Redeemed<i id="rx-n-red"></i></button><button class="ptab" role="tab" data-f="open" aria-selected="false" type="button">Not yet redeemed<i id="rx-n-open"></i></button></div><button class="link" id="rx-reset" type="button" hidden>Reset filters</button></div>
       <div class="rx-fbar" id="rx-bar"><span id="rx-pills" style="display:contents"></span></div>
-      <div class="pn rx-pn" id="rx-top"></div>
-      <div class="at-g" id="rx-wait"></div>
-      <div class="rx-vb"><div class="chips" id="rx-view" role="group" aria-label="Show"></div><span class="sp"></span><button class="btn ghost sm" id="rx-csv" type="button">Download CSV</button></div>
+      <div class="kpis" id="rx-tiles"></div>
       <div id="rx-body">
-        <div class="gv" id="rx-p-cards"><div class="gr" id="rx-cards"></div><button class="link av-m" id="rx-zero" type="button" hidden></button></div>
-        <div id="rx-p-list" hidden>
-          <div id="rx-mob"></div>
-          <div class="tscroll" id="rx-tw"><table id="rx-t-list" class="vt"><thead><tr><th class="c-r" data-k="at" data-n="1"><button class="sortb" type="button">Redeemed</button></th><th class="c-r" data-k="shop"><button class="sortb" type="button">Shop</button></th><th data-k="vno"><button class="sortb" type="button">Voucher no.</button></th><th data-k="kg" data-n="1"><button class="sortb" type="button">Gift</button></th><th class="c-r" data-k="code"><button class="sortb" type="button">Code</button></th><th data-k="issuer"><button class="sortb" type="button">Given out by</button></th><th data-k="given_to"><button class="sortb" type="button">Given to</button></th><th class="c-r" data-k="redeemed_name"><button class="sortb" type="button">Redeemed by</button></th></tr></thead><tbody id="rx-list"></tbody></table></div>
+        <div class="card ppane" id="rx-c-shop">
+          <div class="rx-h"><h2>By shop</h2><span class="sub">Tap a shop to filter by it.</span><span class="sp"></span><button class="btn ghost sm" id="rx-csv-shop" type="button">Download CSV</button></div>
+          <div class="tscroll"><table id="rx-t-shop" class="vt" style="min-width:680px"><thead><tr><th data-k="shop"><button class="sortb" type="button">Shop</button></th><th class="num" data-k="n5" data-n="1"><button class="sortb" type="button">5 kg</button></th><th class="num" data-k="n2" data-n="1"><button class="sortb" type="button">2 kg</button></th><th class="num" data-k="n" data-n="1"><button class="sortb" type="button">Vouchers</button></th><th class="num" data-k="kg" data-n="1"><button class="sortb" type="button">Total kg</button></th><th>Share</th><th data-k="last" data-n="1"><button class="sortb" type="button">Last redeemed</button></th></tr></thead><tbody id="rx-shop"></tbody></table></div>
+        </div>
+        <div class="card ppane" id="rx-c-day"><div class="rx-h"><h2>By day</h2><span class="sub">Tap a day to filter by it.</span></div>
+          <div class="tscroll"><table id="rx-t-day" class="vt"><thead><tr><th data-k="day" data-n="1"><button class="sortb" type="button">Day</button></th><th class="num" data-k="n" data-n="1"><button class="sortb" type="button">Vouchers</button></th><th class="num" data-k="kg" data-n="1"><button class="sortb" type="button">Kg</button></th><th></th></tr></thead><tbody id="rx-day"></tbody></table></div></div>
+        <div class="card ppane" id="rx-c-wait" hidden><div class="rx-h"><h2>Checked at a shop, not redeemed<i id="rx-wait-n"></i></h2><span class="sub">Valid vouchers that left without their chicken.</span></div>
+          <div class="tscroll"><table class="vt" style="min-width:700px"><thead><tr><th>When</th><th>Shop</th><th>Voucher no.</th><th>Gift</th><th>Given out by</th><th>Given to</th><th>Follow up</th></tr></thead><tbody id="rx-wait"></tbody></table></div></div>
+        <div class="card ppane" id="rx-c-giver"><div class="rx-h"><h2>By giver</h2><span class="sub">Issued and left are all time.</span></div>
+          <div class="tscroll"><table id="rx-t-giver" class="vt"><thead><tr><th data-k="issuer"><button class="sortb" type="button">Given out by</button></th><th class="num" data-k="n" data-n="1"><button class="sortb" type="button">Issued</button></th><th class="num" data-k="r" data-n="1"><button class="sortb" type="button">Redeemed</button></th><th class="num" data-k="left" data-n="1"><button class="sortb" type="button">Left</button></th><th class="num" data-k="pct" data-n="1"><button class="sortb" type="button">Rate</button></th></tr></thead><tbody id="rx-giver"></tbody></table></div></div>
+        <div class="card ppane" id="rx-list-card">
+          <div class="rx-h"><h2><span id="rx-list-h">Redeemed vouchers</span><i id="rx-list-n"></i></h2><span class="sub" id="rx-list-sub"></span><span class="sp"></span><button class="btn ghost sm" id="rx-csv" type="button">Download CSV</button></div>
+          <div class="tscroll"><table id="rx-t-list" class="vt"><thead><tr><th class="c-r" data-k="at" data-n="1"><button class="sortb" type="button">Redeemed</button></th><th class="c-r" data-k="shop"><button class="sortb" type="button">Shop</button></th><th data-k="vno"><button class="sortb" type="button">Voucher no.</button></th><th data-k="kg" data-n="1"><button class="sortb" type="button">Gift</button></th><th class="c-r" data-k="code"><button class="sortb" type="button">Code</button></th><th data-k="issuer"><button class="sortb" type="button">Given out by</button></th><th data-k="given_to"><button class="sortb" type="button">Given to</button></th><th class="c-r" data-k="redeemed_name"><button class="sortb" type="button">Redeemed by</button></th></tr></thead><tbody id="rx-list"></tbody></table></div>
           <div class="pager"><span class="sub" id="rx-count"></span><span class="sp"></span><button class="btn ghost sm" id="rx-prev" type="button">Previous</button><button class="btn ghost sm" id="rx-next" type="button">Next</button></div>
         </div>
       </div>
@@ -1723,60 +1724,63 @@ function rxTop3(T,label,rows,none){var d=el("div","kpi rx-top3");d.appendChild(e
 function rxShops(F){var by={},only=rxHas(RCF.shops);RC.shops.forEach(function(n){if(!only||RCF.shops[n])by[n]={shop:n,n5:0,n2:0,n:0,kg:0,last:0}});
   F.forEach(function(v){var s=by[v.shop]||(by[v.shop]={shop:v.shop,n5:0,n2:0,n:0,kg:0,last:0});s["n"+v.kg]++;s.n++;s.kg+=v.kg;if(v.at>s.last)s.last=v.at});return Object.keys(by).map(function(k){return by[k]})}
 function rxPeriodL(){var k=rxRangeKey();return k==="all"?"All time":k==="today"?"Today":k==="yday"?"Yesterday":k==="7"?"Last 7 days":RCF.from&&RCF.to?(RCF.from===RCF.to?dlabel(RCF.from):dlabel(RCF.from)+" to "+dlabel(RCF.to)):RCF.from?"From "+dlabel(RCF.from):"Up to "+dlabel(RCF.to)}
-/* one view at a time: cards to see where things stand, or the vouchers themselves. Searching always shows the vouchers. */
-var RXV={redeemed:"shop",open:"giver"},RXZERO=false,RXN=15,RXM=matchMedia("(max-width:700px)");
-function rxView(){return RCF.q?"list":RXV[RCF.status]}
-function rxKinds(L){var a=0;L.forEach(function(v){if(v.kg===5)a++});return [a?num(a)+" × 5 kg":"",L.length-a?num(L.length-a)+" × 2 kg":""].filter(Boolean).join(", ")}
-function rxCard(P,name,right,sub,pct,foot,fn){var c=el("button","gc"),h=el("span","gc-h"),b=el("span","mt-b"),i=el("i");c.type="button";h.appendChild(el("b","",name));h.appendChild(el("em","",right));c.appendChild(h);c.appendChild(el("span","gc-s",sub));if(foot)c.appendChild(el("span","gc-s",foot));b.style.display="block";i.style.width=pct+"%";b.appendChild(i);c.appendChild(b);c.onclick=fn;P.appendChild(c)}
-function rxSheetList(P,L,by){L.forEach(function(v){evRow(P,v.given_to||"No name on voucher",[v.vno,v.code||"",v.shop&&by!=="shop"?rxShopL(v.shop):"","from "+v.issuer,v.redeemed_name?"by "+v.redeemed_name:"",v.redeemed_at?vwhen(v.redeemed_at):""].filter(Boolean).join(", "),v.kg+" kg",v.redeemed_at?"ok":"no")})}
-function renderRecon(){var open=RCF.status==="open",F=rxBase().filter(rxMatch),kg=sumKg(F),view=rxView(),n5=F.filter(function(v){return v.kg===5}).length;
+function renderRecon(){var open=RCF.status==="open",F=rxBase().filter(rxMatch),kg=F.reduce(function(s,v){return s+v.kg},0),n5=F.filter(function(v){return v.kg===5}).length,per=rxPeriodL(),rk=rxRangeKey();
   [].forEach.call(document.querySelectorAll("#rx-status .ptab"),function(c){c.setAttribute("aria-selected",c.dataset.f===RCF.status)});
-  $("rx-t-list").classList.toggle("rx-open",open);$("rx-t-list").style.minWidth=open?"":"780px";$("rx-reset").hidden=!rxAny();
-  if(open&&/^(at|shop|code|redeemed_name)$/.test(RCS.list.k))RCS.list={k:"issuer",d:1};
-  [].forEach.call($("rx-t-list").querySelectorAll("th[data-k]"),function(th){th.setAttribute("aria-sort",RCS.list.k===th.dataset.k?(RCS.list.d>0?"ascending":"descending"):"none")});
-  /* the gift and giver filters apply to the whole story; period, shop and staff only to what was redeemed */
+  $("rx-c-shop").hidden=$("rx-c-day").hidden=open;$("rx-body").classList.toggle("rx-openv",open);$("rx-t-list").classList.toggle("rx-open",open);$("rx-t-list").style.minWidth=open?"":"780px";$("rx-reset").hidden=!rxAny();if(RXMORE)RXMORE();
+  if(open&&/^(at|shop|code|redeemed_name)$/.test(RCS.list.k))RCS.list={k:"issuer",d:1};if(!open&&RCS.list.k==="issuer"&&RCS.list.auto)RCS.list={k:"at",d:-1};
+  [["rx-t-shop","shop"],["rx-t-giver","giver"],["rx-t-day","day"],["rx-t-list","list"]].forEach(function(p){[].forEach.call($(p[0]).querySelectorAll("th[data-k]"),function(th){th.setAttribute("aria-sort",RCS[p[1]].k===th.dataset.k?(RCS[p[1]].d>0?"ascending":"descending"):"none")})});
+  /* per giver: issued and left are all time (size and giver filters only), redeemed follows every filter */
+  var gm={};function g0(k){return gm[k]||(gm[k]={issuer:k,n:0,r:0,left:0})}
   function gOk(v){return (!RCF.size||v.kg===RCF.size)&&(!rxHas(RCF.givers)||RCF.givers[v.issuer])}
-  var R0=RC.redeemed.filter(gOk),O0=RC.open.filter(gOk),all=R0.length+O0.length,pc=all?R0.length/all*100:0;
-  /* the answer first */
-  var T=$("rx-top");T.innerHTML="";var top=el("div","vw-t"),a=el("div","vw-n"),f=el("div","vw-f");a.appendChild(el("b","",num(F.length)));a.appendChild(el("span","",open?"not yet redeemed":(F.length===1?"voucher redeemed":"vouchers redeemed")+(RCF.from||RCF.to?", "+rxPeriodL().toLowerCase():"")));top.appendChild(a);
-  [[num(kg)+" kg",open?"still to hand over":"handed over"],[num(n5),"5 kg vouchers"],[num(F.length-n5),"2 kg vouchers"]].forEach(function(x){var d=el("div");d.appendChild(el("b","",x[0]));d.appendChild(el("span","",x[1]));f.appendChild(d)});top.appendChild(f);T.appendChild(top);
-  var b=el("div","mt-b"),bi=el("i");bi.style.width=pc+"%";b.appendChild(bi);T.appendChild(b);var ln=el("div","rx-ln");ln.appendChild(el("span","",num(R0.length)+" of "+num(all)+" redeemed ("+(pc>0&&pc<1?"under 1":Math.round(pc))+"%)"));ln.appendChild(el("span","","Valid until 31 Jan 2027"));T.appendChild(ln);
-  /* valid vouchers checked at a shop and still not redeemed */
-  var W=$("rx-wait"),WL=open&&!RCF.q?(RC.waiting||[]).filter(gOk):[];W.innerHTML="";WL.slice(0,WL.length>3?2:3).forEach(function(w){var c=el("div","at-c"),i=el("i","at-i y"),d=el("span","at-t");i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+G_I.eye+'</svg>';c.appendChild(i);d.appendChild(el("b","",rxVno(w)+" checked, not redeemed"));d.appendChild(el("span","sub",w.shop+", "+vwhen(w.last_at)));c.appendChild(d);c.appendChild(el("span","fw-st"+(w.followed?" ok":""),w.followed?"Followed up":"To follow up"));W.appendChild(c)});
-  if(WL.length>3){var mb=el("button","at-c"),mt=el("span","at-t");mb.type="button";mt.appendChild(el("b","",num(WL.length-2)+" more to look at"));mt.appendChild(el("span","sub","Checked at a shop, not redeemed"));mb.appendChild(mt);mb.onclick=function(){var S=sheet("Checked, not redeemed","Valid vouchers that left without their chicken.");WL.forEach(function(w){evRow(S.B,rxVno(w)+", "+w.kg+" kg",[rxShopL(w.shop),w.staff?"by "+w.staff:"",vwhen(w.last_at),"from "+w.issuer].filter(Boolean).join(", "),w.followed?"Followed up":"To follow up",w.followed?"ok":"no")})};W.appendChild(mb)}
-  /* which view */
-  var V=$("rx-view");V.innerHTML="";(open?[["giver","By giver"],["list","All vouchers"]]:[["shop","By shop"],["day","By day"],["giver","By giver"],["list","All vouchers"]]).forEach(function(o){var c=el("button","chip",o[1]);c.type="button";c.setAttribute("aria-pressed",view===o[0]);c.onclick=function(){if(RCF.q){RCF.q="";$("rx-q").value=""}RXV[RCF.status]=o[0];RCPAGE=0;renderRecon()};V.appendChild(c)});
-  $("rx-p-list").hidden=view!=="list";$("rx-p-cards").hidden=view==="list";var Z=$("rx-zero");Z.hidden=true;
-  if(view!=="list"){var C=$("rx-cards");C.innerHTML="";
-    if(view==="shop"){var S0=rxShops(F).sort(function(x,y){return y.kg-x.kg||x.shop.localeCompare(y.shop)}),on=S0.filter(function(s){return s.n}),off=S0.filter(function(s){return !s.n}),mx=on.length?on[0].kg:1;
-      (RXZERO?S0:on).forEach(function(s){rxCard(C,s.shop,num(s.kg)+" kg",s.n?rxKinds(F.filter(function(v){return v.shop===s.shop})):"None redeemed",s.kg/mx*100,s.last?"Last "+vwhen(s.last):"",function(){var L=F.filter(function(v){return v.shop===s.shop}),Q=sheet(rxShopL(s.shop),L.length?plural(L.length,"voucher")+", "+num(sumKg(L))+" kg":"None redeemed");rxSheetList(Q.B,L,"shop")})});
-      if(off.length&&on.length){Z.hidden=false;Z.textContent=RXZERO?"Hide shops with none":"Show "+plural(off.length,"shop")+" with none redeemed"}
-      if(!on.length&&!RXZERO)C.appendChild(el("div","gr-e",rxAny()?"Nothing redeemed matches these filters.":"Nothing redeemed yet."))}
-    else if(view==="day"){var bd={};F.forEach(function(v){(bd[v.day]||(bd[v.day]=[])).push(v)});var ds=Object.keys(bd).sort().reverse(),dm=ds.reduce(function(m,d){return Math.max(m,sumKg(bd[d]))},1);
-      ds.forEach(function(d){rxCard(C,dlabel(d),num(sumKg(bd[d]))+" kg",rxKinds(bd[d]),sumKg(bd[d])/dm*100,"",function(){var Q=sheet(dlabel(d),plural(bd[d].length,"voucher")+", "+num(sumKg(bd[d]))+" kg");rxSheetList(Q.B,bd[d],"day")})});
-      if(!ds.length)C.appendChild(el("div","gr-e",rxAny()?"Nothing redeemed matches these filters.":"Nothing redeemed yet."))}
-    else{var gm={};RC.redeemed.concat(RC.open).filter(gOk).forEach(function(v){var g=gm[v.issuer]||(gm[v.issuer]={issuer:v.issuer,n:0,left:[],red:[]});g.n++;if(!v.redeemed_at)g.left.push(v)});F.forEach(function(v){if(v.redeemed_at)gm[v.issuer].red.push(v)});
-      Object.keys(gm).map(function(k){return gm[k]}).filter(function(g){return open?g.left.length:g.red.length}).sort(function(x,y){return open?y.left.length-x.left.length||x.issuer.localeCompare(y.issuer):y.red.length-x.red.length||x.issuer.localeCompare(y.issuer)}).forEach(function(g){var done=g.n-g.left.length;
-        rxCard(C,g.issuer,open?num(g.left.length)+" left":num(g.red.length)+" of "+num(g.n),rxKinds(open?g.left:g.red),(open?done:g.red.length)/g.n*100,"",function(){openGiver(g,RC)})});
-      if(!C.children.length)C.appendChild(el("div","gr-e",open?"Every voucher here has been redeemed.":"Nothing redeemed matches."))}
-    return}
+  RC.redeemed.forEach(function(v){if(gOk(v)){g0(v.issuer).n++;if(open)g0(v.issuer).r++}});RC.open.forEach(function(v){if(gOk(v)){g0(v.issuer).n++;g0(v.issuer).left++}});
+  if(!open)F.forEach(function(v){g0(v.issuer).r++});
+  var gs=Object.keys(gm).map(function(k){var g=gm[k];g.pct=g.n?Math.round(g.r/g.n*100):0;return g}),iss=0,red=0,left=0,leftKg=0;gs.forEach(function(g){iss+=g.n;red+=g.r;left+=g.left});RC.open.forEach(function(v){if(gOk(v))leftKg+=v.kg});
+  var T=$("rx-tiles");T.innerHTML="";
+  if(open){var topg=gs.slice().sort(function(a,b){return b.left-a.left})[0],rAll=0,rKg=0;RC.redeemed.forEach(function(v){if(gOk(v)){rAll++;rKg+=v.kg}});
+    tile(T,"Not yet redeemed",num(F.length),num(n5)+" of 5 kg, "+num(F.length-n5)+" of 2 kg");
+    tile(T,"Chicken still to hand over",num(kg)+" kg","Valid until 31 Jan 2027");
+    rxTop3(T,"Most vouchers left",gs.filter(function(g){return g.left>0}).sort(function(a,b){return b.left-a.left||a.issuer.localeCompare(b.issuer)}).map(function(g){return [g.issuer,num(g.left)+" of "+num(g.n)]}),"Everything is redeemed");
+    tile(T,"Already redeemed",num(rKg)+" kg",num(rAll)+" of "+num(rAll+left)+" vouchers")}
+  else{var shops=rxShops(F),top=shops.slice().sort(function(a,b){return b.kg-a.kg||b.n-a.n})[0];
+    tile(T,"Vouchers redeemed",num(F.length),num(n5)+" of 5 kg, "+num(F.length-n5)+" of 2 kg");
+    tile(T,"Chicken handed over",num(kg)+" kg",per);
+    rxTop3(T,"Busiest shops",shops.filter(function(x){return x.kg>0}).sort(function(a,b){return b.kg-a.kg||b.n-a.n||a.shop.localeCompare(b.shop)}).map(function(x){return [x.shop,num(x.kg)+" kg"]}),"Nothing redeemed"+(rxAny()?" for these filters":" yet"));
+    tile(T,"Still to be redeemed",num(leftKg)+" kg",num(left)+" of "+num(iss)+" vouchers · until 31 Jan 2027");
+    /* by shop */
+    var B=$("rx-shop");B.innerHTML="";var rank={};shops.slice().sort(function(a,b){return b.kg-a.kg||b.n-a.n||a.shop.localeCompare(b.shop)}).forEach(function(s,i){rank[s.shop]=i+1});
+    rxSorted(shops,RCS.shop).forEach(function(s){var on=!!RCF.shops[s.shop],tr=el("tr","rx-pick"+(s.n?"":" rx-zero")+(on?" rx-on":"")),td=el("td"),nm=el("div","shop-n");nm.appendChild(el("span","rx-rank",s.n?rank[s.shop]+".":""));nm.appendChild(document.createTextNode(rxShopL(s.shop)));td.appendChild(nm);tr.appendChild(td);
+      [s.n5,s.n2,s.n,s.kg].forEach(function(x){tr.appendChild(el("td","num",num(x)))});var sc=el("td","nw"),pc=kg?Math.round(s.kg/kg*100):0;sc.appendChild(rxBar(pc));sc.appendChild(document.createTextNode(pc+"%"));tr.appendChild(sc);
+      tr.appendChild(el("td","nw",s.last?vwhen(s.last):"–"));rxPick(tr,on,function(){if(RCF.shops[s.shop])delete RCF.shops[s.shop];else RCF.shops[s.shop]=1;rxChanged(true)});B.appendChild(tr)});
+    if(!shops.length)rxEmpty(B,7,"No shops match.");else{var tt=el("tr","tot");tt.appendChild(el("td","","Total"));[n5,F.length-n5,F.length,kg].forEach(function(x){tt.appendChild(el("td","num",num(x)))});tt.appendChild(el("td"));tt.appendChild(el("td"));B.appendChild(tt)}
+    /* by day */
+    var D=$("rx-day");D.innerHTML="";var bd={};F.forEach(function(v){var d=bd[v.day]||(bd[v.day]={day:v.day,n:0,kg:0});d.n++;d.kg+=v.kg});
+    var days=Object.keys(bd).map(function(k){return bd[k]}),mx=days.reduce(function(m,d){return Math.max(m,d.kg)},0);
+    rxSorted(days,RCS.day).forEach(function(d){var on=RCF.from===d.day&&RCF.to===d.day,tr=el("tr","rx-pick"+(on?" rx-on":"")),dc=el("td","shop-n",dlabel(d.day));dc.style.whiteSpace="nowrap";tr.appendChild(dc);tr.appendChild(el("td","num",num(d.n)));tr.appendChild(el("td","num",num(d.kg)));var bt=el("td");bt.appendChild(rxBar(mx?d.kg/mx*100:0));tr.appendChild(bt);
+      rxPick(tr,on,function(){if(on)RCF.from=RCF.to="";else RCF.from=RCF.to=d.day;rxChanged(true)});D.appendChild(tr)});
+    if(!days.length)rxEmpty(D,4,RC.redeemed.length?"Nothing redeemed matches.":"Nothing redeemed yet.")}
+  /* turned away: valid vouchers checked at a shop and still not redeemed */
+  var WL=open?(RC.waiting||[]).filter(gOk):[],WB=$("rx-wait");WB.innerHTML="";$("rx-c-wait").hidden=!WL.length;$("rx-body").classList.toggle("rx-hasw",WL.length>0);$("rx-wait-n").textContent=WL.length||"";
+  WL.forEach(function(w){var tr=el("tr");tr.appendChild(el("td","nw",vwhen(w.last_at)));var sc=el("td");sc.appendChild(el("div","shop-n",rxShopL(w.shop)));if(w.staff)sc.appendChild(el("span","mu","by "+w.staff));tr.appendChild(sc);tr.appendChild(el("td","nw",rxVno(w)));tr.appendChild(el("td","nw",w.kg+" kg"));tr.appendChild(el("td","",w.issuer));tr.appendChild(el("td","",w.given_to||"–"));var st=el("td");st.appendChild(el("span","fw-st"+(w.followed?" ok":""),w.followed?"Followed up":"To follow up"));tr.appendChild(st);WB.appendChild(tr)});
+  /* by giver */
+  var G=$("rx-giver");G.innerHTML="";
+  rxSorted(gs,RCS.giver).forEach(function(g){var on=!!RCF.givers[g.issuer],tr=el("tr","rx-pick"+(on?" rx-on":""));tr.appendChild(el("td","shop-n",g.issuer));[g.n,g.r,g.left].forEach(function(x){tr.appendChild(el("td","num",num(x)))});tr.appendChild(el("td","num",g.pct+"%"));
+    rxPick(tr,on,function(){if(RCF.givers[g.issuer])delete RCF.givers[g.issuer];else RCF.givers[g.issuer]=1;rxChanged(true)});G.appendChild(tr)});
+  if(!gs.length)rxEmpty(G,5,"No vouchers match.");else{var gt=el("tr","tot");gt.appendChild(el("td","","Total"));[iss,red,left].forEach(function(x){gt.appendChild(el("td","num",num(x)))});gt.appendChild(el("td","num",(iss?Math.round(red/iss*100):0)+"%"));G.appendChild(gt)}
   /* the vouchers */
-  var L=rxSorted(F,RCS.list),pages=Math.max(1,Math.ceil(L.length/RXN));if(RCPAGE>=pages)RCPAGE=pages-1;var from=RCPAGE*RXN,page=L.slice(from,from+RXN),R=$("rx-list"),M=$("rx-mob"),none=RCF.q?"No voucher matches “"+RCF.q+"”"+(open?" among those not yet redeemed.":" among those redeemed."):"No vouchers match these filters.";R.innerHTML=M.innerHTML="";$("rx-tw").hidden=RXM.matches||!L.length;
-  if(!L.length)M.appendChild(el("div","gr-e",none));else if(RXM.matches)rxSheetList(M,page,"list");
-  else page.forEach(function(v){var tr=el("tr");tr.appendChild(el("td","nw c-r",open?"":vwhen(v.redeemed_at)));tr.appendChild(el("td","nw c-r",open?"":rxShopL(v.shop)));tr.appendChild(el("td","nw",v.vno));tr.appendChild(el("td","nw",v.kg+" kg"));tr.appendChild(el("td","cd c-r",v.code||""));
+  $("rx-list-h").textContent=open?"Vouchers not yet redeemed":"Redeemed vouchers";$("rx-list-n").textContent=num(F.length);$("rx-list-sub").textContent="";
+  var L=rxSorted(F,RCS.list),pages=Math.max(1,Math.ceil(L.length/PSIZE));if(RCPAGE>=pages)RCPAGE=pages-1;var from=RCPAGE*PSIZE,page=L.slice(from,from+PSIZE),R=$("rx-list");R.innerHTML="";
+  page.forEach(function(v){var tr=el("tr");tr.appendChild(el("td","nw c-r",open?"":vwhen(v.redeemed_at)));tr.appendChild(el("td","nw c-r",open?"":rxShopL(v.shop)));tr.appendChild(el("td","nw",v.vno));tr.appendChild(el("td","nw",v.kg+" kg"));tr.appendChild(el("td","cd c-r",v.code||""));
     tr.appendChild(el("td","",v.issuer));tr.appendChild(el("td","",v.given_to||"–"));tr.appendChild(el("td","c-r",open?"":(v.redeemed_name||"–")+(v.redeemed_via==="head office"?" (head office)":"")));R.appendChild(tr)});
-  $("rx-count").textContent=(L.length?num(from+1)+"–"+num(from+page.length)+" of "+num(L.length):"")+(open&&L.length?". Codes stay hidden until a voucher is redeemed.":"");$("rx-prev").disabled=RCPAGE<=0;$("rx-next").disabled=RCPAGE>=pages-1;$("rx-prev").hidden=$("rx-next").hidden=pages<2}
-if(RXM.addEventListener)RXM.addEventListener("change",function(){if(AT.recon)renderRecon()});
-$("rx-zero").onclick=function(){RXZERO=!RXZERO;renderRecon()};
-[].forEach.call($("rx-t-list").querySelectorAll("th[data-k]"),function(th){th.querySelector(".sortb").onclick=function(){var st=RCS.list;if(st.k===th.dataset.k)st.d=-st.d;else RCS.list={k:th.dataset.k,d:th.dataset.n?-1:1};RCPAGE=0;renderRecon()}});
+  if(!L.length)rxEmpty(R,8,rxBase().length?"No vouchers match these filters.":open?"Every voucher has been redeemed.":"No vouchers have been redeemed yet.");
+  $("rx-count").textContent=(L.length?num(from+1)+"–"+num(from+page.length)+" of "+num(L.length):"")+(open&&L.length?" · Codes stay hidden until a voucher is redeemed.":"");$("rx-prev").disabled=RCPAGE<=0;$("rx-next").disabled=RCPAGE>=pages-1;$("rx-prev").hidden=$("rx-next").hidden=pages<2}
+[["rx-t-shop","shop"],["rx-t-giver","giver"],["rx-t-day","day"],["rx-t-list","list"]].forEach(function(p){[].forEach.call($(p[0]).querySelectorAll("th[data-k]"),function(th){th.querySelector(".sortb").onclick=function(){var st=RCS[p[1]];if(st.k===th.dataset.k)st.d=-st.d;else RCS[p[1]]={k:th.dataset.k,d:th.dataset.n?-1:1};RCPAGE=0;renderRecon()}})});
 [].forEach.call(document.querySelectorAll("#rx-status .ptab"),function(c){c.onclick=function(){if(RCF.status===c.dataset.f)return;RCF.status=c.dataset.f;RCS.list=RCF.status==="open"?{k:"issuer",d:1}:{k:"at",d:-1};rxChanged(true)}});
 $("rx-reset").onclick=function(){var st=RCF.status;rxReset();RCF.status=st;rxChanged(true)};
 $("rx-q").oninput=function(){RCF.q=this.value.trim();rxChanged(false)};
 $("rx-prev").onclick=function(){RCPAGE--;renderRecon()};$("rx-next").onclick=function(){RCPAGE++;renderRecon()};
-/* By shop downloads the shop totals; every other view downloads the vouchers, with the filters that are on */
-$("rx-csv").onclick=function(){var open=RCF.status==="open",F=rxBase().filter(rxMatch);if(!open&&rxView()==="shop")return dlCsv([["Shop","5 kg vouchers","2 kg vouchers","Vouchers","Total kg","Last redeemed"]].concat(rxShops(F).sort(function(a,b){return b.kg-a.kg||a.shop.localeCompare(b.shop)}).map(function(s){return [csvT(s.shop),s.n5,s.n2,s.n,s.kg,s.last?vwhen(s.last):""]})),"partner-vouchers-by-shop");
-  var L=rxSorted(F,RCS.list),rows=open?[["Gift kg","Voucher No.","Given out by","Given to","Status"]].concat(L.map(function(v){return [v.kg,v.vno,csvT(v.issuer),csvT(v.given_to),"Not yet redeemed"]})):
+$("rx-csv").onclick=function(){var open=RCF.status==="open",L=rxSorted(rxBase().filter(rxMatch),RCS.list),rows=open?[["Gift kg","Voucher No.","Given out by","Given to","Status"]].concat(L.map(function(v){return [v.kg,v.vno,csvT(v.issuer),csvT(v.given_to),"Not yet redeemed"]})):
   [["Redeemed","Shop","Gift kg","Code","Voucher No.","Given out by","Given to","Redeemed by","Via"]].concat(L.map(function(v){return [vwhen(v.redeemed_at),csvT(v.shop),v.kg,v.code,v.vno,csvT(v.issuer),csvT(v.given_to),csvT(v.redeemed_name),csvT(v.redeemed_via)]}));dlCsv(rows,open?"partner-vouchers-not-yet-redeemed":"partner-vouchers-redeemed")};
+$("rx-csv-shop").onclick=function(){var F=RC.redeemed.filter(rxMatch),rows=[["Shop","5 kg vouchers","2 kg vouchers","Vouchers","Total kg","Last redeemed"]].concat(rxSorted(rxShops(F),RCS.shop).map(function(s){return [csvT(s.shop),s.n5,s.n2,s.n,s.kg,s.last?vwhen(s.last):""]}));dlCsv(rows,"partner-vouchers-by-shop")};
 
 /* ---------- Side sheet: one place for the details behind a card ---------- */
 var SH={dirty:null};
@@ -1923,7 +1927,7 @@ function renderGlance(rc,st,ov){GLR=rc;var red=rc.redeemed||[],open=rc.open||[],
 [].forEach.call($("g-tabs").children,function(b){b.onclick=function(){[].forEach.call($("g-tabs").children,function(x){x.setAttribute("aria-selected",x===b)});$("g-givers").hidden=b.dataset.t!=="g";$("g-reds").hidden=b.dataset.t==="g"}});
 $("g-all").onclick=function(){gRecon("redeemed")};
 /* everything one person gave out */
-function openGiver(g,src){src=src||GLR;var mine=function(v){return v.issuer===g.issuer},R=src.redeemed.filter(mine),O=src.open.filter(mine).sort(function(a,b){return b.kg-a.kg||a.serial-b.serial}),S=sheet(g.issuer,R.length+" of "+(R.length+O.length)+" redeemed, "+num(sumKg(R)+sumKg(O))+" kg in all");
+function openGiver(g){var mine=function(v){return v.issuer===g.issuer},R=GLR.redeemed.filter(mine),O=GLR.open.filter(mine).sort(function(a,b){return b.kg-a.kg||a.serial-b.serial}),S=sheet(g.issuer,R.length+" of "+(R.length+O.length)+" redeemed, "+num(sumKg(R)+sumKg(O))+" kg in all");
   if(R.length){var h=el("h3","","Redeemed");h.appendChild(el("span","",R.length));S.B.appendChild(h);R.forEach(function(v){evRow(S.B,v.given_to||"No name on voucher",rxVno(v)+", "+rxShopL(v.shop)+", "+vwhen(v.redeemed_at),v.kg+" kg","ok")})}
   if(O.length){var k=el("h3","","Not yet redeemed");k.appendChild(el("span","",O.length));S.B.appendChild(k);O.forEach(function(v){evRow(S.B,v.given_to||"No name on voucher",rxVno(v),v.kg+" kg","no")})}}
 
