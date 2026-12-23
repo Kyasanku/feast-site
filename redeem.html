@@ -73,6 +73,7 @@ label{display:block;font-weight:700;font-size:13.5px;color:var(--mute);margin:18
 .wait{display:flex;flex-direction:column;align-items:center;gap:4px}.spin.dark{width:28px;height:28px;border-color:rgba(24,24,28,.15);border-top-color:var(--blue)}
 .spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
+.ns{border-top:1px solid rgba(20,22,31,.12);margin-top:16px;padding-top:12px}.ns-t{font-weight:700}.ns-s{margin-top:8px;font-size:14px}.ns ul{list-style:none;margin:6px 0 4px;padding:0}.ns li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15px}.ns li a{color:inherit;font-weight:600;white-space:nowrap}.ns-b{display:block;width:100%;padding:12px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:center}
 </style>
 </head>
 <body>
@@ -167,11 +168,17 @@ function show(d,err,code){var R=$("res");R.innerHTML="";var c;
   else if(d.expired){c=card("bad","Expired","Do not hand anything over.");c.appendChild(dl([["Code",d.code,"cd"]]))}
   else{c=card("ok","Valid voucher","Hand over "+gift(d));c.appendChild(dl([["Code",d.code,"cd"]]));
     var cf=el("div","conf"),go=el("button","btn go","Redeem and void");go.type="button";cf.appendChild(go);c.appendChild(cf);
-    go.onclick=function(){cf.innerHTML="";cf.appendChild(el("p","","Hand over the chicken, then confirm."));var r2=el("div","row2"),no=el("button","btn ghost","Cancel"),yes=el("button","btn go","Confirm");no.type=yes.type="button";r2.appendChild(no);r2.appendChild(yes);cf.appendChild(r2);var m=el("p","msg");m.setAttribute("role","alert");cf.appendChild(m);
+    var ns=el("div","ns");stockBox(ns,d,d.stock,false);c.appendChild(ns);
+    go.onclick=function(){ns.hidden=true;cf.innerHTML="";cf.appendChild(el("p","","Hand over the chicken, then confirm."));var r2=el("div","row2"),no=el("button","btn ghost","Cancel"),yes=el("button","btn go","Confirm");no.type=yes.type="button";r2.appendChild(no);r2.appendChild(yes);cf.appendChild(r2);var m=el("p","msg");m.setAttribute("role","alert");cf.appendChild(m);
       no.onclick=function(){show(d)};
       yes.onclick=function(){busy(yes,true);no.disabled=true;api("redeem",{pin:PIN,code:d.code,name:NAME}).then(function(r){done(r)}).catch(function(e){if(e.locked)return;if(LOCKERR.test(e.message))return toLock(e.message);busy(yes,false);no.disabled=false;m.textContent=e.message;if(/already|not found|expired/i.test(e.message))check(d.code)})};
       yes.focus()}}
   R.appendChild(c);c.scrollIntoView&&c.scrollIntoView({behavior:"smooth",block:"nearest"})}
+/* packs: when this shop has none, the nearest shops that do; and a way to tell head office the pack is finished */
+function stockBox(B,d,st,sent){B.innerHTML="";st=st||{};var o=st.others||[],pk=d.gift?"1 kg":d.kg+" kg",low=st.here!=null&&st.here<(d.gift?d.kg:1);
+  if(low&&!sent)B.appendChild(el("p","ns-t","Our records show no "+pk+" packs left at your shop."));
+  if(o.length){B.appendChild(el("p","ns-s","These shops have it:"));var u=el("ul");o.forEach(function(x){var li=el("li");li.appendChild(el("b","",shopName(x.name)));if(x.phone){var a=el("a","",x.phone);a.href="tel:"+String(x.phone).replace(/[^+0-9]/g,"");li.appendChild(a)}u.appendChild(li)});B.appendChild(u)}
+  if(!sent){var b=el("button","ns-b","We don’t have the "+pk+" pack");b.type="button";b.onclick=function(){b.disabled=true;b.textContent="Reporting…";api("nostock",{pin:PIN,code:d.code,name:NAME}).then(function(r){var R=$("res"),c=card("none","Reported to head office","The customer keeps the voucher. Do not redeem it."),n=el("div","ns");R.innerHTML="";c.appendChild(dl([["Code",d.code,"cd"]]));stockBox(n,d,r.stock,true);if(n.children.length)c.appendChild(n);var nx=el("button","btn","Next voucher");nx.type="button";nx.onclick=function(){R.innerHTML="";$("code").value="";LASTAUTO="";$("code").focus();window.scrollTo(0,0)};c.appendChild(nx);R.appendChild(c)}).catch(function(e){if(e.locked)return;if(LOCKERR.test(e.message))return toLock(e.message);b.disabled=false;b.textContent=e.message+" Tap to try again."})};B.appendChild(b)}}
 function done(d){var R=$("res");R.innerHTML="";var c=card("ok","Redeemed");c.appendChild(el("p","big",d.kg+" kg"));c.appendChild(el("p","do","Hand over "+gift(d)));c.appendChild(dl([["Code",d.code,"cd"],["Time",when(d.redeemed_at)],["By",d.redeemed_name]]));
   var nx=el("button","btn","Next voucher");nx.type="button";nx.onclick=function(){R.innerHTML="";$("code").value="";LASTAUTO="";$("code").focus();window.scrollTo(0,0)};c.appendChild(nx);R.appendChild(c);$("code").value="";LASTAUTO="";nx.focus()}
 var CHECKING=false;

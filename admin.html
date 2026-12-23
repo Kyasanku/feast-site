@@ -315,7 +315,7 @@ dialog::backdrop{background:rgba(24,10,16,.5)}
 .krow .sub{display:flex;align-items:center;gap:6px;margin-top:2px;white-space:nowrap}.krow .dot{width:8px;height:8px;border-radius:50%;background:var(--ln2);flex:none}.krow.has-pin .dot{background:#13994F}.krow>div{min-width:0}.krow .kl{display:flex;align-items:center;gap:11px;min-width:0;flex:1}.krow .kl>div{min-width:0}.krow .sub{overflow:hidden;text-overflow:ellipsis}
 .tick{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--ln2);background:var(--card);display:grid;place-items:center;color:transparent;padding:0;transition:background .12s,border-color .12s}.tick svg{width:17px;height:17px}.tick:hover{border-color:#13994F;color:#B7DCC6}.tick[aria-pressed=true]{background:#13994F;border-color:#13994F;color:#fff}.tick:disabled{opacity:.45;cursor:default;border-color:var(--ln2);color:transparent}
 .sentc{display:flex;align-items:center;gap:9px;white-space:nowrap;font-weight:500}.sentc.no{color:var(--mute);font-weight:450}
-[data-role=overview] .adm,[data-role=recon] .adm{display:none!important}[data-role=recon] .nav a:not([data-v=recon]),[data-role=recon] .nav-h{display:none}[data-role=recon] .nav-g+.nav-g{margin-top:0}
+html:not([data-role=admin]) .adm{display:none!important}.nav a[hidden],.nav-g[hidden],.nav-h[hidden]{display:none}.nav.few .nav-g+.nav-g{margin-top:0}
 .sortb{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;display:inline-flex;align-items:center;gap:5px;padding:4px 0;min-height:28px}.sortb::after{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--ln2)}
 th.num .sortb{flex-direction:row-reverse}th[aria-sort=ascending] .sortb,th[aria-sort=descending] .sortb{color:var(--ink)}th[aria-sort=descending] .sortb::after{border-top-color:var(--red)}th[aria-sort=ascending] .sortb::after{border-top:0;border-bottom:5px solid var(--red)}
 .rx-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}.rx-h h2{margin:0}.rx-h .sp{flex:1}.rx-h .in{flex:1 1 200px;max-width:280px}.rx-h .sdd .dd-b{min-width:170px}
@@ -691,14 +691,15 @@ section:not(#v-recon) .chkp #c-tiles .kpi{display:grid;grid-template-columns:52p
 .tm-n b{display:block;font-weight:550;overflow-wrap:anywhere}.tm-n .sub{display:block;overflow-wrap:anywhere}
 .tm-x{display:flex;justify-content:flex-end}.tm-x .btn.ghost{box-shadow:none;color:var(--blue);background:none;padding:6px 9px}.tm-x .btn.ghost:hover{background:var(--b1)}.tm-x .btn:last-child{margin-right:-9px}
 .tm-add{margin-top:var(--gap)}
-.tm-add .ropts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 14px}
+.tm-add .ropts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:18px 0 14px}
 .tm-add .ropt.chip{display:flex;flex-direction:column;justify-content:flex-start;border:0;text-align:left;white-space:normal;min-height:0;padding:16px;border-radius:11px;background:none;box-shadow:inset 0 0 0 1px var(--ln2)}
 .tm-add .ropt b{display:block;color:var(--ink);font-size:14.5px;font-weight:550}.tm-add .ropt span{display:block;margin-top:4px;font-size:13px;font-weight:400;color:var(--mute);line-height:1.45}
 .tm-add .ropt.chip:hover{box-shadow:inset 0 0 0 1px var(--blue)}.tm-add .ropt.chip[aria-pressed=true]{background:var(--b1);box-shadow:inset 0 0 0 2px var(--blue-f)}
 .tm-f{display:flex;gap:10px;max-width:560px}.tm-f .in{flex:1;min-height:44px}.tm-f .btn{min-height:44px;flex:none}
 @media (max-width:1180px){.r-two{grid-template-columns:minmax(0,1fr)}.tm-r{grid-template-columns:38px minmax(0,1fr) auto;row-gap:8px}.tm-l,.tm-r .st{grid-row:2}.tm-l{grid-column:2;color:var(--mute)}.tm-r .st{grid-column:3;justify-self:end}.tm-x{grid-column:3;grid-row:1}}
 @media (max-width:900px){.chkp{grid-template-columns:minmax(0,1fr);padding:26px;row-gap:24px}.chkp-r{border-left:0;border-top:1px solid var(--ln2);padding:18px 0 0}}
-@media (max-width:700px){.tm-add .ropts{grid-template-columns:minmax(0,1fr);gap:8px}.tm-x{grid-column:2/4;grid-row:3;justify-content:flex-start;margin-left:-9px}}
+.tm-add .ropt{grid-column:span 2}.tm-add .ropt:nth-child(n+4){grid-column:span 3}
+@media (max-width:700px){.tm-add .ropts{grid-template-columns:minmax(0,1fr);gap:8px}.tm-add .ropts .ropt{grid-column:auto}.tm-x{grid-column:2/4;grid-row:3;justify-content:flex-start;margin-left:-9px}}
 @media (max-width:560px){
   .r-chart .days{height:190px;padding-left:34px;gap:2px}.r-chart .axis{padding-left:34px}
   .chkp{margin:0 -16px;border-radius:0;padding:22px 16px}.chkp .chk{flex-wrap:wrap;gap:10px}.chkp .in.code{font-size:21px;min-height:56px;flex:1 1 100%}.chkp .chk .btn{min-height:52px}
@@ -708,6 +709,22 @@ section:not(#v-recon) .chkp #c-tiles .kpi{display:grid;grid-template-columns:52p
   .attn .at-r,.attn #f-wait{padding:12px;gap:12px}.attn .btn.ghost{min-width:0}
   .lt{min-width:0}.lt .nw{white-space:nowrap}.lt .btn.ghost.sm{padding-left:6px;padding-right:6px}.lt th,.lt td{padding-left:6px;padding-right:6px}.at-t .sub{text-wrap:balance}.tm-f{flex-wrap:wrap}.tm-f>*{flex:1 1 100%!important}
 }
+/* Stocks and voucher overview */
+#v-stock .s-all{margin-top:36px}#v-stock .tscroll,#v-glance .tscroll{max-height:none}
+.s-t th.q,.s-t td.q{text-align:right;width:15%;white-space:nowrap}.s-t td.q{font-size:16px;font-weight:550;font-variant-numeric:tabular-nums;vertical-align:middle}.s-t td{vertical-align:middle}
+.q .low{color:var(--warn)}.q .out{color:var(--red-d)}.q .nc{color:var(--ph);font-size:13px;font-weight:400}.q small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.s-t .mu{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.s-rep{display:block;color:var(--red-d);font-size:12.5px;font-weight:450;margin-top:2px}
+.s-t input.sq{width:84px;text-align:right;font-variant-numeric:tabular-nums;font-size:16px;font-weight:550;padding-left:8px;padding-right:10px;display:inline-block}.s-t input.sq::placeholder{color:var(--ph);font-weight:400}
+.s-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--b1);border-radius:10px;padding:12px 16px;margin-bottom:14px}.s-bar[hidden]{display:none}.s-bar>div{flex:1 1 240px;min-width:0}.s-bar b{display:block;font-weight:550}.s-bar .sub{display:block;margin-top:1px}
+.s-h{margin-top:var(--gap)!important}.s-h .plus{color:var(--ok)}
+.s-more{margin-top:10px}
+#v-glance .attn{margin:32px 0 0}#v-glance .attn .at-r+.at-r{border-top:1px solid var(--line)}
+.g-two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--gap);margin-top:36px}.g-two .card{min-width:0}#v-glance .g-last{margin-top:var(--gap)!important}
+#v-glance th:first-child,#v-glance td:first-child,#v-stock th:first-child,#v-stock td:first-child{padding-left:0}#v-glance th:last-child,#v-glance td:last-child,#v-stock th:last-child,#v-stock td:last-child{padding-right:0}
+.short{color:var(--red-d);font-weight:550}
+@media (max-width:1180px){.g-two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.s-t{table-layout:fixed}.s-t th.q,.s-t td.q{width:19%;padding-left:4px;padding-right:4px}.s-t input.sq{width:100%;padding:6px;text-align:center;min-height:42px}.s-bar{margin-left:-16px;margin-right:-16px;border-radius:0;top:var(--top-h)}.s-bar>div{flex:1 1 100%}.s-bar .btn{flex:1}.s-acts{width:100%}.s-acts .btn:not(.icon){flex:1}#v-glance .g-hide{display:none}}
 </style>
 </head>
 <body>
@@ -789,9 +806,11 @@ section:not(#v-recon) .chkp #c-tiles .kpi{display:grid;grid-template-columns:52p
         <a data-v="vouchers" href="#/pearl/bulk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1zM14 5v14" stroke-dasharray="2 2.6"/></svg>Bulk requests<span class="nbadge" id="v-badge" hidden></span></a>
       </div>
       <div class="nav-g"><p class="nav-h">Vouchers</p>
+        <a data-v="glance" href="#/pearl/vouchers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.5A9 9 0 0 1 20.500 8H16z"/></svg>Voucher overview</a>
         <a data-v="redeem" href="#/pearl/redeem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Redeem vouchers</a>
         <a data-v="partner" href="#/pearl/partner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-1.5-3.5-6-4.5-6-1.5S10 8 12 8zM12 8c1.5-3.5 6-4.5 6-1.5S14 8 12 8z"/></svg>Partner vouchers<span class="nbadge" id="p-badge" hidden></span></a>
         <a data-v="recon" href="#/pearl/reconciliation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Reconciliation</a>
+        <a data-v="stock" href="#/pearl/stocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 7.500L12 3l8.500 4.500v9L12 21l-8.500-4.500zM3.500 7.500L12 12l8.500-4.500M12 12v9"/></svg>Stocks<span class="nbadge" id="s-badge" hidden></span></a>
       </div>
       <div class="nav-g adm"><p class="nav-h">Setup</p>
         <a data-v="campaign" href="#/pearl/campaign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2zM16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg>Campaign</a>
@@ -937,6 +956,34 @@ section:not(#v-recon) .chkp #c-tiles .kpi{display:grid;grid-template-columns:52p
       </div>
     </section>
 
+    <!-- Voucher overview -->
+    <section id="v-glance" hidden>
+      <div class="head"><div><h1>Voucher overview</h1><p class="sub">Gift vouchers given to partners. <span id="g-upd"></span></p></div>
+        <div class="head-r"><button class="btn ghost icon" id="g-refresh" type="button" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button></div></div>
+      <div class="kpis" id="g-tiles"></div>
+      <div class="attn" id="g-attn"></div>
+      <div class="g-two">
+        <div class="card"><h2>By giver</h2><div class="tscroll"><table><thead><tr><th>Given out by</th><th class="num">Given</th><th class="num">Redeemed</th><th class="num">Left</th><th class="g-hide">Progress</th></tr></thead><tbody id="g-giver"></tbody></table></div></div>
+        <div class="card"><h2>Packs against vouchers</h2><div class="tscroll"><table><thead><tr><th>Pack</th><th class="num">Vouchers left</th><th class="num">At shops</th><th class="num">Short by</th></tr></thead><tbody id="g-pack"></tbody></table></div><p class="sub" id="g-bought" style="margin-top:14px"></p></div>
+      </div>
+      <div class="card g-last"><h2>Latest redemptions</h2><div class="tscroll"><table class="vt"><thead><tr><th>When</th><th>Shop</th><th>Voucher</th><th class="g-hide">Given out by</th><th class="g-hide">Given to</th></tr></thead><tbody id="g-last"></tbody></table></div></div>
+    </section>
+
+    <!-- Stocks -->
+    <section id="v-stock" hidden>
+      <div class="head"><div><h1>Stocks</h1><p class="sub">Mixed Portions packs for vouchers. Each redeemed voucher comes off the shop’s stock.</p></div>
+        <div class="head-r s-acts"><button class="btn ghost icon" id="s-refresh" type="button" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button><button class="btn ghost" id="s-count" type="button" hidden>Enter counts</button><button class="btn" id="s-in" type="button" hidden>Record delivery</button></div></div>
+      <div class="kpis" id="s-tiles"></div>
+      <div class="card s-all">
+        <div class="tools"><input class="in" id="s-q" type="search" placeholder="Search shops" aria-label="Search shops">
+          <div class="chips" id="s-f"><button class="chip" type="button" data-f="all" aria-pressed="true">All</button><button class="chip" type="button" data-f="low" aria-pressed="false">Needs stock</button><button class="chip" type="button" data-f="nc" aria-pressed="false">Not counted</button></div>
+          <span class="sp"></span><button class="btn ghost sm" id="s-csv" type="button">Download CSV</button></div>
+        <div class="s-bar" id="s-bar" hidden><div><b id="s-bt"></b><span class="sub" id="s-bs" role="status"></span></div><button class="btn ghost" id="s-cancel" type="button">Cancel</button><button class="btn" id="s-save" type="button" disabled>Save</button></div>
+        <div class="tscroll"><table class="s-t"><thead><tr><th>Shop</th><th class="q">5 kg</th><th class="q">2 kg</th><th class="q">1 kg</th></tr></thead><tbody id="s-rows"></tbody></table></div>
+      </div>
+      <div class="card s-h"><h2>Stock history</h2><div class="tscroll"><table class="vt" style="min-width:560px"><thead><tr><th>When</th><th>Shop</th><th>What happened</th><th class="num">Change</th><th class="num">Left</th></tr></thead><tbody id="s-moves"></tbody></table></div><button class="btn ghost sm s-more" id="s-more" type="button" hidden>Show more</button></div>
+    </section>
+
     <!-- Campaign -->
     <section id="v-campaign" hidden>
       <div class="head"><div><h1>Campaign</h1><p class="sub">The prices on the page and the tracked link for each place you post.</p></div></div>
@@ -958,7 +1005,7 @@ section:not(#v-recon) .chkp #c-tiles .kpi{display:grid;grid-template-columns:52p
       <div class="tm" id="team-rows" role="list"></div>
       <div class="card tm-add"><h2>Add a colleague</h2><p class="sub">They open this page, choose Create account, then confirm from their email. Only emails added here can join.</p>
         <form id="f-team">
-          <div class="ropts" id="t-role" role="group" aria-label="Access level"><button class="ropt chip" type="button" data-r="admin" aria-pressed="false"><b>Full access</b><span>Everything, including creating vouchers, the team and prices.</span></button><button class="ropt chip" type="button" data-r="overview" aria-pressed="false"><b>Overview</b><span>Sees everything. Handles orders, redeeming, bulk requests, shop PINs and locked phones.</span></button><button class="ropt chip" type="button" data-r="recon" aria-pressed="false"><b>Reconciliation only</b><span>Sees only the Reconciliation page.</span></button></div>
+          <div class="ropts" id="t-role" role="group" aria-label="Access level"><button class="ropt chip" type="button" data-r="admin" aria-pressed="false"><b>Full access</b><span>Everything, including creating vouchers, the team and prices.</span></button><button class="ropt chip" type="button" data-r="overview" aria-pressed="false"><b>Overview</b><span>Sees everything. Handles orders, redeeming, bulk requests, shop PINs and locked phones.</span></button><button class="ropt chip" type="button" data-r="recon" aria-pressed="false"><b>Reconciliation and stocks</b><span>Sees the Reconciliation and Stocks pages. Changes nothing.</span></button><button class="ropt chip" type="button" data-r="stock" aria-pressed="false"><b>Stocks</b><span>Records deliveries and counts at each shop. Sees only the Stocks page.</span></button><button class="ropt chip" type="button" data-r="oversight" aria-pressed="false"><b>Oversight</b><span>Sees every partner voucher, redemption and stock level. Changes nothing.</span></button></div>
           <div class="tm-f"><input class="in" id="t-email" type="email" placeholder="name@biyinzika.co.ug" aria-label="Email to approve" required pattern="[^@\s]+@biyinzika\.co\.ug" title="Use a @biyinzika.co.ug email"><button class="btn" type="submit" id="t-go">Add person</button></div>
         </form></div>
     </section>
@@ -1008,7 +1055,7 @@ section:not(#v-recon) .chkp #c-tiles .kpi{display:grid;grid-template-columns:52p
 </form></dialog>
 <dialog id="dlg-role"><form class="dlg" id="f-role" method="dialog" novalidate>
   <h2>Access</h2><p class="sub" id="ro-sub"></p>
-  <div class="ropts" id="ro-opts"><button class="ropt" type="button" data-r="admin" aria-pressed="false"><b>Full access</b><span>Everything, including creating vouchers, the team and prices.</span></button><button class="ropt" type="button" data-r="overview" aria-pressed="false"><b>Overview</b><span>Sees everything and handles orders, redeeming, bulk requests, shop PINs and locked phones. Cannot create or cancel vouchers, or change the team, prices or shops.</span></button><button class="ropt" type="button" data-r="recon" aria-pressed="false"><b>Reconciliation only</b><span>Sees only the Reconciliation page for partner vouchers.</span></button></div>
+  <div class="ropts" id="ro-opts"><button class="ropt" type="button" data-r="admin" aria-pressed="false"><b>Full access</b><span>Everything, including creating vouchers, the team and prices.</span></button><button class="ropt" type="button" data-r="overview" aria-pressed="false"><b>Overview</b><span>Sees everything and handles orders, redeeming, bulk requests, shop PINs and locked phones. Cannot create or cancel vouchers, or change the team, prices or shops.</span></button><button class="ropt" type="button" data-r="recon" aria-pressed="false"><b>Reconciliation and stocks</b><span>Sees the Reconciliation and Stocks pages. Changes nothing.</span></button><button class="ropt" type="button" data-r="stock" aria-pressed="false"><b>Stocks</b><span>Records deliveries and counts at each shop. Sees only the Stocks page.</span></button><button class="ropt" type="button" data-r="oversight" aria-pressed="false"><b>Oversight</b><span>Sees every partner voucher, redemption and stock level. Changes nothing.</span></button></div>
   <p class="msg err" id="ro-msg" role="alert"></p>
   <div class="dlg-foot"><button class="btn ghost" type="button" id="ro-cancel">Cancel</button><button class="btn" type="submit" id="ro-save">Save</button></div>
 </form></dialog>
@@ -1058,7 +1105,7 @@ function fresh(){if(!S)return Promise.reject(new Error("Sign in first"));if(S.ex
 var REFRESHING=null,PEND=0,PEND_T=0;
 /* the line across the top shows while anything is loading, after a short wait so quick calls do not flicker */
 function pend(d){PEND=Math.max(0,PEND+d);if(PEND){if(!PEND_T)PEND_T=setTimeout(function(){PEND_T=0;if(PEND)$("pbar").hidden=false},140)}else{clearTimeout(PEND_T);PEND_T=0;$("pbar").hidden=true}}
-var HYD=false,SNAP=/^feast_admin_(stats|shops|orders|bulk_requests|vouchers|partner_list|shop_keys|partner_waiting|locked|recon)$/;
+var HYD=false,SNAP=/^feast_admin_(stats|shops|orders|bulk_requests|vouchers|partner_list|shop_keys|partner_waiting|locked|recon|stock|oversight)$/;
 function skey(fn,args){return "fs:"+fn+(args&&args.p_days?":"+args.p_days:"")}
 function snap(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
 function snapClear(){try{Object.keys(sessionStorage).forEach(function(k){if(k.indexOf("fs:")===0)sessionStorage.removeItem(k)})}catch(e){}}
@@ -1097,25 +1144,30 @@ function signOut(silent){if(OUT)return;OUT=true;var t=S&&S.access_token;S=null;s
   location.reload()}
 $("out").onclick=signOut;$("d-out").onclick=signOut;
 
-var ME={email:"",name:""},ROLE="admin",ROLE_L={admin:"Full access",overview:"Overview",recon:"Reconciliation only"};
+var ME={email:"",name:""},ROLE="admin",ROLE_L={admin:"Full access",overview:"Overview",recon:"Reconciliation and stocks",stock:"Stocks",oversight:"Oversight"};
+/* the pages each limited access level opens, first one first. The database checks the same rules. */
+var ONLY={recon:["recon","stock"],stock:["stock"],oversight:["glance","recon","stock"]};
+function can(v){return ONLY[ROLE]?ONLY[ROLE].indexOf(v)>-1:ROLE==="admin"||(v!=="campaign"&&v!=="team")}
+function navFor(){var few=!!ONLY[ROLE];$("nav").classList.toggle("few",few);[].forEach.call($("nav").querySelectorAll(".nav-g"),function(g){var n=0;[].forEach.call(g.querySelectorAll("a[data-v]"),function(a){a.hidden=!can(a.dataset.v);if(!a.hidden)n++});g.hidden=!n;g.querySelector(".nav-h").hidden=few})}
 function setMe(me){ME={email:me.email||"",name:(me.name||"").trim()};var n=ME.name||ME.email;$("me").textContent=n;$("me").title=ME.email;$("me-a").textContent=(n||"?").charAt(0);$("me-e").textContent=ROLE_L[ROLE]||""}
 function meRole(me){return me&&(me.role||(me.admin?"admin":null))}
 var BOOTED=false;
-function openShell(me,role){ROLE=role;document.documentElement.dataset.role=role;setMe(me);divSetup();$("auth").hidden=true;$("shell").hidden=false;
-  if(!BOOTED&&role!=="recon")skel();
+function openShell(me,role){ROLE=role;document.documentElement.dataset.role=role;setMe(me);divSetup();navFor();$("auth").hidden=true;$("shell").hidden=false;
+  if(!BOOTED)skel();
   if(!BOOTED&&hydrate(role)){setTimeout(function(){HYV.forEach(function(v){AT[v]=1});startShell(role)},0);return}
   startShell(role)}
 /* draw what this tab last saw, then check for anything newer */
 var HYV=[];
-function hydrate(role){var N={overview:["stats:30"],shops:["shops"],orders:["orders"],vouchers:["bulk_requests"],redeem:["vouchers"],partner:["partner_list","shop_keys","partner_waiting","locked"],recon:["recon"]};
-  HYV=Object.keys(N).filter(function(v){return (role!=="recon"||v==="recon")&&N[v].every(function(f){return snap("fs:feast_admin_"+f)!=null})});
+function hydrate(role){var N={overview:["stats:30"],shops:["shops"],orders:["orders"],vouchers:["bulk_requests"],redeem:["vouchers"],partner:["partner_list","shop_keys","partner_waiting","locked"],recon:["recon"],stock:["stock"],glance:["recon","stock","oversight"]};
+  HYV=Object.keys(N).filter(function(v){return can(v)&&N[v].every(function(f){return snap("fs:feast_admin_"+f)!=null})});
   HYD=true;try{HYV.forEach(function(v){INF[v]=1;LOADERS[v](1)})}catch(e){}HYD=false;return HYV.length}
 function startShell(role){
-  var r=parseRoute();show(r?r.v:"overview",r?r.sub:"",{replace:true});
-  if(BOOTED||role==="recon")return;BOOTED=true;
+  var r=parseRoute();show(r?r.v:ONLY[role]?ONLY[role][0]:"overview",r?r.sub:"",{replace:true});
+  if(BOOTED)return;BOOTED=true;
+  if(ONLY[role]){setTimeout(function(){ONLY[role].forEach(function(v){need(v,1)})},350);return}
   /* what the badges and shop names need first, then the other pages so they open without a wait */
   ["shops","vouchers","orders"].forEach(function(v){need(v,1)});loadLocked();
-  setTimeout(function(){["overview","redeem","partner","recon"].forEach(function(v){need(v,1)})},350)}
+  setTimeout(function(){["overview","redeem","partner","recon","stock","glance"].forEach(function(v){need(v,1)})},350)}
 function enter(){
   /* open straight away for someone this browser already knows, then confirm their access with the server */
   var c=null;try{c=JSON.parse(localStorage.getItem(MEKEY)||"null")}catch(e){}
@@ -1139,16 +1191,16 @@ $("thm").onclick=function(e){var b=e.target.closest("button");if(b)theme(b.datas
 /* ---------- Navigation ---------- */
 /* Every page has its own address (#/pearl/orders), so refresh, back, forward and shared links all land on the right page. */
 var DIVS=[{id:"pearl",name:"Pearl Chicken",sub:"Bring Home the Feast"},{id:"agric",name:"Agric",sub:"Chicks and Feed. Not set up yet.",off:true}];
-var VIEWS=["overview","shops","orders","vouchers","redeem","partner","recon","campaign","team"],
-  SLUG={overview:"results",shops:"shops",orders:"orders",vouchers:"bulk",redeem:"redeem",partner:"partner",recon:"reconciliation",campaign:"campaign",team:"team"},
-  TITLE={overview:"Results",shops:"Shops",orders:"Gift voucher orders",vouchers:"Bulk requests",redeem:"Redeem vouchers",partner:"Partner vouchers",recon:"Reconciliation",campaign:"Campaign",team:"Team"},
+var VIEWS=["overview","shops","orders","vouchers","redeem","partner","recon","glance","stock","campaign","team"],
+  SLUG={overview:"results",shops:"shops",orders:"orders",vouchers:"bulk",redeem:"redeem",partner:"partner",recon:"reconciliation",glance:"vouchers",stock:"stocks",campaign:"campaign",team:"team"},
+  TITLE={overview:"Results",shops:"Shops",orders:"Gift voucher orders",vouchers:"Bulk requests",redeem:"Redeem vouchers",partner:"Partner vouchers",recon:"Reconciliation",glance:"Voucher overview",stock:"Stocks",campaign:"Campaign",team:"Team"},
   PSLUG={v:"",b:"batches",k:"shop-pins",f:"follow-up"},PT_OF={batches:"b","shop-pins":"k","follow-up":"f"},VIEW_OF={},CUR="",STALE=15000;
 VIEWS.forEach(function(v){VIEW_OF[SLUG[v]]=v});
 function parseRoute(){var p=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);if(p[0]===DIVS[0].id)p.shift();var v=VIEW_OF[p[0]];return v?{v:v,sub:p[1]||""}:null}
 function href(v,sub){return "#/"+DIVS[0].id+"/"+SLUG[v]+(sub?"/"+sub:"")}
 function setUrl(h,replace){if(location.hash===h)return;try{history[replace?"replaceState":"pushState"](null,"",h)}catch(e){}}
 /* sub: a tab inside the page. Leave it out to keep the tab that was open. */
-function show(v,sub,o){o=o||{};if(ROLE==="recon")v="recon";else if(ROLE!=="admin"&&(v==="campaign"||v==="team"))v="overview";
+function show(v,sub,o){o=o||{};if(!can(v))v=ONLY[ROLE]?ONLY[ROLE][0]:"overview";
   var moved=v!==CUR;CUR=v;VIEWS.forEach(function(n){$("v-"+n).hidden=n!==v});
   [].forEach.call(document.querySelectorAll(".nav a"),function(a){if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   $("top-t").textContent=TITLE[v];document.title=TITLE[v]+" · Pearl Chicken dashboard";
@@ -1179,7 +1231,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(!$
 /* ---------- Loading pages ---------- */
 /* Each page keeps what it last loaded, so moving between pages is instant; it then checks for anything newer in the background. */
 var AT={},INF={},SIG={},PULSE=0;
-var LOADERS={overview:function(q){loadStats(q)},shops:function(q){loadShops(q)},orders:function(q){loadOrders(q)},vouchers:function(q){loadVouchers(q)},redeem:function(q){loadCodes(q)},partner:function(q){loadPartner(q)},recon:function(q){loadRecon(q)},campaign:function(){loadCampaign()},team:function(){loadTeam()}};
+var LOADERS={overview:function(q){loadStats(q)},shops:function(q){loadShops(q)},orders:function(q){loadOrders(q)},vouchers:function(q){loadVouchers(q)},redeem:function(q){loadCodes(q)},partner:function(q){loadPartner(q)},recon:function(q){loadRecon(q)},stock:function(q){loadStock(q)},glance:function(q){loadGlance(q)},campaign:function(){loadCampaign()},team:function(){loadTeam()}};
 /* q: 0 the person asked, 1 a background check after moving pages, 2 a timed check (stays silent) */
 function need(v,q){if(INF[v])return;INF[v]=1;LOADERS[v](q||0)}
 function ready(v){INF[v]=0;AT[v]=Date.now();$("v-"+v).dataset.ld="1";if(CUR===v)$("loaderr").hidden=true}
@@ -1192,7 +1244,7 @@ function same(k,r){var j;try{j=JSON.stringify(r)}catch(e){return false}if(SIG[k]
 /* redraw without losing the place someone has scrolled to inside a list */
 function paint(v,fn,q){if(!q)return fn();var a=[].map.call($("v-"+v).querySelectorAll(".tscroll"),function(n){return [n,n.scrollTop,n.scrollLeft]});fn();a.forEach(function(x){x[0].scrollTop=x[1];x[0].scrollLeft=x[2]})}
 function skel(){function ln(c){return el("i","sk"+(c?" "+c:""))}
-  [["kpis","k",4],["p-tiles","k",4],["c-tiles","k",3],["o-rows","c",2],["v-rows","c",2],["k-rows","c",6],["tbl","r",6],["shop-rows","r",8],["c-rows","r",6],["p-rows","r",9],["p-batches","r",5],["f-rows","r",3],["daysc","d",1],["srcs","l",4]].forEach(function(x){var C=$(x[0]),n,i,td;if(!C||C.children.length)return;
+  [["kpis","k",4],["p-tiles","k",4],["c-tiles","k",3],["o-rows","c",2],["v-rows","c",2],["k-rows","c",6],["tbl","r",6],["shop-rows","r",8],["c-rows","r",6],["p-rows","r",9],["p-batches","r",5],["f-rows","r",3],["s-tiles","k",4],["g-tiles","k",4],["s-rows","r",10],["g-giver","r",6],["g-pack","r",3],["g-last","r",5],["daysc","d",1],["srcs","l",4]].forEach(function(x){var C=$(x[0]),n,i,td;if(!C||C.children.length)return;
     for(i=0;i<x[2];i++){
       if(x[1]==="k"){n=el("div","kpi sk-x");n.appendChild(ln("w5"));n.appendChild(ln("big"));n.appendChild(ln("w7"))}
       else if(x[1]==="c"){n=el("div","sk-c sk-x");n.appendChild(ln("w3"));n.appendChild(ln("w7"));n.appendChild(ln("w5"))}
@@ -1204,12 +1256,14 @@ function skel(){function ln(c){return el("i","sk"+(c?" "+c:""))}
 function busy(){if(document.querySelector("dialog[open]")||$("shell").classList.contains("nav-open"))return true;if(document.querySelector('#main [aria-expanded="true"],#main [data-c="1"]'))return true;
   var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="search"&&a.id!=="c-in"&&$("main").contains(a))}
 /* keeps the red counts current: new orders, bulk requests, locked phones and vouchers to follow up */
-function pulse(){if($("shell").hidden||ROLE==="recon"||document.visibilityState!=="visible"||busy())return;PULSE=Date.now();
+function pulse(){if($("shell").hidden||document.visibilityState!=="visible"||busy())return;PULSE=Date.now();
+  if((CUR==="stock"||CUR==="glance")&&AT[CUR])need(CUR,2);else if(can("stock")&&AT.stock)need("stock",2);
+  if(ONLY[ROLE])return;
   loadOrders(2);loadVouchers(2);loadLocked();
   rpc("feast_admin_partner_waiting").then(function(r){r=r||[];if(same("wait",r))return;PWAIT=r;if(AT.partner)paint("partner",renderWait,2);else pBadge()}).catch(function(){})}
 setInterval(pulse,90000);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible"||$("shell").hidden||busy())return;
-  if(/^(overview|shops|orders|vouchers|redeem|partner)$/.test(CUR)&&AT[CUR]&&Date.now()-AT[CUR]>60000)need(CUR,2);
+  if(/^(overview|shops|orders|vouchers|redeem|partner|stock|glance)$/.test(CUR)&&AT[CUR]&&Date.now()-AT[CUR]>60000)need(CUR,2);
   if(Date.now()-PULSE>60000)pulse()});
 
 
@@ -1687,6 +1741,79 @@ $("rx-csv").onclick=function(){var open=RCF.status==="open",L=rxSorted(rxBase().
   [["Redeemed","Shop","Gift kg","Code","Voucher No.","Given out by","Given to","Redeemed by","Via"]].concat(L.map(function(v){return [vwhen(v.redeemed_at),csvT(v.shop),v.kg,v.code,v.vno,csvT(v.issuer),csvT(v.given_to),csvT(v.redeemed_name),csvT(v.redeemed_via)]}));dlCsv(rows,open?"partner-vouchers-not-yet-redeemed":"partner-vouchers-redeemed")};
 $("rx-csv-shop").onclick=function(){var F=RC.redeemed.filter(rxMatch),rows=[["Shop","5 kg vouchers","2 kg vouchers","Vouchers","Total kg","Last redeemed"]].concat(rxSorted(rxShops(F),RCS.shop).map(function(s){return [csvT(s.shop),s.n5,s.n2,s.n,s.kg,s.last?vwhen(s.last):""]}));dlCsv(rows,"partner-vouchers-by-shop")};
 
+/* ---------- Stocks: voucher packs at each shop. The database takes a pack off when a voucher is redeemed. ---------- */
+var STK=null,SF="all",SED=null,SMORE=15,PACKS=[5,2,1],LOWQ=2;
+function hm(){return "Updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+"."}
+function plural(n,w){return num(n)+" "+w+(n===1?"":"s")}
+/* totals for one pack size: what the shops hold against the vouchers still to come */
+function stkSum(st,p){var o={need:+(st.need||{})[p]||0,at:0,counted:0,low:0};st.shops.forEach(function(s){var k=s.stock[p];if(!k)return;o.counted++;o.at+=Math.max(0,k.qty);if(k.qty<=LOWQ)o.low++});o.short=o.counted?Math.max(0,o.need-o.at):null;return o}
+function stkIsOut(s,p){return s.out.some(function(o){return o.pack===p})}
+function stkLow(s){return PACKS.some(function(p){var k=s.stock[p];return stkIsOut(s,p)||(k&&k.qty<=LOWQ)})}
+function stkNc(s){return PACKS.some(function(p){return !s.stock[p]})}
+function loadStock(q){return rpc("feast_admin_stock").then(function(r){var sm=same("stock",r);sBadge(r);if((sm&&q&&STK)||(SED&&q&&STK))return ready("stock");STK=r;paint("stock",renderStock,q);ready("stock")}).catch(function(e){fail("stock",e,q)})}
+function sBadge(r){var n=r.shops.filter(function(s){return s.out.length}).length,b=$("s-badge");b.textContent=n;b.hidden=!n}
+$("s-refresh").onclick=function(){need("stock")};
+function renderStock(){var T=$("s-tiles");T.innerHTML="";$("s-in").hidden=$("s-count").hidden=!STK.can_edit||!!SED;
+  PACKS.forEach(function(p){var o=stkSum(STK,p),d=el("div","kpi");d.appendChild(el("small","",p+" kg packs at shops"));d.appendChild(el("b","",o.counted?num(o.at):"–"));var sp=el("span","",plural(o.need,p===1?"pack":"voucher")+(p===1?" still owed. ":" left. "));sp.appendChild(el("em",o.short?"short":"",!o.counted?"No shop counted yet.":o.short?"Short by "+num(o.short)+".":"Enough."));sp.lastChild.style.fontStyle="normal";d.appendChild(sp);T.appendChild(d)});
+  var low=STK.shops.filter(stkLow).length,nc=STK.shops.filter(stkNc).length;tile(T,"Shops that need stock",num(low),nc?plural(nc,"shop")+" not fully counted":"All shops counted");
+  sRows();sMoves()}
+function sShown(){var q=$("s-q").value.trim().toLowerCase();return STK.shops.filter(function(s){return (!q||s.name.toLowerCase().indexOf(q)>-1)&&(SF==="all"||(SF==="low"?stkLow(s):stkNc(s)))})}
+function sLast(s){var a=PACKS.map(function(p){return s.stock[p]&&s.stock[p].at}).filter(Boolean).sort();return a.length?vwhen(a[a.length-1]):""}
+function sRows(){var B=$("s-rows"),L=sShown();B.innerHTML="";
+  L.forEach(function(s){var tr=el("tr"),c=el("td");c.appendChild(el("div","shop-n",shopLabel(s.name)));if(sLast(s))c.appendChild(el("span","mu",sLast(s)));
+    s.out.forEach(function(o){c.appendChild(el("span","s-rep",o.pack+" kg reported finished"+(o.name?" by "+o.name:"")+", "+vwhen(o.at)))});tr.appendChild(c);
+    PACKS.forEach(function(p){var k=s.stock[p],td=el("td","q");
+      if(SED){var i=el("input","in sq"),key=s.id+"|"+p;i.inputMode="numeric";i.maxLength=4;i.autocomplete="off";i.value=SED.v[key]==null?"":SED.v[key];i.placeholder=SED.mode==="count"&&k?String(k.qty):"0";i.setAttribute("aria-label",p+" kg packs, "+s.name);
+        i.oninput=function(){var v=i.value.replace(/\D/g,"");if(v!==i.value)i.value=v;if(v==="")delete SED.v[key];else SED.v[key]=v;sBar()};
+        i.onkeydown=function(e){if(e.key!=="Enter")return;e.preventDefault();var A=[].slice.call(B.querySelectorAll("input.sq")),n=A[A.indexOf(i)+1];if(n)n.focus();else $("s-save").focus()};td.appendChild(i);
+        if(SED.mode==="in"&&k)td.appendChild(el("small","","has "+k.qty))}
+      else if(!k)td.appendChild(el("span","nc","–"));
+      else{td.appendChild(el("span",k.qty<=0?"out":k.qty<=LOWQ?"low":"",num(k.qty)));if(k.qty<0)td.appendChild(el("small","","Count again"))}
+      tr.appendChild(td)});B.appendChild(tr)});
+  if(!L.length)rxEmpty(B,4,$("s-q").value.trim()?"No shop matches.":SF==="low"?"No shop needs stock.":"Every shop is counted.")}
+function sBar(){var n=Object.keys(SED.v).length;$("s-bar").hidden=false;$("s-bt").textContent=SED.mode==="in"?"Type the packs delivered to each shop":"Type the packs on each shop’s shelf";$("s-bs").textContent=n?plural(n,"number")+" ready to save.":SED.mode==="in"?"They are added to what the shop has.":"They replace what is recorded now.";$("s-save").disabled=!n;$("s-save").textContent=SED.mode==="in"?"Save delivery":"Save counts"}
+function sEdit(m){SED=m?{mode:m,v:{},req:null}:null;$("s-bar").hidden=!m;if(m)sBar();renderStock();if(m){var f=$("s-rows").querySelector("input.sq");if(f)f.focus()}}
+$("s-in").onclick=function(){sEdit("in")};$("s-count").onclick=function(){sEdit("count")};$("s-cancel").onclick=function(){sEdit(null)};
+function uuid(){if(crypto.randomUUID)return crypto.randomUUID();var a=crypto.getRandomValues(new Uint8Array(16));a[6]=a[6]&15|64;a[8]=a[8]&63|128;var h=[].map.call(a,function(x){return ("0"+x.toString(16)).slice(-2)}).join("");return h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5")}
+$("s-save").onclick=function(){if(!SED)return;var b=$("s-save"),E=SED,sig=JSON.stringify(E.v),rows=Object.keys(E.v).map(function(k){var x=k.split("|");return {shop:x[0],pack:+x[1],qty:+E.v[k]}});
+  if(rows.some(function(r){return r.qty>2000}))return toast("Use a number from 0 to 2,000",true);
+  /* the same id goes with a retry, so a delivery sent twice on a bad connection is added once */
+  if(!E.req||E.sig!==sig){E.req=uuid();E.sig=sig}
+  var all=[b,$("s-cancel")].concat([].slice.call($("s-rows").querySelectorAll("input.sq")));all.forEach(function(x){x.disabled=true});
+  rpc("feast_admin_stock_save",{p_mode:E.mode,p_rows:rows,p_req:E.req}).then(function(){toast(E.mode==="in"?"Delivery saved":"Counts saved");SED=null;$("s-bar").hidden=true;INF.stock=0;SIG.stock="";need("stock")}).catch(function(e){all.forEach(function(x){x.disabled=false});toast(e.message,true)})};
+function sMoves(){var B=$("s-moves"),q=$("s-q").value.trim().toLowerCase(),L=STK.moves.filter(function(m){return !q||m.shop.toLowerCase().indexOf(q)>-1});B.innerHTML="";
+  L.slice(0,SMORE).forEach(function(m){var tr=el("tr"),c=el("td");tr.appendChild(el("td","nw",vwhen(m.at)));tr.appendChild(el("td","",shopLabel(m.shop)));
+    c.appendChild(document.createTextNode(m.kind==="in"?m.pack+" kg packs delivered":m.kind==="count"?m.pack+" kg packs counted":(m.kind==="redeem"?"Voucher ":"Redemption undone: ")+(m.ref||"")));if(m.by)c.appendChild(el("span","mu","by "+m.by));tr.appendChild(c);
+    tr.appendChild(el("td","num"+(m.delta>0?" plus":""),m.delta>0?"+"+num(m.delta):m.delta<0?"−"+num(-m.delta):"0"));tr.appendChild(el("td","num",m.after==null?"–":num(m.after)));B.appendChild(tr)});
+  if(!L.length)rxEmpty(B,5,q?"Nothing recorded for this search.":"Nothing recorded yet.");$("s-more").hidden=L.length<=SMORE}
+$("s-more").onclick=function(){SMORE+=30;sMoves()};
+$("s-q").oninput=function(){if(!STK)return;sRows();sMoves()};
+[].forEach.call($("s-f").children,function(c){c.onclick=function(){SF=c.dataset.f;[].forEach.call($("s-f").children,function(x){x.setAttribute("aria-pressed",x===c)});if(STK)sRows()}});
+$("s-csv").onclick=function(){if(!STK)return;dlCsv([["Shop","5 kg packs","2 kg packs","1 kg packs","Last update","Reported finished"]].concat(sShown().map(function(s){return [csvT(s.name)].concat(PACKS.map(function(p){return s.stock[p]?s.stock[p].qty:"Not counted"}),[sLast(s),s.out.map(function(o){return o.pack+" kg"}).join(", ")])})),"voucher-stocks")};
+
+/* ---------- Voucher overview: everything about the partner vouchers on one page, to look at ---------- */
+function loadGlance(q){if(!q&&AT.glance)$("v-glance").classList.add("loading");return Promise.all([rpc("feast_admin_recon"),rpc("feast_admin_stock"),rpc("feast_admin_oversight")]).then(function(r){$("v-glance").classList.remove("loading");$("g-upd").textContent=hm();
+    if(!(same("glance",r)&&q))paint("glance",function(){renderGlance(r[0],r[1],r[2])},q);ready("glance")}).catch(function(e){$("v-glance").classList.remove("loading");fail("glance",e,q)})}
+$("g-refresh").onclick=function(){need("glance")};
+var G_I={box:'<path d="M3.500 7.500L12 3l8.500 4.500v9L12 21l-8.500-4.500zM3.500 7.500L12 12l8.500-4.500M12 12v9"/>',eye:'<path d="M2.500 12s3.500-6.500 9.500-6.500 9.500 6.500 9.500 6.500-3.500 6.500-9.500 6.500S2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',send:'<path d="M21 4L10.500 14.500M21 4l-6.500 17-4-6.500L4 10.500z"/>'};
+function gLine(tone,ic,t,sub,v,after){var r=el("div","at-r"),i=el("i","at-i "+tone),d=el("div","at-t");i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+G_I[ic]+'</svg>';r.appendChild(i);d.appendChild(el("b","",t));d.appendChild(el("span","sub",sub));r.appendChild(d);
+  if(v){var b=el("button","btn ghost sm","Open");b.type="button";b.onclick=function(){go(v);if(after)after()};r.appendChild(b)}$("g-attn").appendChild(r)}
+function list3(a){return a.slice(0,3).join(", ")+(a.length>3?" and "+(a.length-3)+" more":"")}
+function renderGlance(rc,st,ov){var red=rc.redeemed||[],open=rc.open||[],kg=function(L){return L.reduce(function(s,v){return s+v.kg},0)},n=red.length+open.length,T=$("g-tiles");T.innerHTML="";
+  tile(T,"Vouchers given",num(n),num(kg(red)+kg(open))+" kg of chicken");tile(T,"Redeemed",num(red.length),num(kg(red))+" kg handed over");tile(T,"Still to be redeemed",num(open.length),num(kg(open))+" kg, until 31 Jan 2027");
+  var S={};PACKS.forEach(function(p){S[p]=stkSum(st,p)});var known=PACKS.filter(function(p){return S[p].counted}),sh=known.reduce(function(a,p){return a+S[p].short},0);
+  tile(T,"Packs short",known.length?num(sh):"–",known.length?(sh?known.filter(function(p){return S[p].short}).map(function(p){return num(S[p].short)+" of "+p+" kg"}).join(", "):"Shops have enough"):"No stock counted yet");
+  $("g-attn").innerHTML="";
+  var out=st.shops.filter(function(s){return s.out.length||PACKS.some(function(p){return s.stock[p]&&s.stock[p].qty<=0})});
+  if(out.length)gLine("r","box",plural(out.length,"shop")+(out.length===1?" has":" have")+" run out of a pack",list3(out.map(function(s){return s.name})),"stock",function(){$("s-f").children[1].click()});
+  var w=(rc.waiting||[]).filter(function(x){return !x.followed});if(w.length)gLine("y","eye",plural(w.length,"voucher")+" checked but not redeemed",list3(w.map(function(x){return rxVno(x)+" at "+x.shop})),"recon",function(){[].forEach.call(document.querySelectorAll("#rx-status .ptab"),function(b){if(b.dataset.f==="open")b.click()})});
+  var ns={};(ov.batches||[]).forEach(function(b){if(!b.sent_at)ns[b.issuer]=1});ns=Object.keys(ns);if(ns.length)gLine("y","send",plural(ns.length,"giver")+" with vouchers not marked as sent",list3(ns),can("partner")?"partner":"",function(){ptab("b")});
+  var B=$("g-giver"),tr;B.innerHTML="";(rc.givers||[]).slice().sort(function(a,b){return (b.n5+b.n2)-(a.n5+a.n2)||a.issuer.localeCompare(b.issuer)}).forEach(function(g){var gn=g.n5+g.n2,gr=g.r5+g.r2,pc=gn?Math.round(gr/gn*100):0;tr=el("tr");var c=el("td");c.appendChild(el("div","shop-n",g.issuer));c.appendChild(el("span","mu sub",[g.n5?g.n5+" × 5 kg":"",g.n2?g.n2+" × 2 kg":""].filter(Boolean).join(", ")));tr.appendChild(c);[gn,gr,gn-gr].forEach(function(x){tr.appendChild(el("td","num",num(x)))});var b=el("td","nw g-hide");b.appendChild(rxBar(pc));b.appendChild(document.createTextNode(pc+"%"));tr.appendChild(b);B.appendChild(tr)});
+  if(!(rc.givers||[]).length)rxEmpty(B,5,"No vouchers given out yet.");
+  var P=$("g-pack");P.innerHTML="";PACKS.forEach(function(p){var o=S[p];tr=el("tr");tr.appendChild(el("td","shop-n",p+" kg"));tr.appendChild(el("td","num",num(o.need)));tr.appendChild(el("td","num",o.counted?num(o.at):"–"));tr.appendChild(el("td","num"+(o.short?" short":""),o.short==null?"–":num(o.short)));P.appendChild(tr)});
+  var b=ov.bought||{};$("g-bought").textContent=b.n?"1 kg packs are for vouchers customers bought: "+num(b.n)+" bought, "+num(b.red)+" redeemed.":"1 kg packs are for vouchers customers buy.";
+  var R=$("g-last");R.innerHTML="";red.slice(0,10).forEach(function(v){tr=el("tr");tr.appendChild(el("td","nw",vwhen(v.redeemed_at)));var c=el("td","",rxShopL(v.shop));if(v.redeemed_name)c.appendChild(el("span","mu","by "+v.redeemed_name));tr.appendChild(c);tr.appendChild(el("td","nw",v.kg+" kg, "+rxVno(v)));tr.appendChild(el("td","g-hide",v.issuer));tr.appendChild(el("td","g-hide",v.given_to||"–"));R.appendChild(tr)});if(!red.length)rxEmpty(R,5,"No voucher has been redeemed yet.")}
+
 /* Shop PINs: one link for all shops, the PIN tells us the shop */
 var RLINK=SITE+"/redeem",LOCKED=[];
 $("k-link").textContent=RLINK.replace(/^https?:\/\//,"");
@@ -1849,7 +1976,7 @@ function openRole(a){RED=a;$("ro-sub").textContent="What "+((a.name||"").trim()|
 [].forEach.call(document.querySelectorAll("#ro-opts .ropt"),function(o){o.onclick=function(){roPick(o.dataset.r)}});
 $("ro-cancel").onclick=function(){$("dlg-role").close()};
 $("f-role").addEventListener("submit",function(e){e.preventDefault();var a=RED;if(!a)return;if(RPICK===(a.role||"admin"))return $("dlg-role").close();
-  $("ro-save").disabled=true;rpc("feast_admin_set_role",{p_email:a.email,p_role:RPICK}).then(function(){$("dlg-role").close();toast(((a.name||"").trim()||a.email)+" now has "+ROLE_L[RPICK].toLowerCase());loadTeam()}).catch(function(err){$("ro-save").disabled=false;msg("ro-msg",err.message,"err")})});
+  $("ro-save").disabled=true;rpc("feast_admin_set_role",{p_email:a.email,p_role:RPICK}).then(function(){$("dlg-role").close();toast(((a.name||"").trim()||a.email)+" now has: "+ROLE_L[RPICK].toLowerCase());loadTeam()}).catch(function(err){$("ro-save").disabled=false;msg("ro-msg",err.message,"err")})});
 [].forEach.call(document.querySelectorAll("#t-role .chip"),function(c){c.onclick=function(){TROLE=c.dataset.r;[].forEach.call(document.querySelectorAll("#t-role .chip"),function(x){x.setAttribute("aria-pressed",x===c)})}});
 var NED=null;
 function openName(a){NED=a;$("n-in").value=(a.name||"").trim();$("n-sub2").textContent=a.email===ME.email?"This is the name your team sees next to confirmed orders and redeemed vouchers.":"Name for "+a.email+". Your team sees it next to confirmed orders and redeemed vouchers.";msg("n-msg2","");$("n-save").disabled=false;$("dlg-n").showModal();setTimeout(function(){$("n-in").focus();$("n-in").select()},0)}
@@ -1859,8 +1986,8 @@ $("f-name").addEventListener("submit",function(e){e.preventDefault();var a=NED,v
   $("n-save").disabled=true;rpc("feast_admin_set_name",{p_email:a.email,p_name:v}).then(function(){$("dlg-n").close();a.name=v;if(a.email===ME.email)setMe({email:ME.email,name:v});toast("Name saved");loadTeam()}).catch(function(err){$("n-save").disabled=false;msg("n-msg2",err.message,"err")})});
 $("f-team").addEventListener("submit",function(e){e.preventDefault();var em=$("t-email").value.trim().toLowerCase();
   if(!/^[^@\s]+@biyinzika\.co\.ug$/.test(em))return toast("Only @biyinzika.co.ug emails can be added",true);
-  if(!TROLE)return toast("Choose their access: full, overview or reconciliation only",true);var tr0=TROLE;
-  $("t-go").disabled=true;rpc("feast_admin_add",{p_email:em,p_role:tr0}).then(function(){$("t-go").disabled=false;$("t-email").value="";TROLE="";[].forEach.call(document.querySelectorAll("#t-role .chip"),function(x){x.setAttribute("aria-pressed","false")});toast(em+" can now create an account, with "+ROLE_L[tr0].toLowerCase());loadTeam()}).catch(function(err){$("t-go").disabled=false;toast(err.message,true)})});
+  if(!TROLE)return toast("Choose what they can see first",true);var tr0=TROLE;
+  $("t-go").disabled=true;rpc("feast_admin_add",{p_email:em,p_role:tr0}).then(function(){$("t-go").disabled=false;$("t-email").value="";TROLE="";[].forEach.call(document.querySelectorAll("#t-role .chip"),function(x){x.setAttribute("aria-pressed","false")});toast(em+" can now create an account. Access: "+ROLE_L[tr0].toLowerCase());loadTeam()}).catch(function(err){$("t-go").disabled=false;toast(err.message,true)})});
 
 /* ---------- Demo data when opened as a local file (design preview only) ---------- */
 function feast_t(){if(!demo.t)demo.t=[{email:"you@biyinzika.co.ug",name:"Charles",role:"admin",signed_up:true},{email:"najib@biyinzika.co.ug",name:"Najib",role:"overview",signed_up:true},{email:"colleague@biyinzika.co.ug",name:null,role:"recon",signed_up:false}]}
@@ -1872,10 +1999,13 @@ function demoP(){if(demoP.P)return demoP.P;var AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456
   P.mk("CFO",10,40,"Banks and insurers");P.mk("Joseph Kaaria",20,60);P.mk("Eugene Kisheija",8,60);P.mk("Joel Mwalye",6,57,"Upcountry partners");P.mk("Commercial Director",6,50);
   P.v[0].issued_to="Stanbic Bank – Mary (Finance)";P.v[0].print_to="Mary, Stanbic Bank";P.v[2].print_to="Florence, Victoria Resort Hotel Entebbe Ltd(Protea)";P.v[1].redeemed_at="2026-12-22T08:15:00Z";P.v[1].shop="Ntinda";P.v[1].redeemed_name="Sarah";P.v[1].redeemed_via="shop";P.v[12].redeemed_at="2026-12-23T10:40:00Z";P.v[12].shop="Bukoto";P.v[12].redeemed_name="Joan";P.v[12].redeemed_via="shop";P.v[3].voided_at="2026-12-21T09:00:00Z";
   return demoP.P=P}
+function demoS(){if(demo.st)return demo.st;feast_s();var now=Date.now();function at(h){return new Date(now-h*3600000).toISOString()}
+  demo.st={can_edit:/^(admin|stock)$/.test(demo.me.role),need:{5:48,2:266,1:18},shops:demo.s.filter(function(x){return x.active}).map(function(x,i){return {id:x.id,name:x.name,internal:false,stock:/[?&]nostock\b/.test(location.search)||i>7?{}:{5:{qty:[6,0,3,8,1,4,-1,5][i],at:at(i+1)},2:{qty:[14,9,0,22,12,2,7,18][i],at:at(i+2)},1:{qty:[4,6,2,0,8,5,3,9][i],at:at(i+2)}},out:i===2||i===9?[{pack:5,at:at(1),name:"Sarah"}]:[]}}),
+    moves:[{at:at(.4),shop:"Bugolobi",pack:5,kind:"redeem",delta:-1,after:6,ref:"5K-012",by:"Patricia"},{at:at(1),shop:"Bugolobi",pack:5,kind:"in",delta:5,after:7,ref:null,by:"Joel"},{at:at(2),shop:"Bukoto",pack:2,kind:"count",delta:-2,after:9,ref:null,by:"Joel"},{at:at(3),shop:"Kisasi",pack:2,kind:"redeem",delta:-1,after:null,ref:"2K-065",by:"Solomy"}]};return demo.st}
 var DSLOW=DEMO&&+(/[?&]slow=(\d+)/.exec(location.search)||[])[1]||0,DFAIL=DEMO&&(/[?&]fail=([\w,]+)/.exec(location.search)||[])[1]||"";
 function demo(fn,a){if(DFAIL&&DFAIL.split(",").indexOf(fn)>-1)return new Promise(function(ok,no){setTimeout(function(){var e=new Error("No connection. Check your internet, then try again.");e.offline=true;no(e)},DSLOW)});var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala","Kajjansi","Kansanga","Kireka","Kisasi","Kitebi","Ntinda","Wandegeya"];
   if(!demo.s)demo.s=names.map(function(n,i){return {id:n.toLowerCase(),name:n,lat:.3+i/100,lng:32.6,phone:(n==="Gulu"||n==="Kisasi")?"":"07"+(69443189+i*1111),pin_confirmed:n!=="Kisasi",active:n!=="Kitebi"}});
-  var r;if(!demo.me){var dr=(location.search.match(/[?&]role=(admin|overview|recon)\b/)||[])[1]||"admin";demo.me={email:"you@biyinzika.co.ug",name:"Charles",admin:dr==="admin",role:dr}}
+  var r;if(!demo.me){var dr=(location.search.match(/[?&]role=(admin|overview|recon|stock|oversight)\b/)||[])[1]||"admin";demo.me={email:"you@biyinzika.co.ug",name:"Charles",admin:dr==="admin",role:dr}}
   if(/^feast_admin_(check|redeem)_voucher$/.test(fn)&&/^PG/i.test(a&&a.p_code||"")){var pv=demoP().v.filter(function(v){return v.code===a.p_code.toUpperCase()&&!v.voided_at})[0];
     if(!pv){if(fn==="feast_admin_redeem_voucher")return Promise.reject(new Error("Voucher not found"));r={found:false}}
     else{if(fn==="feast_admin_redeem_voucher"){if(pv.redeemed_at)return Promise.reject(new Error("This voucher was already redeemed"));var sh=demo.s.filter(function(x){return x.id===a.p_shop})[0];pv.redeemed_at=new Date().toISOString();pv.shop=sh?sh.name:null;pv.redeemed_name=demo.me.name;pv.redeemed_via="head office"}
@@ -1921,7 +2051,7 @@ function demo(fn,a){if(DFAIL&&DFAIL.split(",").indexOf(fn)>-1)return new Promise
   else if(fn==="feast_admin_partner_waiting"){var PW=demoP();if(!demo.w){var un=PW.v.filter(function(v){return !v.redeemed_at&&!v.voided_at&&v.kg===5}).slice(0,2);demo.w=un.map(function(v,i){return {code:v.code,kg:v.kg,serial:v.serial,issuer:v.issuer||"CFO",print_to:v.print_to||null,issued_to:v.issued_to||null,last_at:new Date(Date.now()-(i+1)*5400000).toISOString(),checks:i+1,shops:1,last_shop:i?"Ntinda":"Kisasi",last_shop_id:i?"ntinda":"kisasi",last_phone:i?"0700 111 222":"0700 333 444",last_name:i?"Brian":"Sarah",followed_at:null,followed_by:null,open:true}})}r=demo.w.filter(function(w){return !PW.v.some(function(v){return v.code===w.code&&v.redeemed_at})})}
   else if(fn==="feast_admin_partner_set_followed"){(demo.w||[]).forEach(function(w){if(w.code===a.p_code){w.followed_at=a.p_on?new Date().toISOString():null;w.open=!a.p_on}});r={ok:true}}
   else if(fn==="feast_admin_set_role"){feast_t();demo.t.forEach(function(x){if(x.email===a.p_email)x.role=a.p_role});r=true}
-  else if(fn==="feast_admin_recon"){var PR=demoP(),bi={};PR.b.forEach(function(b){bi[b.id]=b.issuer});var gm={};PR.v.forEach(function(v){if(v.voided_at)return;var g=gm[v.issuer||bi[v.batch_id]]||(gm[v.issuer||bi[v.batch_id]]={issuer:v.issuer||bi[v.batch_id],n5:0,n2:0,r5:0,r2:0});g["n"+v.kg]++;if(v.redeemed_at)g["r"+v.kg]++});feast_s();
+  else if(fn==="feast_admin_recon"){if(!demo.w)demo("feast_admin_partner_waiting");var PR=demoP(),bi={};PR.b.forEach(function(b){bi[b.id]=b.issuer});var gm={};PR.v.forEach(function(v){if(v.voided_at)return;var g=gm[v.issuer||bi[v.batch_id]]||(gm[v.issuer||bi[v.batch_id]]={issuer:v.issuer||bi[v.batch_id],n5:0,n2:0,r5:0,r2:0});g["n"+v.kg]++;if(v.redeemed_at)g["r"+v.kg]++});feast_s();
     r={waiting:(demo.w||[]).map(function(w){return {kg:w.kg,serial:w.serial,issuer:w.issuer,given_to:w.print_to||w.issued_to,last_at:w.last_at,shop:w.last_shop,staff:w.last_name,followed:!w.open}}),open:PR.v.filter(function(v){return !v.redeemed_at&&!v.voided_at}).map(function(v){return {kg:v.kg,serial:v.serial,issuer:v.issuer||bi[v.batch_id],given_to:v.print_to||v.issued_to||null}}),redeemed:PR.v.filter(function(v){return v.redeemed_at&&!v.voided_at}).map(function(v){return {code:v.code,kg:v.kg,serial:v.serial,issuer:v.issuer||bi[v.batch_id],given_to:v.print_to||v.issued_to||null,redeemed_at:v.redeemed_at,shop:v.shop||"Head office",redeemed_name:v.redeemed_name,redeemed_via:v.redeemed_via}}),givers:Object.keys(gm).map(function(k){return gm[k]}),shops:demo.s.filter(function(x){return x.active}).map(function(x){return x.name})}}
   else if(fn==="feast_admin_set_name"){if(!a||!a.p_name||a.p_name.length<2||a.p_name.length>40)return Promise.reject(new Error("Name must be 2 to 40 characters"));feast_t();demo.t.forEach(function(x){if(x.email===a.p_email)x.name=a.p_name});if(a.p_email===demo.me.email)demo.me.name=a.p_name;r={}}
   else if(fn==="feast_admin_stats"){var days=[];for(var i=0;i<14;i++)days.push({day:"2026-12-"+("0"+(i+1)).slice(-2),visits:40+Math.round(60*Math.abs(Math.sin(i))),actions:12+Math.round(20*Math.abs(Math.cos(i)))});
@@ -1936,6 +2066,9 @@ function demo(fn,a){if(DFAIL&&DFAIL.split(",").indexOf(fn)>-1)return new Promise
     else if(fn==="feast_admin_partner_void"){P.v.forEach(function(v){if(v.code===a.p_code)v.voided_at=new Date().toISOString()});r={}}
     else if(fn==="feast_admin_shop_keys"){feast_s();r=demo.s.map(function(s){var k=P.k[s.id]||{};return {id:s.id,name:s.name,active:s.active,has_pin:!!k.pin,given_at:k.given||null,updated_by:k.pin?"Charles":null,updated_at:k.pin?"2026-12-17T09:00:00Z":null,redeemed:P.v.filter(function(v){return v.shop===s.name}).length}})}
     else if(fn==="feast_admin_shop_set_pin"){if(Object.keys(P.k).some(function(id){return id!==a.p_shop&&P.k[id].pin===a.p_pin}))return Promise.reject(new Error("Another shop already uses that PIN. Choose a different one."));(P.k[a.p_shop]||(P.k[a.p_shop]={})).pin=a.p_pin;P.k[a.p_shop].given=null;r={ok:true}}}
+  else if(fn==="feast_admin_stock"){r=demoS()}
+  else if(fn==="feast_admin_stock_save"){var DS=demoS();a.p_rows.forEach(function(x){var sh=DS.shops.filter(function(q){return q.id===x.shop})[0],k=sh.stock[x.pack],was=k?k.qty:0,q=a.p_mode==="in"?was+x.qty:x.qty;sh.stock[x.pack]={qty:q,at:new Date().toISOString()};sh.out=sh.out.filter(function(o){return o.pack!==x.pack});DS.moves.unshift({at:new Date().toISOString(),shop:sh.name,pack:x.pack,kind:a.p_mode,delta:q-was,after:q,ref:null,by:demo.me.name})});r={ok:true,saved:a.p_rows.length}}
+  else if(fn==="feast_admin_oversight"){r={batches:demoP().b.map(function(b,i){return {issuer:b.issuer,created_at:b.created_at,sent_at:i?new Date().toISOString():null}}),bought:{n:18,red:2,packs:18,packs_red:2}}}
   else if(fn==="feast_admin_locked"){r=(demoP().locked||[]).slice()}
   else if(fn==="feast_admin_unlock"){var P2=demoP();P2.locked=(P2.locked||[]).filter(function(l){return l.device!==a.p_device});r={ok:true}}
   else r=true;return DSLOW?new Promise(function(ok){setTimeout(function(){ok(r)},DSLOW)}):Promise.resolve(r)}
