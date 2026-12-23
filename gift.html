@@ -34,7 +34,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .kicker{font-weight:700;font-size:14px;letter-spacing:.02em}
 h1{font-weight:900;font-size:clamp(34px,10vw,46px);line-height:.98;letter-spacing:-.025em;margin-top:4px}
 h1 span{display:block;color:var(--yel);font-weight:900}
-.lead{font-weight:600;font-size:14.5px;line-height:1.45;margin:14px auto 0;max-width:46ch;color:rgba(255,255,255,.95)}
+.lead{font-weight:600;font-size:14.5px;line-height:1.45;margin:14px auto 0;max-width:46ch;text-wrap:balance;color:rgba(255,255,255,.95)}
 
 /* Card */
 .card{position:relative;max-width:560px;margin:-26px auto 0;background:#fff;border-radius:26px 26px 0 0;padding:24px 18px 8px}
@@ -63,7 +63,7 @@ label small{font-weight:600}
 .in[aria-invalid=true]{border-color:var(--red)}
 textarea.in{min-height:76px;resize:vertical;line-height:1.4}
 .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
-.err{color:var(--red-d);font-weight:700;font-size:13.5px;text-align:center;margin-top:18px;min-height:0}
+.err{color:var(--red-d);font-weight:700;font-size:13.5px;text-align:center;text-wrap:balance;margin-top:18px;min-height:0}
 .err:empty{display:none}
 .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border-radius:14px;font-weight:800;font-size:16px;padding:10px 14px;transition:transform .12s,filter .12s}
 .btn:active{transform:scale(.98)}
@@ -172,6 +172,9 @@ body.tm{padding-top:36px}
 .wr textarea.in{min-height:70px;margin-top:8px}
 .wr.solo{background:none;padding:0}.wr.solo .wb{display:none}.wr.solo .in{background:#FAFAFC}
 .pst{margin-top:10px}
+#big{margin-top:12px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#F0F0F5;border-radius:13px;padding:4px;margin-bottom:12px}
+.modes button{min-height:44px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute)}.modes button[aria-pressed=true]{background:#fff;color:var(--blue);font-weight:800;box-shadow:0 0 0 1px var(--line)}
+#big textarea.in{min-height:150px}#big .cnt.ok{color:#0A7A3C}#big .lnk{white-space:normal;text-align:left}
 .pst textarea.in{min-height:110px}
 .pst .row2{grid-template-columns:1fr 1fr;margin-top:8px}
 .who-f{margin-top:18px;gap:16px}
@@ -249,6 +252,13 @@ body.tm{padding-top:36px}
           <div class="row2"><button class="btn b-ghost" type="button" id="pst-x">Cancel</button><button class="btn b-blue" type="button" id="pst-go">Fill the names</button></div>
         </div>
       </div>
+      <div id="big" hidden>
+        <div class="modes" role="group" aria-label="How to add names"><button type="button" data-m="same" aria-pressed="true">Same name on all</button><button type="button" data-m="list" aria-pressed="false">Different names</button></div>
+        <div id="big-same"><label for="big-in">Name on every voucher</label><input class="in" id="big-in" type="text" maxlength="15" autocomplete="off" spellcheck="false" autocapitalize="words" placeholder="e.g. Team"></div>
+        <div id="big-list" hidden><label for="big-tx">Type or paste the names, one per line</label><textarea class="in" id="big-tx" rows="6" autocomplete="off" spellcheck="false" placeholder="Brian&#10;Aisha&#10;Joseph"></textarea>
+          <div class="cnt2"><span class="mh" id="big-h"></span><span class="cnt" id="big-c" role="status"></span></div>
+          <button type="button" class="lnk" id="big-ed" aria-expanded="false" aria-controls="rows">Edit one by one or add own messages</button></div>
+      </div>
       <div class="rows" id="rows" aria-live="polite"></div>
       <div class="fields who-f">
         <div><label for="message" id="l-msg">A short message <small>(optional)</small></label><textarea class="in" id="message" maxlength="120" rows="2" autocomplete="off" placeholder="Enjoy the Feast this festive season!"></textarea><div class="cnt2"><span class="mh">If left empty, the grey line is printed.</span><span class="cnt" id="msg-cnt" aria-live="polite">0 / 120</span></div></div>
@@ -291,7 +301,7 @@ body.tm{padding-top:36px}
     <p class="fine pin">We never ask for your PIN.</p>
   </form>
 
-  <p class="biz" id="biz">Treating your team? Choose a voucher for each person and add their names. Up to 100 of each type.</p>
+  <p class="biz" id="biz">Treating your team? Choose a voucher for each person, then use one name on all or paste a list. Up to 100 of each type.</p>
 </main>
 
 <footer class="foot">
@@ -312,10 +322,30 @@ var WHO={};
 function oneName(v){return (v||"").replace(/\s+/g,"").slice(0,15)}
 function rowsList(){var s=calc(),out=[];[[1,s.a],[2,s.b],[3,s.c]].forEach(function(p){for(var i=0;i<p[1];i++)out.push({kg:p[0],key:p[0]+"-"+i})});return out}
 function rowOf(key){return WHO[key]||(WHO[key]={name:"",msg:"",own:false})}
-function renderRows(){var L=rowsList(),R=$("rows"),n=L.length;R.innerHTML="";
-  $("pst").hidden=n<2;$("who-hint").textContent=n>1?"Add one name for each voucher, e.g. Brian, Aisha, Maama.":"One name on the voucher, e.g. Maama, Bestie, Jjajja.";
+/* larger orders: one name for all, or one box for the whole list, instead of a field per voucher */
+var BIG=6,BM="same",BED=false;
+function isBig(){return rowsList().length>=BIG}
+function bigNames(){return $("big-tx").value.split(/[\n,;]+/).map(lineName).filter(Boolean)}
+function bigApply(){var N=bigNames();rowsList().forEach(function(r,i){rowOf(r.key).name=N[i]||""})}
+function bigFromRows(){var a=rowsList().map(function(r){return oneName(rowOf(r.key).name)});while(a.length&&!a[a.length-1])a.pop();return a}
+function bigCount(){var n=rowsList().length,k=bigNames().length,c=$("big-c");c.textContent=k>n?(k-n)+" more names than vouchers":k+" of "+n+" names";c.classList.toggle("ok",k===n);c.classList.toggle("full",k>n);
+  var s=calc();$("big-h").textContent=(s.a?1:0)+(s.b?1:0)+(s.c?1:0)>1?"First names go on the smallest vouchers.":""}
+function renderBig(){var on=isBig();$("big").hidden=!on;if(!on)return;$("big-same").hidden=BM!=="same";$("big-list").hidden=BM!=="list";
+  [].forEach.call(document.querySelectorAll(".modes button"),function(b){b.setAttribute("aria-pressed",b.dataset.m===BM)});$("big-ed").textContent=BED?"Back to the list":"Edit one by one or add own messages";$("big-ed").setAttribute("aria-expanded",BED);
+  ["big-tx"].forEach(function(i){$(i).hidden=BED});document.querySelector("#big-list label").hidden=BED;document.querySelector("#big-list .cnt2").hidden=BED;bigCount()}
+[].forEach.call(document.querySelectorAll(".modes button"),function(b){b.onclick=function(){if(BM===b.dataset.m)return;BM=b.dataset.m;BED=false;renderRows();$(BM==="same"?"big-in":"big-tx").focus()}});
+$("big-in").addEventListener("input",function(){var v=oneName(this.value);if(v!==this.value)this.value=v});
+$("big-tx").addEventListener("input",function(){bigApply();bigCount()});
+$("big-ed").addEventListener("click",function(){if(BED)$("big-tx").value=bigFromRows().join("\n");else bigApply();BED=!BED;renderRows()});
+var WASBIG=false;
+function renderRows(){var L=rowsList(),R=$("rows"),n=L.length,big=n>=BIG;R.innerHTML="";
+  if(big&&!WASBIG&&!$("big-tx").value){var had=bigFromRows();if(had.some(Boolean)){$("big-tx").value=had.filter(Boolean).join("\n");BM="list"}}
+  if(big&&BM==="list"&&!BED)bigApply();if(!big&&WASBIG&&BM==="same"&&$("big-in").value)L.forEach(function(r){var w=rowOf(r.key);if(!w.name)w.name=oneName($("big-in").value)});WASBIG=big;renderBig();
+  R.hidden=big&&!(BM==="list"&&BED);
+  $("pst").hidden=n<2||big;$("who-hint").textContent=big?"Every voucher carries a name.":n>1?"Add one name for each voucher, e.g. Brian, Aisha, Maama.":"One name on the voucher, e.g. Maama, Bestie, Jjajja.";
   $("l-msg").firstChild.textContent=n>1?"A message for everyone ":"A short message ";
   if(!n){R.appendChild(el("p","empty","Choose your vouchers above first."));return}
+  if(R.hidden)return;
   L.forEach(function(r,i){var w=rowOf(r.key),row=el("div","wr"+(n===1?" solo":"")),top=el("div","wr-t");
     var b=el("span","wb",r.kg+" kg");b.appendChild(el("small","","#"+(i+1)));b.setAttribute("aria-hidden","true");top.appendChild(b);
     var inp=el("input","in");inp.type="text";inp.maxLength=15;inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("autocapitalize","words");
@@ -326,11 +356,11 @@ function renderRows(){var L=rowsList(),R=$("rows"),n=L.length;R.innerHTML="";
     if(n>1){var t=el("button","lnk wm",w.own?"Remove message":"Own message");t.type="button";
       t.onclick=function(){w.own=!w.own;ta.hidden=!w.own;t.textContent=w.own?"Remove message":"Own message";if(w.own)ta.focus()};top.appendChild(t)}
     row.appendChild(top);row.appendChild(ta);R.appendChild(row)})}
-function recipients(){return rowsList().map(function(r){var w=rowOf(r.key);return {kg:r.kg,name:oneName(w.name),message:w.own?w.msg.trim().slice(0,120):""}})}
+function recipients(){var one=isBig()&&BM==="same"?oneName($("big-in").value):"";return rowsList().map(function(r){var w=rowOf(r.key);if(one)return {kg:r.kg,name:one,message:""};return {kg:r.kg,name:oneName(w.name),message:w.own?w.msg.trim().slice(0,120):""}})}
 $("pst-t").addEventListener("click",function(){var o=$("pst-b").hidden;$("pst-b").hidden=!o;this.setAttribute("aria-expanded",o);if(o){$("same-b").hidden=true;$("same-t").setAttribute("aria-expanded","false");$("pst-in").focus()}});
 $("pst-x").addEventListener("click",function(){$("pst-b").hidden=true;$("pst-t").setAttribute("aria-expanded","false")});
+function lineName(t){var w=(t||"").trim().replace(/^\d+[.)]\s*/,"").split(/\s+/).filter(Boolean);if(w.length>1&&TITLES.test(w[0]))w.shift();return oneName(w[0]||"")}
 var TITLES=/^(mr|mrs|ms|miss|dr|hon|eng|prof|rev|pr|madam|sir|mama|maama|mzee|jjajja)\.?$/i;
-function lineName(t){var w=(t||"").trim().split(/\s+/).filter(Boolean);if(w.length>1&&TITLES.test(w[0]))w.shift();return oneName(w[0]||"")}
 $("pst-go").addEventListener("click",function(){var names=$("pst-in").value.split(/[\n,;]+/).map(lineName).filter(Boolean),L=rowsList();
   L.forEach(function(r,i){if(i<names.length)rowOf(r.key).name=names[i]});renderRows();$("pst-b").hidden=true;$("pst-t").setAttribute("aria-expanded","false");
   var extra=names.length-L.length,filled=Math.min(names.length,L.length);
@@ -347,9 +377,11 @@ var SID=(function(){try{var k="feast_sid",v=sessionStorage.getItem(k);if(!v){v=M
 function fmt(n){return n.toLocaleString("en-US")}
 function qty(k){var n=parseInt($("q"+k).value,10);if(isNaN(n)||n<0)n=0;if(n>MAXQ)n=MAXQ;return n}
 function calc(){var a=qty(1),b=qty(2),c=qty(3),kg=a+2*b+3*c;return {a:a,b:b,c:c,n:a+b+c,kg:kg,t:kg*PRICE}}
+/* redraw the names only when the quantities really change, so a box someone just clicked keeps its cursor */
+var QSIG="";
 function update(){var s=calc();
   $("t-l").textContent=s.n?s.n+(s.n===1?" voucher":" vouchers")+" · "+s.kg+" kg":"No vouchers chosen yet";
-  $("t-r").textContent="UGX "+fmt(s.t);if(typeof renderRows==="function")renderRows()}
+  $("t-r").textContent="UGX "+fmt(s.t);var sg=s.a+"/"+s.b+"/"+s.c;if(sg!==QSIG){QSIG=sg;renderRows()}}
 function setQ(k,v){v=Math.max(0,Math.min(MAXQ,v||0));$("q"+k).value=v;update()}
 [].forEach.call(document.querySelectorAll(".step button"),function(b){
   b.addEventListener("click",function(){var k=b.getAttribute("data-k");setQ(k,qty(k)+parseInt(b.getAttribute("data-d"),10))})});
@@ -371,6 +403,7 @@ if(!FILE){fetch("/api/order?config=1",{cache:"no-store"}).then(function(r){retur
   $("go1").hidden=!TEST;$("soon").hidden=true}
 else applyConfig();
 renderRows();
+document.addEventListener("input",function(e){if(e.target.hasAttribute("aria-invalid")){e.target.removeAttribute("aria-invalid");$("err1").textContent="";$("err2").textContent=""}});
 
 /* Steps */
 function setStep(n){
@@ -381,7 +414,9 @@ function setStep(n){
 function validate1(){
   $("err1").textContent="";var s=calc();
   if(s.n<1)return bad("err1",$("q1"),"Choose at least one voucher.");
-  var L=rowsList(),miss=-1;L.forEach(function(r,i){if(miss<0&&!oneName(rowOf(r.key).name))miss=i});
+  if(isBig()&&BM==="same"){if(!oneName($("big-in").value))return bad("err1",$("big-in"),"Add the name to print on every voucher, e.g. Team.")}
+  else if(isBig()&&!BED){var bn=bigNames().length;if(bn<s.n)return bad("err1",$("big-tx"),(bn?bn+" of "+s.n+" names added. Add "+(s.n-bn)+" more, or use the same name on all.":"Add "+s.n+" names, or use the same name on all."));if(bn>s.n)return bad("err1",$("big-tx"),"You have "+bn+" names for "+s.n+" vouchers. Add vouchers or remove "+(bn-s.n)+(bn-s.n===1?" name.":" names."));bigApply()}
+  var L=rowsList(),miss=-1;if(!(isBig()&&BM==="same"))L.forEach(function(r,i){if(miss<0&&!oneName(rowOf(r.key).name))miss=i});
   if(miss>-1){var ins=document.querySelectorAll("#rows input");return bad("err1",ins[miss],L.length>1?"Add a name for voucher #"+(miss+1)+". Every voucher needs a name.":"Add the name of the person this Feast is for.")}
   if($("buyer").value.trim().length<2)return bad("err1",$("buyer"),"Please enter your name.");
   var digits=$("phone").value.replace(/[\s-]/g,"").replace(/^\+/,"");
