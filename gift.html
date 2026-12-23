@@ -174,7 +174,7 @@ body.tm{padding-top:36px}
 .pst{margin-top:10px}
 #big{margin-top:12px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#F0F0F5;border-radius:13px;padding:4px;margin-bottom:12px}
 .modes button{min-height:44px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute)}.modes button[aria-pressed=true]{background:#fff;color:var(--blue);font-weight:800;box-shadow:0 0 0 1px var(--line)}
-#big textarea.in{min-height:150px}#big .cnt.ok{color:#0A7A3C}#big .lnk{white-space:normal;text-align:left}
+#big-pk{margin-top:10px}#big-pk .modes{margin-bottom:4px}#big textarea.in{min-height:150px}#big .cnt.ok{color:#0A7A3C}#big .lnk{white-space:normal;text-align:left}
 .pst textarea.in{min-height:110px}
 .pst .row2{grid-template-columns:1fr 1fr;margin-top:8px}
 .who-f{margin-top:18px;gap:16px}
@@ -257,6 +257,7 @@ body.tm{padding-top:36px}
         <div id="big-same"><label for="big-in">Name on every voucher</label><input class="in" id="big-in" type="text" maxlength="15" autocomplete="off" spellcheck="false" autocapitalize="words" placeholder="e.g. Team"></div>
         <div id="big-list" hidden><label for="big-tx">Type or paste the names, separated by commas</label><textarea class="in" id="big-tx" rows="6" autocomplete="off" spellcheck="false" placeholder="Brian, Aisha, Joseph"></textarea>
           <div class="cnt2"><span class="mh" id="big-h"></span><span class="cnt" id="big-c" role="status"></span></div>
+          <div id="big-pk" hidden><label>Which name should be printed?</label><div class="modes" role="group" aria-label="Which name should be printed"><button type="button" data-p="first" aria-pressed="true"></button><button type="button" data-p="last" aria-pressed="false"></button></div></div>
           <button type="button" class="lnk" id="big-ed" aria-expanded="false" aria-controls="rows">Edit one by one or add own messages</button></div>
       </div>
       <div class="rows" id="rows" aria-live="polite"></div>
@@ -330,12 +331,15 @@ function bigApply(){var N=bigNames();rowsList().forEach(function(r,i){rowOf(r.ke
 function bigFromRows(){var a=rowsList().map(function(r){return oneName(rowOf(r.key).name)});while(a.length&&!a[a.length-1])a.pop();return a}
 function bigCount(){var n=rowsList().length,k=bigNames().length,c=$("big-c");c.textContent=k>n?(k-n)+" more names than vouchers":k+" of "+n+" names";c.classList.toggle("ok",k===n);c.classList.toggle("full",k>n);
   var s=calc();$("big-h").textContent=(s.a?1:0)+(s.b?1:0)+(s.c?1:0)>1?"First names go on the smallest vouchers.":""}
+function bigPick(){var f=$("big-tx").value.split(/[\n,;]+/).map(lineWords).filter(function(w){return w.length>1})[0];$("big-pk").hidden=BED||!f;if(!f)return;
+  [].forEach.call(document.querySelectorAll("#big-pk button"),function(b){b.textContent=oneName(b.dataset.p==="last"?f[f.length-1]:f[0]);b.setAttribute("aria-pressed",b.dataset.p===PICK)})}
 function renderBig(){var on=isBig();$("big").hidden=!on;if(!on)return;$("big-same").hidden=BM!=="same";$("big-list").hidden=BM!=="list";
-  [].forEach.call(document.querySelectorAll(".modes button"),function(b){b.setAttribute("aria-pressed",b.dataset.m===BM)});$("big-ed").textContent=BED?"Back to the list":"Edit one by one or add own messages";$("big-ed").setAttribute("aria-expanded",BED);
-  ["big-tx"].forEach(function(i){$(i).hidden=BED});document.querySelector("#big-list label").hidden=BED;document.querySelector("#big-list .cnt2").hidden=BED;bigCount()}
-[].forEach.call(document.querySelectorAll(".modes button"),function(b){b.onclick=function(){if(BM===b.dataset.m)return;BM=b.dataset.m;BED=false;renderRows();$(BM==="same"?"big-in":"big-tx").focus()}});
+  [].forEach.call(document.querySelectorAll(".modes [data-m]"),function(b){b.setAttribute("aria-pressed",b.dataset.m===BM)});$("big-ed").textContent=BED?"Back to the list":"Edit one by one or add own messages";$("big-ed").setAttribute("aria-expanded",BED);
+  ["big-tx"].forEach(function(i){$(i).hidden=BED});document.querySelector("#big-list label").hidden=BED;document.querySelector("#big-list .cnt2").hidden=BED;bigCount();bigPick()}
+[].forEach.call(document.querySelectorAll(".modes [data-m]"),function(b){b.onclick=function(){if(BM===b.dataset.m)return;BM=b.dataset.m;BED=false;renderRows();$(BM==="same"?"big-in":"big-tx").focus()}});
 $("big-in").addEventListener("input",function(){var v=oneName(this.value);if(v!==this.value)this.value=v});
-$("big-tx").addEventListener("input",function(){bigApply();bigCount()});
+$("big-tx").addEventListener("input",function(){bigApply();bigCount();bigPick()});
+[].forEach.call(document.querySelectorAll("#big-pk button"),function(b){b.onclick=function(){PICK=b.dataset.p;bigApply();bigPick()}});
 $("big-ed").addEventListener("click",function(){if(BED)$("big-tx").value=bigFromRows().join(", ");else bigApply();BED=!BED;renderRows()});
 var WASBIG=false;
 function renderRows(){var L=rowsList(),R=$("rows"),n=L.length,big=n>=BIG;R.innerHTML="";
@@ -359,7 +363,10 @@ function renderRows(){var L=rowsList(),R=$("rows"),n=L.length,big=n>=BIG;R.inner
 function recipients(){var one=isBig()&&BM==="same"?oneName($("big-in").value):"";return rowsList().map(function(r){var w=rowOf(r.key);if(one)return {kg:r.kg,name:one,message:""};return {kg:r.kg,name:oneName(w.name),message:w.own?w.msg.trim().slice(0,120):""}})}
 $("pst-t").addEventListener("click",function(){var o=$("pst-b").hidden;$("pst-b").hidden=!o;this.setAttribute("aria-expanded",o);if(o){$("same-b").hidden=true;$("same-t").setAttribute("aria-expanded","false");$("pst-in").focus()}});
 $("pst-x").addEventListener("click",function(){$("pst-b").hidden=true;$("pst-t").setAttribute("aria-expanded","false")});
-function lineName(t){var w=(t||"").trim().replace(/^\d+[.)]\s*/,"").split(/\s+/).filter(Boolean);if(w.length>1&&TITLES.test(w[0]))w.shift();return oneName(w[0]||"")}
+/* lists copied from Excel can carry row numbers and a heading; PICK says which part of a full name is printed */
+var PICK="first";
+function lineWords(t){var w=(t||"").trim().replace(/^\d+\s*[.):-]?\s*/,"").split(/\s+/).filter(Boolean);if(w.length===1&&/^names?$/i.test(w[0]))return [];if(w.length>1&&TITLES.test(w[0]))w.shift();return w}
+function lineName(t){var w=lineWords(t);return oneName((PICK==="last"?w[w.length-1]:w[0])||"")}
 var TITLES=/^(mr|mrs|ms|miss|dr|hon|eng|prof|rev|pr|madam|sir|mama|maama|mzee|jjajja)\.?$/i;
 $("pst-go").addEventListener("click",function(){var names=$("pst-in").value.split(/[\n,;]+/).map(lineName).filter(Boolean),L=rowsList();
   L.forEach(function(r,i){if(i<names.length)rowOf(r.key).name=names[i]});renderRows();$("pst-b").hidden=true;$("pst-t").setAttribute("aria-expanded","false");
