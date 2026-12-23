@@ -1160,7 +1160,7 @@ $("f-auth").addEventListener("submit",function(e){e.preventDefault();
   $("a-go").disabled=true;
   auth(MODE==="up"?"signup":"login",{email:em,password:pw}).then(function(d){$("a-go").disabled=false;$("pass").value="";$("pass2").value="";
     if(d.access_token){setSession(d);enter()}
-    else{$("a-sent-t").textContent="We sent a confirmation link to "+em+". Open it, then come back here and sign in.";authView("a-sent")}
+    else{$("a-sent-t").textContent="We sent a confirmation link to "+em+". Open it to confirm your email and go to the dashboard.";authView("a-sent")}
   }).catch(function(err){$("a-go").disabled=false;msg("a-msg",/confirm/i.test(err.message)?"Confirm your email first: open the link we sent you.":err.message,"err")});
 });
 $("a-forgot").onclick=function(){var em=$("email").value.trim();if(!em)return msg("a-msg","Type your email above first.","err");
@@ -2157,8 +2157,10 @@ function demo(fn,a){if(DFAIL&&DFAIL.split(",").indexOf(fn)>-1)return new Promise
   var h=new URLSearchParams(location.hash.replace(/^#/,""));
   if(h.get("access_token")){setSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token"),expires_in:+h.get("expires_in")||3600});history.replaceState(null,"",location.pathname);
     var ty=h.get("type");if(ty==="recovery"){authView("a-new");return}
-    if(ty==="magiclink"||ty==="signup"||ty==="invite"){$("n-title").textContent="Set your password";$("n-sub").hidden=false;authView("a-new");return}}
-  else if(h.get("error_description")){history.replaceState(null,"",location.pathname);authView("a-main");msg("a-msg",h.get("error_description").replace(/\+/g," "),"err");return}
+    /* a new account already has the password typed on Create account, so confirming the email opens the dashboard */
+    if(ty==="signup"){toast("Email confirmed");enter();return}
+    if(ty==="magiclink"||ty==="invite"){$("n-title").textContent="Set your password";$("n-sub").hidden=false;authView("a-new");return}}
+  else if(h.get("error_description")){history.replaceState(null,"",location.pathname);authView("a-main");msg("a-msg",h.get("error_code")==="otp_expired"?"That link has expired or was already used. If you confirmed your email, sign in with your password.":h.get("error_description").replace(/\+/g," "),"err");return}
   if(DEMO){S={email:"you@biyinzika.co.ug",expires_at:Date.now()+1e9};enter();return}
   if(S)enter();else{authView("a-main");try{var nt=sessionStorage.getItem(NOTE);if(nt){sessionStorage.removeItem(NOTE);msg("a-msg",nt,"err")}}catch(e){}}
 })();
