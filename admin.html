@@ -758,6 +758,9 @@ section:not(#v-recon) .chkp #c-tiles .kpi{display:grid;grid-template-columns:52p
 @media (max-width:560px){.rx-openv #rx-c-giver .rx-h .sub{display:none}}
 .ms-t{width:100%;height:100%;min-height:360px;resize:none;font:inherit;font-size:15px;line-height:1.5;padding:16px;border-radius:12px;display:block}
 @media (max-width:700px){.head-r.s-acts{flex-wrap:nowrap;gap:7px}.s-acts .btn:not(.icon){padding-left:8px;padding-right:8px;font-size:13.5px;white-space:nowrap}}
+/* gift page steps */
+.gf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--bg);border-radius:14px;padding:20px 24px;margin-bottom:24px}.gf[hidden]{display:none}.gf>div{padding:0 20px;border-left:1px solid var(--ln2);min-width:0}.gf>div:first-child{padding-left:0;border-left:0}.gf span{display:block;color:var(--mute);font-size:13px}.gf b{display:block;font-size:28px;font-weight:550;letter-spacing:-.035em;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}.gf b small{font-size:13px;font-weight:400;letter-spacing:0;color:var(--mute);margin-left:7px}.gf p{grid-column:1/-1;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--ln2);font-size:13px}
+@media (max-width:700px){.gf{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0;padding:16px}.gf>div:nth-child(3){padding-left:0;border-left:0}.gf>div{padding:0 14px}.gf b{font-size:24px}.gf p{margin-top:0}}
 /* side sheet */
 dialog.sheet{margin:0 0 0 auto;height:100vh;height:100dvh;max-height:none;max-width:none;width:min(440px,100vw);border-radius:16px 0 0 16px;overflow:hidden}
 dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet .2s cubic-bezier(.2,.8,.3,1)}@keyframes sheet{from{transform:translateX(48px);opacity:0}}
@@ -918,6 +921,7 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet .2s cubic-
     <section id="v-orders" hidden>
       <div class="head"><div><h1>Gift voucher orders</h1><p class="sub" id="o-sum"></p></div>
         <div class="head-r"><button class="btn ghost icon" id="o-refresh" type="button" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button><button class="btn ghost sm" id="o-csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download CSV</button></div></div>
+      <div class="gf" id="o-gf" hidden></div>
       <div class="card tcard list">
         <div class="tools"><input class="in" id="oq" type="search" placeholder="Search orders" aria-label="Search orders">
           <div class="chips" id="o-filters"><button class="chip" data-f="pending" aria-pressed="true">Waiting</button><button class="chip" data-f="confirmed" aria-pressed="false">Confirmed</button><button class="chip" data-f="rejected" aria-pressed="false">Rejected</button><button class="chip" data-f="all" aria-pressed="false">All</button></div></div>
@@ -1470,7 +1474,12 @@ function ocount(){var real=OR.filter(function(o){return !o.is_test}),w=real.filt
   var pend=OR.filter(function(o){return o.status==="pending"}).length,b=$("o-badge");b.textContent=pend;b.hidden=!pend}
 function oshown(){var q=$("oq").value.trim().toLowerCase(),qd=q.replace(/[^\d+]/g,"");
   return OR.filter(function(o){return (OF==="all"||o.status===OF)&&(!q||(o.buyer||"").toLowerCase().indexOf(q)>-1||(o.txn_id||"").toLowerCase().indexOf(q)>-1||(o.phone||"").toLowerCase().indexOf(q)>-1||(qd&&vtel(o.phone).indexOf(qd)>-1))})}
-function loadOrders(q){return rpc("feast_admin_orders").then(function(r){r=r||[];var sm=same("orders",r);OR=r;if(!(q&&sm))paint("orders",renderOrders,q);ready("orders")}).catch(function(e){fail("orders",e,q)})}
+function loadOrders(q){return rpc("feast_admin_orders").then(function(r){r=r||[];var sm=same("orders",r);OR=r;if(!(q&&sm))paint("orders",renderOrders,q);ready("orders");loadFunnel()}).catch(function(e){fail("orders",e,q)})}
+/* how many people open the gift page, and how far they get */
+function loadFunnel(){rpc("feast_admin_gift_funnel",{p_days:30}).then(function(r){var G=$("o-gf");G.hidden=!r||!r.visit;if(G.hidden)return;G.innerHTML="";
+    [["Opened the gift page",r.visit],["Started an order",r.start],["Reached payment",r.pay],["Paid",r.paid]].forEach(function(x,i){var d=el("div"),p=r.visit?Math.round(x[1]/r.visit*100):0;d.appendChild(el("span","",x[0]));var b=el("b","",num(x[1]));if(i)b.appendChild(el("small","",(p?p:x[1]?"under 1":0)+"%"));d.appendChild(b);G.appendChild(d)});
+    var top=(r.sources||[]).slice(0,4).map(function(s){return srcName(s.source)+" "+num(s.visit)});G.appendChild(el("p","sub","Since "+dlabel(kday(r.since))+". "+(top.length?"Came from: "+top.join(", ")+".":"")))}).catch(function(){})}
+function srcName(s){return {direct:"no link",fb:"Facebook",fb_ad:"Facebook ad",ig:"Instagram",wa:"WhatsApp",tiktok:"TikTok",tiktok_bio:"TikTok bio",tt:"TikTok"}[s]||String(s).replace(/_/g," ")}
 function waLink(o){var d=(o.phone||"").replace(/\D/g,"");if(/^0\d{9}$/.test(d))d="256"+d.slice(1);var first=(o.buyer||"").trim().split(/\s+/)[0]||"there";
   return "https://wa.me/"+d+"?text="+encodeURIComponent("Hi "+first+", your Pearl Chicken vouchers are ready. Download them here: https://feast.pearlchicken.com/order?o="+o.token)}
 function copyBtn(text,label){var b=el("button","cpb");b.type="button";b.setAttribute("aria-label",label);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
@@ -2228,6 +2237,7 @@ function demo(fn,a){if(DFAIL&&DFAIL.split(",").indexOf(fn)>-1)return new Promise
   else if(fn==="feast_admin_stock"){r=demoS()}
   else if(fn==="feast_admin_stock_save"){var DS=demoS();a.p_rows.forEach(function(x){var sh=DS.shops.filter(function(q){return q.id===x.shop})[0],k=sh.stock[x.pack],was=k?k.qty:0,q=a.p_mode==="in"?was+x.qty:x.qty;sh.stock[x.pack]={qty:q,at:new Date().toISOString()};sh.out=sh.out.filter(function(o){return o.pack!==x.pack});DS.moves.unshift({at:new Date().toISOString(),shop:sh.name,pack:x.pack,kind:a.p_mode,delta:q-was,after:q,ref:null,by:demo.me.name})});r={ok:true,saved:a.p_rows.length}}
   else if(fn==="feast_admin_oversight"){r={batches:demoP().b.map(function(b,i){return {issuer:b.issuer,created_at:b.created_at,sent_at:i?new Date().toISOString():null}}),bought:{n:18,red:2,packs:18,packs_red:2}}}
+  else if(fn==="feast_admin_gift_funnel"){r={since:new Date(Date.now()-3*864e5).toISOString(),visit:412,start:96,pay:21,paid:3,sources:[{source:"fb",visit:203},{source:"wa",visit:121},{source:"direct",visit:64},{source:"tiktok_bio",visit:24}]}}
   else if(fn==="feast_admin_locked"){r=(demoP().locked||[]).slice()}
   else if(fn==="feast_admin_unlock"){var P2=demoP();P2.locked=(P2.locked||[]).filter(function(l){return l.device!==a.p_device});r={ok:true}}
   else r=true;return DSLOW?new Promise(function(ok){setTimeout(function(){ok(r)},DSLOW)}):Promise.resolve(r)}

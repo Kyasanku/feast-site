@@ -395,6 +395,9 @@ function setQ(k,v){v=Math.max(0,Math.min(MAXQ,v||0));$("q"+k).value=v;update()}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function bad(id,node,msg){var e=$(id);e.textContent=msg;[].forEach.call(document.querySelectorAll("[aria-invalid]"),function(x){x.removeAttribute("aria-invalid")});if(node){node.setAttribute("aria-invalid","true");try{node.focus()}catch(x){}}return false}
 
+/* how far people get on this page: opened it, started filling it in, reached the payment step. Each is sent once per visit. */
+var STEPS={};function step1(n){if(STEPS[n])return;STEPS[n]=1;if(TEST||!/^https?:$/.test(location.protocol)||/localhost|127\.0\.0\.1/.test(location.hostname)&&!window.__track)return;try{fetch("/api/track",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({gift:n,source:SRC,session:SID})}).catch(function(){})}catch(e){}}
+step1("visit");$("f1").addEventListener("input",function(){step1("start")});$("f1").addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button"))step1("start")});
 /* Test banner and config */
 if(TEST){$("tb").hidden=false;document.body.className="tm"}
 function applyConfig(){
@@ -438,7 +441,7 @@ function renderPay(){
   var L=$("stp");L.innerHTML="";
   var dial=NET==="airtel"?"*185*9#":"*165*3#";
   [["Dial ",dial],["Enter merchant code ",code],["Enter amount ",String(s.t)],["Confirm with your PIN",""]].forEach(function(p){var li=el("li","",p[0]);if(p[1])li.appendChild(el("b","",p[1]));L.appendChild(li)})}
-$("f1").addEventListener("submit",function(e){e.preventDefault();if(!validate1())return;if(!$("payer").value.trim())$("payer").value=$("phone").value.trim();var s=calc();if(window.px)px("InitiateCheckout",{value:s.t,currency:"UGX",num_items:s.n,content_name:"gift_voucher"});renderPay();setStep(2);$("h-pay").focus()});
+$("f1").addEventListener("submit",function(e){e.preventDefault();if(!validate1())return;if(!$("payer").value.trim())$("payer").value=$("phone").value.trim();var s=calc();if(window.px)px("InitiateCheckout",{value:s.t,currency:"UGX",num_items:s.n,content_name:"gift_voucher"});step1("pay");renderPay();setStep(2);$("h-pay").focus()});
 $("back").addEventListener("click",function(){$("err2").textContent="";setStep(1)});
 $("cp").addEventListener("click",function(){var c=$("pay-code").textContent,b=$("cp");
   function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1800)}
