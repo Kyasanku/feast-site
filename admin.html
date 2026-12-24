@@ -756,6 +756,8 @@ section:not(#v-recon) .chkp #c-tiles .kpi{display:grid;grid-template-columns:52p
 .rx-openv #rx-list-card .pager{padding-top:12px}
 @media (max-width:1180px){#rx-body.rx-openv #rx-c-giver .tscroll{max-height:340px}#rx-body.rx-openv #rx-list-card .tscroll{max-height:min(560px,70vh)}}
 @media (max-width:560px){.rx-openv #rx-c-giver .rx-h .sub{display:none}}
+.ms-t{width:100%;height:100%;min-height:360px;resize:none;font:inherit;font-size:15px;line-height:1.5;padding:16px;border-radius:12px;display:block}
+@media (max-width:700px){.head-r.s-acts{flex-wrap:nowrap;gap:7px}.s-acts .btn:not(.icon){padding-left:8px;padding-right:8px;font-size:13.5px;white-space:nowrap}}
 /* side sheet */
 dialog.sheet{margin:0 0 0 auto;height:100vh;height:100dvh;max-height:none;max-width:none;width:min(440px,100vw);border-radius:16px 0 0 16px;overflow:hidden}
 dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet .2s cubic-bezier(.2,.8,.3,1)}@keyframes sheet{from{transform:translateX(48px);opacity:0}}
@@ -1027,7 +1029,7 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet .2s cubic-
     <!-- Stocks -->
     <section id="v-stock" hidden>
       <div class="head"><div><h1>Stocks</h1><p class="sub">Packs at shops against vouchers still to be redeemed.</p></div>
-        <div class="head-r s-acts"><button class="btn ghost icon" id="s-refresh" type="button" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button><button class="btn ghost" id="s-hist" type="button">History</button><button class="btn" id="s-in" type="button" hidden>Record delivery</button></div></div>
+        <div class="head-r s-acts"><button class="btn ghost icon" id="s-refresh" type="button" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button><button class="btn ghost" id="s-hist" type="button">History</button><button class="btn ghost" id="s-msg" type="button" hidden>Message Joel</button><button class="btn" id="s-in" type="button" hidden>Record delivery</button></div></div>
       <div class="pn"><div class="pn-m" id="s-top"></div><div class="pn-c" id="s-prog" hidden></div></div>
       <div class="adv" id="s-adv" hidden></div>
       <div class="sf"><div class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg><input class="in" id="s-q" type="search" placeholder="Find a shop" aria-label="Find a shop"><kbd>/</kbd></div><div class="chips" id="s-f" role="group" aria-label="Show"></div></div>
@@ -1820,7 +1822,7 @@ $("s-refresh").onclick=function(){need("stock")};
 function meter(P,p,o){var d=el("div","mt"),l=el("div","mt-l"),n=el("div","mt-n"),b=el("div","mt-b"),i=el("i"),pc=o.need?Math.min(100,o.at/o.need*100):100;l.appendChild(el("b","",p+" kg packs"));
   if(!o.counted)l.appendChild(el("span","","No figures yet"));else if(o.short)l.appendChild(el("span",o.all?"bad":"",o.all?"Short by "+num(o.short):num(o.short)+" still to cover"));else l.appendChild(el("span","good","Enough"));
   n.appendChild(el("b","",num(o.counted?o.at:o.need)));n.appendChild(el("span","",o.counted?"of "+num(o.need)+" needed":"needed"));i.style.width=(o.counted?pc:0)+"%";b.appendChild(i);d.appendChild(l);d.appendChild(n);d.appendChild(b);P.appendChild(d)}
-function renderStock(){$("s-in").hidden=!STK.can_edit;var T=$("s-top");T.innerHTML="";PACKS.forEach(function(p){meter(T,p,stkSum(STK,p))});
+function renderStock(){$("s-in").hidden=!STK.can_edit;$("s-msg").hidden=!/^(admin|overview|oversight)$/.test(ROLE);var T=$("s-top");T.innerHTML="";PACKS.forEach(function(p){meter(T,p,stkSum(STK,p))});
   var P=$("s-prog"),un=STK.shops.filter(noFig),n=STK.shops.length-un.length;P.innerHTML="";P.hidden=!un.length;
   if(un.length){P.appendChild(el("span","t",n+" of "+STK.shops.length+" shops have figures"));var tk=el("span","tk");STK.shops.forEach(function(s,i){tk.appendChild(el("i",i<n?"on":""))});P.appendChild(tk);if(STK.can_edit){var b=el("button","btn",n?"Continue counting":"Start counting");b.type="button";b.onclick=function(){openStock(un[0],"count")};P.appendChild(b)}}
   renderAdvice();sFilters();sRows()}
@@ -1906,6 +1908,34 @@ $("s-hist").onclick=function(){if(!STK)return;var S=sheet("Stock history","Deliv
     if(STK.moves.length>n){var b=el("button","btn ghost","Show more");b.type="button";b.style.marginTop="16px";b.onclick=function(){n+=60;draw()};S.B.appendChild(b)}}
   draw();var c=el("button","btn ghost","Download stock list");c.type="button";c.onclick=function(){dlCsv([["Shop","5 kg packs","2 kg packs","1 kg packs","Reported finished"]].concat(STK.shops.map(function(s){return [csvT(s.name)].concat(PACKS.map(function(p){return s.stock[p]?s.stock[p].qty:"No figure"}),[s.out.map(function(o){return o.pack+" kg"}).join(", ")])})),"voucher-stocks")};S.F.appendChild(c);S.F.hidden=false};
 function uuid(){if(crypto.randomUUID)return crypto.randomUUID();var a=crypto.getRandomValues(new Uint8Array(16));a[6]=a[6]&15|64;a[8]=a[8]&63|128;var h=[].map.call(a,function(x){return ("0"+x.toString(16)).slice(-2)}).join("");return h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5")}
+
+/* ---------- Message for Joel: the page's own reading of the stock, written for the WhatsApp group. It is rebuilt from the live figures every time it is opened. ---------- */
+function andList(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1]}
+function stkMessage(st,now){now=now||new Date();var P=[],S={},A=stkAdvice(st,3),day=function(d){return new Date(d).toLocaleDateString("en-CA",{timeZone:"Africa/Kampala"})},hr=+now.toLocaleTimeString("en-GB",{timeZone:"Africa/Kampala",hour:"2-digit",hour12:false}).slice(0,2),
+  tm=now.toLocaleTimeString("en-GB",{timeZone:"Africa/Kampala",hour:"2-digit",minute:"2-digit"}),pk=function(n,p){return num(n)+" × "+p+" kg"};PACKS.forEach(function(p){S[p]=stkSum(st,p)});
+  P.push("*Voucher stock update*\n"+now.toLocaleDateString("en-GB",{timeZone:"Africa/Kampala",weekday:"long",day:"numeric",month:"long"})+", "+tm);
+  /* what happened: today once there is something to say, otherwise yesterday */
+  var by=function(k){var L=(st.demand||[]).filter(function(d){return !d.away&&day(d.at)===k}),s={};L.forEach(function(d){s[d.s]=1});return {n:L.length,s:Object.keys(s).length}},t=by(day(now)),y=by(day(+now-864e5)),
+    did=y.n?plural(y.n,"voucher")+(y.n===1?" was":" were")+" redeemed yesterday"+(y.s>1?" across "+y.s+" shops":"")+(t.n?", and "+num(t.n)+" so far today":"")+".":t.n?plural(t.n,"voucher")+(t.n===1?" has":" have")+" been redeemed today.":"";
+  P.push((hr<12?"Good morning":hr<17?"Good afternoon":"Good evening")+" Joel."+(did?" "+did:""));
+  /* 1. where stock should go */
+  var send=[],listed={};A.rows.forEach(function(r){var it=r.items.filter(function(x){return x.q!=null});if(!it.length)return;listed[r.s.id]=1;send.push("*"+r.s.name+"*: "+it.map(function(x){return (x.q===0?"no "+x.p+" kg packs left":"only "+pk(x.q,x.p)+" left")+". Send "+pk(x.send,x.p)+(x.from?" ("+x.from+" can spare "+num(x.fromN)+")":"")}).join("; ")+"."  )});
+  var low=st.shops.filter(function(s){return !listed[s.id]&&shopHas(s,"low")}).map(function(s){return s.name+" ("+PACKS.filter(function(p){return packTone(s,p)==="low"}).map(function(p){return pk(s.stock[p].qty,p)}).join(", ")+")"});
+  if(send.length)P.push("*Send stock first to*\n"+send.slice(0,6).map(function(x,i){return (send.length>1?(i+1)+". ":"")+x}).join("\n")+(send.length>6?"\nand "+(send.length-6)+" more on the dashboard":""));
+  else if(A.n)P.push("At the current pace, every shop with figures has enough for the next 3 days.");
+  if(low.length)P.push("*Running low*\n"+low.join("\n"));
+  /* 2. the bigger picture */
+  var big=[5,2].concat(S[1].need?[1]:[]).map(function(p){var o=S[p];return "• "+p+" kg: "+(!o.counted?num(o.need)+" needed, no shop has recorded any":num(o.at)+" at shops, "+num(o.need)+" needed"+(o.short?", *"+num(o.short)+" more to bring*":", enough"))});
+  P.push("*Packs against vouchers still out*\n"+big.join("\n"));
+  if(S[1].need&&!S[1].counted)P.push("The 1 kg packs are for vouchers customers have already paid for. Please confirm which shops have them.");
+  /* 3. what we cannot see */
+  var none=st.shops.filter(noFig).map(function(s){return s.name}),n5=S[5].need?st.shops.filter(function(s){return !noFig(s)&&!s.stock[5]}).map(function(s){return s.name}):[],n2=S[2].need?st.shops.filter(function(s){return !noFig(s)&&!s.stock[2]}).map(function(s){return s.name}):[],ask=[];
+  if(none.length)ask.push("• No figures at all: "+andList(none));if(n5.length)ask.push("• No 5 kg figure: "+andList(n5));if(n2.length)ask.push("• No 2 kg figure: "+andList(n2));if(ask.length)P.push("*Please count and record*\n"+ask.join("\n"));
+  var last=(st.moves||[]).filter(function(m){return m.kind!=="redeem"&&m.kind!=="undo"})[0];if(last&&now-new Date(last.at)>864e5)P.push("Nothing has been recorded since "+vwhen(last.at)+", so these figures may be out of date.");
+  P.push("Record deliveries and counts here so the next update is correct:\nhttps://feast.pearlchicken.com/admin#/pearl/stocks");return P.join("\n\n")}
+function openMessage(){if(!STK)return;var S=sheet("Message for Joel","Written from the live figures. Edit it if you need to. Words between stars show in bold on WhatsApp."),t=el("textarea","in ms-t"),c=el("button","btn ghost","Copy"),w=el("a","btn","Share on WhatsApp"),first=stkMessage(STK);t.value=first;t.setAttribute("aria-label","Message");t.spellcheck=false;S.B.appendChild(t);
+  function link(){w.href="https://wa.me/?text="+encodeURIComponent(t.value.trim())}link();t.oninput=link;SH.dirty=function(){return t.value!==first};c.type="button";c.onclick=function(){copy(t.value.trim(),"Message copied")};w.target="_blank";w.rel="noopener";S.F.appendChild(c);S.F.appendChild(w);S.F.hidden=false}
+$("s-msg").onclick=function(){var b=this;b.disabled=true;loadStock().then(function(){b.disabled=false;openMessage()})};
 
 /* ---------- Voucher overview: every partner voucher in one picture, then who gave them out ---------- */
 var GLR=null;
