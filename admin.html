@@ -709,9 +709,15 @@ section:not(#v-recon) .chkp #c-tiles .kpi{display:grid;grid-template-columns:52p
   .attn .at-r,.attn #f-wait{padding:12px;gap:12px}.attn .btn.ghost{min-width:0}
   .lt{min-width:0}.lt .nw{white-space:nowrap}.lt .btn.ghost.sm{padding-left:6px;padding-right:6px}.lt th,.lt td{padding-left:6px;padding-right:6px}.at-t .sub{text-wrap:balance}.tm-f{flex-wrap:wrap}.tm-f>*{flex:1 1 100%!important}
 }
+#c-tabs{margin:36px 0 22px}#c-tabs:not([hidden])~.c-all{margin-top:0!important}#c-tabs:not([hidden])~.c-all h2{display:none}
+#m-kpis .kpi b{font-size:30px;white-space:nowrap}#m-kpis .kpi b small{display:inline;font-size:14px;letter-spacing:0;margin-right:5px}
+.m-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:24px 0 8px}.m-h .btn{flex:none}#c-shop .m-h{margin-top:0}#m-out:not(:empty){margin:0 0 20px}
+#c-pay .vt td,#c-shop .vt td{vertical-align:middle}#c-pay .vt th:first-child,#c-pay .vt td:first-child,#c-shop .vt th:first-child,#c-shop .vt td:first-child{padding-left:0}#c-pay .vt th:last-child,#c-pay .vt td:last-child{padding-right:0}
+#c-pay .net{margin-right:7px}
+@media (max-width:760px){#m-kpis .kpi b{font-size:23px}.m-h{align-items:flex-start}}
 /* Stocks and voucher overview: one panel that answers the question, then compact cards that open a side sheet */
 .pn{background:var(--bg);border-radius:16px;padding:28px 32px}
-.pn-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pn-m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .mt{padding:0 32px;border-left:1px solid var(--ln2);min-width:0}.mt:first-child{padding-left:0;border-left:0}.mt:last-child{padding-right:0}
 .mt-l{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:550}.mt-l b{font-weight:550;white-space:nowrap}.mt-l span{font-size:13px;font-weight:450;color:var(--mute);white-space:nowrap}.mt-l .bad{color:var(--red-d)}.mt-l .good{color:var(--ok)}
 .mt-n{display:flex;align-items:baseline;gap:8px;margin-top:10px}.mt-n b{font-size:44px;font-weight:550;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}.mt-n span{color:var(--mute);font-size:14px}
@@ -722,7 +728,7 @@ section:not(#v-recon) .chkp #c-tiles .kpi{display:grid;grid-template-columns:52p
 .gc{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);min-width:0;transition:border-color .12s,background .12s}
 .gc:hover{border-color:var(--blue)}.gc:focus-visible,.at-c:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .gc-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.gc-h b{font-size:15px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gc-h em{font-style:normal;font-size:12.5px;color:var(--mute);white-space:nowrap}.gc-h em.out{color:var(--red-d);font-weight:550}.gc-h em.low{color:var(--warn);font-weight:550}
-.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}.pk i{font-style:normal;border-radius:8px;background:var(--bg);padding:8px 10px;display:flex;flex-direction:column}.pk b{font-size:20px;font-weight:550;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.pk small{font-size:12px;color:var(--mute);margin-top:1px}
+.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}.pk i{font-style:normal;border-radius:8px;background:var(--bg);padding:8px 10px;display:flex;flex-direction:column}.pk b{font-size:20px;font-weight:550;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.pk small{font-size:12px;color:var(--mute);margin-top:1px}
 .pk .out{background:var(--r1)}.pk .out b,.pk .out small{color:var(--red-d)}.pk .low{background:var(--y1)}.pk .low b,.pk .low small{color:var(--warn)}.pk .nc b{color:var(--ph);font-weight:400}
 .gr-h{font-size:15px;margin:28px 0 12px}.gr-n{grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px}.gr-n .gc{padding:13px 15px}.gc-h em.add{color:var(--blue)}
 .gr-e{grid-column:1/-1;text-align:center;color:var(--mute);padding:44px 0;border:1px dashed var(--ln2);border-radius:12px}
@@ -947,7 +953,14 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet .2s cubic-
         <form class="chk" id="f-chk" autocomplete="off"><input class="in code" id="c-in" type="text" placeholder="PC1-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" aria-label="Voucher code"><button class="btn" id="c-go" type="submit">Check</button></form></div>
         <div class="chkp-r"><h3>Still to be redeemed</h3><div class="tiles" id="c-tiles"></div></div>
         <div id="c-res" role="status" aria-live="polite"></div></div>
-      <div class="card c-all"><h2>All vouchers</h2>
+      <div class="ptabs" id="c-tabs" role="tablist" hidden><button class="ptab" role="tab" type="button" data-t="v" aria-selected="true">Vouchers<i id="ct-v"></i></button><button class="ptab" role="tab" type="button" data-t="p" aria-selected="false">Payments<i id="ct-p"></i></button><button class="ptab" role="tab" type="button" data-t="s" aria-selected="false">By shop<i id="ct-s"></i></button></div>
+      <div id="c-pay" hidden><div class="kpis" id="m-kpis"></div>
+        <div class="m-h"><p class="sub">Tick a payment once you find its transaction ID on the merchant statement.</p><button class="btn ghost sm" id="m-csv" type="button">Download CSV</button></div>
+        <div class="tscroll"><table class="vt" style="min-width:760px"><thead><tr><th>On statement</th><th>Bought by</th><th class="num">Paid</th><th>Transaction ID</th><th>Confirmed</th><th class="num">Vouchers used</th><th class="num">Still to collect</th></tr></thead><tbody id="m-rows"></tbody></table></div></div>
+      <div id="c-shop" hidden><div class="at-g" id="m-out"></div>
+        <div class="m-h"><p class="sub">What each shop handed out for vouchers customers had already paid for.</p><button class="btn ghost sm" id="ms-csv" type="button">Download CSV</button></div>
+        <div class="tscroll"><table class="vt" style="min-width:560px"><thead><tr><th>Shop</th><th class="num">Vouchers</th><th class="num">1 kg packs</th><th class="num">Worth</th><th>Last redeemed</th></tr></thead><tbody id="ms-rows"></tbody></table></div></div>
+      <div class="card c-all" id="c-all"><h2>All vouchers</h2>
         <div class="tools"><input class="in" id="cq" type="search" placeholder="Search code or name" aria-label="Search vouchers">
           <div class="chips" id="c-st"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="valid" aria-pressed="false">Valid</button><button class="chip" data-f="used" aria-pressed="false">Redeemed</button></div>
           <div class="chips" id="c-kg"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="1" aria-pressed="false">1 kg</button><button class="chip" data-f="2" aria-pressed="false">2 kg</button><button class="chip" data-f="3" aria-pressed="false">3 kg</button></div>
@@ -1032,7 +1045,7 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet .2s cubic-
 
     <!-- Stocks -->
     <section id="v-stock" hidden>
-      <div class="head"><div><h1>Stocks</h1><p class="sub">Packs at shops against vouchers still to be redeemed.</p></div>
+      <div class="head"><div><h1>Stocks</h1><p class="sub">Packs at shops against partner vouchers still to be redeemed.</p></div>
         <div class="head-r s-acts"><button class="btn ghost icon" id="s-refresh" type="button" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button><button class="btn ghost" id="s-hist" type="button">History</button><button class="btn ghost" id="s-msg" type="button" hidden>Message Joel</button><button class="btn" id="s-in" type="button" hidden>Record delivery</button></div></div>
       <div class="pn"><div class="pn-m" id="s-top"></div><div class="pn-c" id="s-prog" hidden></div></div>
       <div class="adv" id="s-adv" hidden></div>
@@ -1301,7 +1314,7 @@ function same(k,r){var j;try{j=JSON.stringify(r)}catch(e){return false}if(SIG[k]
 /* redraw without losing the place someone has scrolled to inside a list */
 function paint(v,fn,q){if(!q)return fn();var a=[].map.call($("v-"+v).querySelectorAll(".tscroll"),function(n){return [n,n.scrollTop,n.scrollLeft]});fn();a.forEach(function(x){x[0].scrollTop=x[1];x[0].scrollLeft=x[2]})}
 function skel(){function ln(c){return el("i","sk"+(c?" "+c:""))}
-  [["kpis","k",4],["p-tiles","k",4],["c-tiles","k",3],["o-rows","c",2],["v-rows","c",2],["k-rows","c",6],["tbl","r",6],["shop-rows","r",8],["c-rows","r",6],["p-rows","r",9],["p-batches","r",5],["f-rows","r",3],["s-top","g",3],["g-top","g",3],["s-rows","g",12],["g-giver","g",10],["daysc","d",1],["srcs","l",4]].forEach(function(x){var C=$(x[0]),n,i,td;if(!C||C.children.length)return;
+  [["kpis","k",4],["p-tiles","k",4],["c-tiles","k",3],["o-rows","c",2],["v-rows","c",2],["k-rows","c",6],["tbl","r",6],["shop-rows","r",8],["c-rows","r",6],["p-rows","r",9],["p-batches","r",5],["f-rows","r",3],["s-top","g",2],["g-top","g",3],["s-rows","g",12],["g-giver","g",10],["daysc","d",1],["srcs","l",4]].forEach(function(x){var C=$(x[0]),n,i,td;if(!C||C.children.length)return;
     for(i=0;i<x[2];i++){
       if(x[1]==="k"){n=el("div","kpi sk-x");n.appendChild(ln("w5"));n.appendChild(ln("big"));n.appendChild(ln("w7"))}
       else if(x[1]==="c"){n=el("div","sk-c sk-x");n.appendChild(ln("w3"));n.appendChild(ln("w7"));n.appendChild(ln("w5"))}
@@ -1528,7 +1541,30 @@ function pad3(n){return ("00"+n).slice(-3)}
 /* the third character is always a number: a letter that looks like it (I or L for 1, S for 5, Z for 2) is read as that number */
 function normCode(v){var r=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,9).replace(/^(P[CG])([ILSZ])/,function(m,p,c){return p+(c==="S"?"5":c==="Z"?"2":"1")});return r.length>3?r.slice(0,3)+"-"+r.slice(3):r}
 function shopLabel(n){return n?(/shop$/i.test(n)?n:n+" Shop"):""}
-function loadCodes(q){return rpc("feast_admin_vouchers").then(function(r){r=r||[];var sm=same("redeem",r);CODES=r;if(!(q&&sm))paint("redeem",renderCodes,q);ready("redeem")}).catch(function(e){fail("redeem",e,q)})}
+function loadCodes(q){if(ROLE==="admin")loadMoney();return rpc("feast_admin_vouchers").then(function(r){r=r||[];var sm=same("redeem",r);CODES=r;if(!(q&&sm))paint("redeem",renderCodes,q);ready("redeem")}).catch(function(e){fail("redeem",e,q)})}
+/* Money: payments against the merchant statement, and what each shop handed out for them. Full access only; the database checks the same rule. */
+var GM=null,CTAB="v";
+function cTab(t){CTAB=t;[].forEach.call($("c-tabs").children,function(b){b.setAttribute("aria-selected",b.dataset.t===t)});$("c-all").hidden=t!=="v";$("c-pay").hidden=t!=="p";$("c-shop").hidden=t!=="s"}
+[].forEach.call($("c-tabs").children,function(b){b.onclick=function(){cTab(b.dataset.t)}});
+function loadMoney(){$("c-tabs").hidden=false;return rpc("feast_admin_gift_recon").then(function(r){if(same("money",r)&&GM)return;GM=r;renderMoney()}).catch(function(e){if(GM)return;["m-rows","ms-rows"].forEach(function(i){var B=$(i),t=el("tr"),d=el("td","empty",e.message);d.colSpan=7;B.innerHTML="";t.appendChild(d);B.appendChild(t)})})}
+function mShops(){var M={};GM.redeemed.forEach(function(v){var s=M[v.shop]||(M[v.shop]={shop:v.shop,n:0,kg:0,ugx:0,at:""});s.n++;s.kg+=v.kg;s.ugx+=+v.ugx||0;if(!s.at||new Date(v.at)>new Date(s.at))s.at=v.at});return Object.keys(M).map(function(k){return M[k]}).sort(function(a,b){return b.ugx-a.ugx||a.shop.localeCompare(b.shop)})}
+function mSum(L,k){return L.reduce(function(t,x){return t+(+x[k]||0)},0)}
+function mCell(tr,cls,t,sub){var d=el("td",cls||"",t);if(sub)d.appendChild(el("span","mu",sub));tr.appendChild(d);return d}
+function renderMoney(){var O=GM.orders,S=mShops(),paid=mSum(O,"total_ugx"),kg=mSum(O,"kg"),out=mSum(S,"ugx"),okg=mSum(S,"kg"),ok=O.filter(function(o){return o.matched_at}),K=$("m-kpis");
+  $("ct-v").textContent=mSum(O,"n")||"";$("ct-p").textContent=O.length||"";$("ct-s").textContent=S.length||"";K.innerHTML="";
+  [["Paid by customers",paid,plural(O.length,"order")+", "+num(kg)+" kg"],["Found on the statement",mSum(ok,"total_ugx"),ok.length+" of "+plural(O.length,"payment")],["Chicken handed out",out,num(okg)+" kg from "+plural(GM.redeemed.length,"voucher")],["Still to be collected",paid-out,num(kg-okg)+" kg"]].forEach(function(x){var d=el("div","kpi"),b=el("b","");d.appendChild(el("small","",x[0]));b.appendChild(el("small","","UGX"));b.appendChild(document.createTextNode(ugx(x[1])));d.appendChild(b);d.appendChild(el("span","",x[2]));K.appendChild(d)});
+  var B=$("m-rows");B.innerHTML="";O.forEach(function(o){var tr=el("tr"),t=el("td"),k=tick(!!o.matched_at,o.matched_at?"On the statement, ticked by "+(o.matched_by||"")+" "+vwhen(o.matched_at):"Mark "+o.txn_id+" as found on the statement");t.appendChild(k);tr.appendChild(t);
+    k.onclick=function(){var on=!o.matched_at;k.disabled=true;flip(k);rpc("feast_admin_gift_match",{p_id:o.id,p_on:on}).then(function(){o.matched_at=on?new Date().toISOString():null;o.matched_by=on?ME.name:null;SIG.money="";renderMoney();toast(on?o.txn_id+" marked as found":o.txn_id+" marked as not found")}).catch(function(e){k.disabled=false;flip(k);toast(e.message,true)})};
+    mCell(tr,"",o.buyer||"",o.phone).style.fontWeight="500";mCell(tr,"num nw","UGX "+ugx(o.total_ugx));
+    var x=el("td","nw");x.appendChild(el("span","net net-"+(o.network==="airtel"?"a":"m"),onet(o.network)));x.appendChild(document.createTextNode(o.txn_id||""));x.appendChild(copyBtn(o.txn_id||"","Copy transaction ID"));tr.appendChild(x);
+    mCell(tr,"nw",vwhen(o.decided_at),"by "+(o.decided_by||""));mCell(tr,"num nw",num(o.red_n)+" of "+num(o.n));mCell(tr,"num nw",num(o.kg-o.red_kg)+" kg");B.appendChild(tr)});
+  if(!O.length){var e0=el("tr"),d0=el("td","empty","No confirmed payments yet.");d0.colSpan=7;e0.appendChild(d0);B.appendChild(e0)}
+  var R=$("ms-rows");R.innerHTML="";S.forEach(function(s){var tr=el("tr");mCell(tr,"",rxShopL(s.shop)).style.fontWeight="500";mCell(tr,"num",num(s.n));mCell(tr,"num",num(s.kg));mCell(tr,"num nw","UGX "+ugx(s.ugx));mCell(tr,"nw",vwhen(s.at));R.appendChild(tr)});
+  if(S.length){var tt=el("tr","tot");mCell(tt,"","All shops");mCell(tt,"num",num(mSum(S,"n")));mCell(tt,"num",num(okg));mCell(tt,"num nw","UGX "+ugx(out));mCell(tt,"","");R.appendChild(tt)}else{var e1=el("tr"),d1=el("td","empty","No bought voucher has been redeemed yet.");d1.colSpan=5;e1.appendChild(d1);R.appendChild(e1)}
+  /* a shop said it has no 1 kg pack for a customer who has paid */
+  var P=$("m-out");P.innerHTML="";(GM.reports||[]).forEach(function(r){var c=el("div","at-c"),t=el("span","at-t"),b=el("button","btn ghost sm","Sorted");t.appendChild(el("b","",rxShopL(r.shop)+" has no 1 kg packs"));t.appendChild(el("span","sub","Reported"+(r.staff?" by "+r.staff:"")+", "+vwhen(r.at)));c.appendChild(t);b.type="button";b.style.marginLeft="auto";b.onclick=function(){b.disabled=true;rpc("feast_admin_gift_report_clear",{p_shop:r.id}).then(function(){GM.reports=GM.reports.filter(function(x){return x!==r});SIG.money="";renderMoney()}).catch(function(e){b.disabled=false;toast(e.message,true)})};c.appendChild(b);P.appendChild(c)})}
+$("m-csv").onclick=function(){if(!GM)return;dlCsv([["Bought by","Phone","Paid UGX","Network","Transaction ID","Paid from","Confirmed","Confirmed by","On statement","Vouchers","Vouchers used","Kg paid for","Kg collected","Kg still to collect"]].concat(GM.orders.map(function(o){return [csvT(o.buyer),{raw:o.phone},o.total_ugx,onet(o.network),{raw:o.txn_id},{raw:o.payer_phone},vwhen(o.decided_at),csvT(o.decided_by),o.matched_at?"Yes":"No",o.n,o.red_n,o.kg,o.red_kg,o.kg-o.red_kg]})),"bought-voucher-payments")};
+$("ms-csv").onclick=function(){if(!GM)return;dlCsv([["Redeemed","Shop","Code","1 kg packs","Worth UGX","Bought by","For","Redeemed by"]].concat(GM.redeemed.map(function(v){return [vwhen(v.at),csvT(v.shop),v.code,v.kg,v.ugx,csvT(v.buyer),csvT(v.recipient),csvT(v.staff)]})),"bought-vouchers-by-shop")};
 function cshown(){var q=$("cq").value.trim().toLowerCase();
   return CODES.filter(function(c){return (CST==="all"||(CST==="valid"?!c.redeemed_at:!!c.redeemed_at))&&(CKG==="all"||String(c.kg)===CKG)&&(!q||c.code.toLowerCase().indexOf(q)>-1||(c.buyer||"").toLowerCase().indexOf(q)>-1||(c.recipient||"").toLowerCase().indexOf(q)>-1)})}
 function renderCodes(){
@@ -1815,7 +1851,7 @@ function hm(){return "Updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-d
 function plural(n,w){return num(n)+" "+w+(n===1?"":"s")}
 
 /* ---------- Stocks: voucher packs at each shop. The database takes a pack off when a voucher is redeemed. ---------- */
-var STK=null,SF="all",PACKS=[5,2,1],LOWQ=2;
+var STK=null,SF="all",PACKS=[5,2],LOWQ=2;
 /* totals for one pack size: what the shops hold against the vouchers still to come */
 function stkSum(st,p){var o={need:+(st.need||{})[p]||0,at:0,counted:0};st.shops.forEach(function(s){var k=s.stock[p];if(k){o.counted++;o.at+=Math.max(0,k.qty)}});o.all=o.counted===st.shops.length;o.short=o.counted?Math.max(0,o.need-o.at):null;return o}
 function packTone(s,p){var k=s.stock[p];return s.out.some(function(o){return o.pack===p})||(k&&k.qty<=0)?"out":!k?"nc":k.qty<=LOWQ?"low":""}
@@ -1915,7 +1951,7 @@ $("s-in").onclick=function(){if(STK)pickShop()};
 $("s-hist").onclick=function(){if(!STK)return;var S=sheet("Stock history","Deliveries, counts and redeemed vouchers."),day="",n=40;
   function draw(){S.B.innerHTML="";day="";STK.moves.slice(0,n).forEach(function(m){var d=kday(m.at);if(d!==day){day=d;S.B.appendChild(el("h3","",d===rxToday()?"Today":dlabel(d)))}moveRow(S.B,m,true)});if(!STK.moves.length)S.B.appendChild(el("p","empty","Nothing recorded yet."));
     if(STK.moves.length>n){var b=el("button","btn ghost","Show more");b.type="button";b.style.marginTop="16px";b.onclick=function(){n+=60;draw()};S.B.appendChild(b)}}
-  draw();var c=el("button","btn ghost","Download stock list");c.type="button";c.onclick=function(){dlCsv([["Shop","5 kg packs","2 kg packs","1 kg packs","Reported finished"]].concat(STK.shops.map(function(s){return [csvT(s.name)].concat(PACKS.map(function(p){return s.stock[p]?s.stock[p].qty:"No figure"}),[s.out.map(function(o){return o.pack+" kg"}).join(", ")])})),"voucher-stocks")};S.F.appendChild(c);S.F.hidden=false};
+  draw();var c=el("button","btn ghost","Download stock list");c.type="button";c.onclick=function(){dlCsv([["Shop","5 kg packs","2 kg packs","Reported finished"]].concat(STK.shops.map(function(s){return [csvT(s.name)].concat(PACKS.map(function(p){return s.stock[p]?s.stock[p].qty:"No figure"}),[s.out.map(function(o){return o.pack+" kg"}).join(", ")])})),"voucher-stocks")};S.F.appendChild(c);S.F.hidden=false};
 function uuid(){if(crypto.randomUUID)return crypto.randomUUID();var a=crypto.getRandomValues(new Uint8Array(16));a[6]=a[6]&15|64;a[8]=a[8]&63|128;var h=[].map.call(a,function(x){return ("0"+x.toString(16)).slice(-2)}).join("");return h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5")}
 
 /* ---------- Message for Joel: the page's own reading of the stock, written for the WhatsApp group. It is rebuilt from the live figures every time it is opened. ---------- */
@@ -1934,9 +1970,8 @@ function stkMessage(st,now){now=now||new Date();var P=[],S={},A=stkAdvice(st,3),
   else if(A.n)P.push("At the current pace, every shop with figures has enough for the next 3 days.");
   if(low.length)P.push("*Running low*\n"+low.join("\n"));
   /* 2. the bigger picture */
-  var big=[5,2].concat(S[1].need?[1]:[]).map(function(p){var o=S[p];return "• "+p+" kg: "+(!o.counted?num(o.need)+" needed, no shop has recorded any":num(o.at)+" at shops, "+num(o.need)+" needed"+(o.short?", *"+num(o.short)+" more to bring*":", enough"))});
+  var big=PACKS.map(function(p){var o=S[p];return "• "+p+" kg: "+(!o.counted?num(o.need)+" needed, no shop has recorded any":num(o.at)+" at shops, "+num(o.need)+" needed"+(o.short?", *"+num(o.short)+" more to bring*":", enough"))});
   P.push("*Packs against vouchers still out*\n"+big.join("\n"));
-  if(S[1].need&&!S[1].counted)P.push("The 1 kg packs are for vouchers customers have already paid for. Please confirm which shops have them.");
   /* 3. what we cannot see */
   var none=st.shops.filter(noFig).map(function(s){return s.name}),n5=S[5].need?st.shops.filter(function(s){return !noFig(s)&&!s.stock[5]}).map(function(s){return s.name}):[],n2=S[2].need?st.shops.filter(function(s){return !noFig(s)&&!s.stock[2]}).map(function(s){return s.name}):[],ask=[];
   if(none.length)ask.push("• No figures at all: "+andList(none));if(n5.length)ask.push("• No 5 kg figure: "+andList(n5));if(n2.length)ask.push("• No 2 kg figure: "+andList(n2));if(ask.length)P.push("*Please count and record*\n"+ask.join("\n"));
@@ -2168,7 +2203,7 @@ function demoP(){if(demoP.P)return demoP.P;var AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456
   P.v[0].issued_to="Stanbic Bank – Mary (Finance)";P.v[0].print_to="Mary, Stanbic Bank";P.v[2].print_to="Florence, Victoria Resort Hotel Entebbe Ltd(Protea)";P.v[1].redeemed_at="2026-12-22T08:15:00Z";P.v[1].shop="Ntinda";P.v[1].redeemed_name="Sarah";P.v[1].redeemed_via="shop";P.v[12].redeemed_at="2026-12-23T10:40:00Z";P.v[12].shop="Bukoto";P.v[12].redeemed_name="Joan";P.v[12].redeemed_via="shop";P.v[3].voided_at="2026-12-21T09:00:00Z";
   return demoP.P=P}
 function demoS(){if(demo.st)return demo.st;feast_s();var now=Date.now();function at(h){return new Date(now-h*3600000).toISOString()}
-  demo.st={can_edit:/^(admin|stock)$/.test(demo.me.role),need:{5:48,2:266,1:18},shops:demo.s.filter(function(x){return x.active}).map(function(x,i){return {id:x.id,name:x.name,internal:false,stock:/[?&]nostock\b/.test(location.search)||i>7?{}:{5:{qty:[6,0,3,8,1,4,-1,5][i],at:at(i+1)},2:{qty:[14,9,0,22,12,2,7,18][i],at:at(i+2)},1:{qty:[4,6,2,0,8,5,3,9][i],at:at(i+2)}},out:i===2||i===9?[{pack:5,at:at(1),name:"Sarah"}]:[]}}),
+  demo.st={can_edit:/^(admin|stock)$/.test(demo.me.role),need:{5:48,2:266},shops:demo.s.filter(function(x){return x.active}).map(function(x,i){return {id:x.id,name:x.name,internal:false,stock:/[?&]nostock\b/.test(location.search)||i>7?{}:{5:{qty:[6,0,3,8,1,4,-1,5][i],at:at(i+1)},2:{qty:[14,9,0,22,12,2,7,18][i],at:at(i+2)}},out:i===2||i===9?[{pack:5,at:at(1),name:"Sarah"}]:[]}}),
     moves:[{at:at(.4),shop:"Bugolobi",pack:5,kind:"redeem",delta:-1,after:6,ref:"5K-012",by:"Patricia"},{at:at(1),shop:"Bugolobi",pack:5,kind:"in",delta:5,after:7,ref:null,by:"Joel"},{at:at(2),shop:"Bukoto",pack:2,kind:"count",delta:-2,after:9,ref:null,by:"Joel"},{at:at(3),shop:"Kisasi",pack:2,kind:"redeem",delta:-1,after:null,ref:"2K-065",by:"Solomy"}]};return demo.st}
 var DSLOW=DEMO&&+(/[?&]slow=(\d+)/.exec(location.search)||[])[1]||0,DFAIL=DEMO&&(/[?&]fail=([\w,]+)/.exec(location.search)||[])[1]||"";
 function demo(fn,a){if(DFAIL&&DFAIL.split(",").indexOf(fn)>-1)return new Promise(function(ok,no){setTimeout(function(){var e=new Error("No connection. Check your internet, then try again.");e.offline=true;no(e)},DSLOW)});var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala","Kajjansi","Kansanga","Kireka","Kisasi","Kitebi","Ntinda","Wandegeya"];
@@ -2238,6 +2273,10 @@ function demo(fn,a){if(DFAIL&&DFAIL.split(",").indexOf(fn)>-1)return new Promise
   else if(fn==="feast_admin_stock_save"){var DS=demoS();a.p_rows.forEach(function(x){var sh=DS.shops.filter(function(q){return q.id===x.shop})[0],k=sh.stock[x.pack],was=k?k.qty:0,q=a.p_mode==="in"?was+x.qty:x.qty;sh.stock[x.pack]={qty:q,at:new Date().toISOString()};sh.out=sh.out.filter(function(o){return o.pack!==x.pack});DS.moves.unshift({at:new Date().toISOString(),shop:sh.name,pack:x.pack,kind:a.p_mode,delta:q-was,after:q,ref:null,by:demo.me.name})});r={ok:true,saved:a.p_rows.length}}
   else if(fn==="feast_admin_oversight"){r={batches:demoP().b.map(function(b,i){return {issuer:b.issuer,created_at:b.created_at,sent_at:i?new Date().toISOString():null}}),bought:{n:18,red:2,packs:18,packs_red:2}}}
   else if(fn==="feast_admin_gift_funnel"){r={since:new Date(Date.now()-3*864e5).toISOString(),visit:412,start:96,pay:21,paid:3,sources:[{source:"fb",visit:203},{source:"wa",visit:121},{source:"direct",visit:64},{source:"tiktok_bio",visit:24}]}}
+  else if(fn==="feast_admin_gift_recon"){return demo("feast_admin_orders").then(function(){var O=demo.o.filter(function(o){return o.status==="confirmed"&&!o.is_test}),V=function(o){return demo.c.filter(function(c){return c.buyer===o.buyer&&!c.is_test})},k=function(L){return L.reduce(function(s,c){return s+c.kg},0)},u=function(c){return c.redeemed_at};
+    return {orders:O.map(function(o){var v=V(o);return Object.assign({},o,{matched_at:o.mt||null,matched_by:o.mt?"Charles":null,n:v.length,kg:k(v),red_n:v.filter(u).length,red_kg:k(v.filter(u))})}),redeemed:demo.c.filter(function(c){return u(c)&&!c.is_test}).map(function(c){return {code:c.code,kg:c.kg,ugx:c.kg*13800,shop:c.shop||"Head office",at:c.redeemed_at,staff:c.redeemed_by,buyer:c.buyer,recipient:c.recipient}}),reports:demo.rp0?[]:[{id:"kisasi",shop:"Kisasi",staff:"Sarah",at:new Date().toISOString()}]}})}
+  else if(fn==="feast_admin_gift_match"){demo.o.forEach(function(o){if(o.id===a.p_id)o.mt=a.p_on?new Date().toISOString():null});r={ok:true}}
+  else if(fn==="feast_admin_gift_report_clear"){demo.rp0=1;r={ok:true}}
   else if(fn==="feast_admin_locked"){r=(demoP().locked||[]).slice()}
   else if(fn==="feast_admin_unlock"){var P2=demoP();P2.locked=(P2.locked||[]).filter(function(l){return l.device!==a.p_device});r={ok:true}}
   else r=true;return DSLOW?new Promise(function(ok){setTimeout(function(){ok(r)},DSLOW)}):Promise.resolve(r)}
