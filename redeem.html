@@ -73,6 +73,8 @@ label{display:block;font-weight:700;font-size:13.5px;color:var(--mute);margin:18
 .wait{display:flex;flex-direction:column;align-items:center;gap:4px}.spin.dark{width:28px;height:28px;border-color:rgba(24,24,28,.15);border-top-color:var(--blue)}
 .spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
+.src{border-radius:14px;padding:13px 14px;margin-top:16px;line-height:1.35}.src small{display:block;font-size:13px;font-weight:600;opacity:.85}.src b{display:block;font-size:20px;font-weight:900;margin:1px 0 5px}.src span{display:block;font-size:14px;font-weight:600;text-wrap:balance}
+.src-shop{background:#003399;color:#fff}.src-gift{background:#fff;color:#18181C;box-shadow:inset 0 0 0 2px #18181C}
 .ns{border-top:1px solid rgba(20,22,31,.12);margin-top:16px;padding-top:12px}.ns-t{font-weight:700}.ns-s{margin-top:8px;font-size:14px}.ns ul{list-style:none;margin:6px 0 4px;padding:0}.ns li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15px}.ns li a{color:inherit;font-weight:600;white-space:nowrap}.ns-b{display:block;width:100%;padding:12px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:center}
 </style>
 </head>
@@ -160,7 +162,9 @@ $("code").addEventListener("input",function(){var v=normCode(this.value);if(v!==
 
 function dl(rows){var d=el("dl","dl");rows.forEach(function(r){if(!r[1])return;d.appendChild(el("dt","",r[0]));d.appendChild(el("dd",r[2]||"",r[1]))});return d}
 function card(tone,title,doText){var c=el("div","res r-"+tone),h=el("h2"),i=el("i");i.setAttribute("aria-hidden","true");i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">'+IC[tone]+'</svg>';h.appendChild(i);h.appendChild(document.createTextNode(title));c.appendChild(h);if(doText)c.appendChild(el("p","do",doText));return c}
-function gift(d){return d.gift?(d.kg===1?"one 1 kg pack":(d.kg===2?"two":"three")+" 1 kg packs")+" of Mixed Portions":d.kg+" kg Mixed Portions"}
+function gift(d){return d.gift?(d.kg===1?"one 1 kg pack":(d.kg===2?"two":"three")+" 1 kg packs")+" of Mixed Portions":"one "+d.kg+" kg pack of Mixed Portions"}
+/* which pile the pack comes from: bought vouchers use the shop's own stock, partner vouchers use the packs delivered for them */
+function source(d){var b=el("div","src "+(d.gift?"src-shop":"src-gift"));b.appendChild(el("small","","Take from"));b.appendChild(el("b","",d.gift?"Your shop stock":"PG voucher packs"));b.appendChild(el("span","",d.gift?"The customer already paid. Do not use the packs delivered for PG vouchers.":"The "+d.kg+" kg packs delivered for PG vouchers. Do not use your shop stock."));return b}
 function show(d,err,code){var R=$("res");R.innerHTML="";var c;
   if(err){c=card("none","Could not check",err);if(code){var rt=el("button","btn","Try again");rt.type="button";rt.onclick=function(){check(code)};c.appendChild(rt)}}
   else if(d.bad){c=card("none","Code not complete","Type all 9 letters and numbers, like PC1-ABC234.")}
@@ -168,7 +172,7 @@ function show(d,err,code){var R=$("res");R.innerHTML="";var c;
   else if(d.test){c=card("bad","Test voucher","Do not hand anything over.");c.appendChild(dl([["Code",d.code,"cd"]]))}
   else if(d.redeemed_at){c=card("bad","Already redeemed","Do not hand anything over.");c.appendChild(dl([["Code",d.code,"cd"],["Redeemed",when(d.redeemed_at)],["At",d.shop?shopName(d.shop):""],["By",d.redeemed_name]]))}
   else if(d.expired){c=card("bad","Expired","Do not hand anything over.");c.appendChild(dl([["Code",d.code,"cd"]]))}
-  else{c=card("ok","Valid voucher","Hand over "+gift(d));c.appendChild(dl([["Code",d.code,"cd"]]));
+  else{c=card("ok","Valid voucher","Hand over "+gift(d));c.appendChild(source(d));c.appendChild(dl([["Code",d.code,"cd"]]));
     var cf=el("div","conf"),go=el("button","btn go","Redeem and void");go.type="button";cf.appendChild(go);c.appendChild(cf);
     var ns=el("div","ns");stockBox(ns,d,d.stock,false);c.appendChild(ns);
     go.onclick=function(){ns.hidden=true;cf.innerHTML="";cf.appendChild(el("p","","Hand over the chicken, then confirm."));var r2=el("div","row2"),no=el("button","btn ghost","Cancel"),yes=el("button","btn go","Confirm");no.type=yes.type="button";r2.appendChild(no);r2.appendChild(yes);cf.appendChild(r2);var m=el("p","msg");m.setAttribute("role","alert");cf.appendChild(m);
@@ -181,7 +185,7 @@ function stockBox(B,d,st,sent){B.innerHTML="";st=st||{};var o=st.others||[],pk=d
   if(low&&!sent)B.appendChild(el("p","ns-t","Our records show no "+pk+" packs left at your shop."));
   if(o.length){B.appendChild(el("p","ns-s","These shops have it:"));var u=el("ul");o.forEach(function(x){var li=el("li");li.appendChild(el("b","",shopName(x.name)));if(x.phone){var a=el("a","",x.phone);a.href="tel:"+String(x.phone).replace(/[^+0-9]/g,"");li.appendChild(a)}u.appendChild(li)});B.appendChild(u)}
   if(!sent){var b=el("button","ns-b","We don’t have the "+pk+" pack");b.type="button";b.onclick=function(){b.disabled=true;b.textContent="Reporting…";api("nostock",{pin:PIN,code:d.code,name:NAME}).then(function(r){var R=$("res"),c=card("none","Reported to head office","The customer keeps the voucher. Do not redeem it."),n=el("div","ns");R.innerHTML="";c.appendChild(dl([["Code",d.code,"cd"]]));stockBox(n,d,r.stock,true);if(n.children.length)c.appendChild(n);var nx=el("button","btn","Next voucher");nx.type="button";nx.onclick=function(){R.innerHTML="";$("code").value="";LASTAUTO="";$("code").focus();window.scrollTo(0,0)};c.appendChild(nx);R.appendChild(c)}).catch(function(e){if(e.locked)return;if(LOCKERR.test(e.message))return toLock(e.message);b.disabled=false;b.textContent=e.message+" Tap to try again."})};B.appendChild(b)}}
-function done(d){var R=$("res");R.innerHTML="";var c=card("ok","Redeemed");c.appendChild(el("p","big",d.kg+" kg"));c.appendChild(el("p","do","Hand over "+gift(d)));c.appendChild(dl([["Code",d.code,"cd"],["Time",when(d.redeemed_at)],["By",d.redeemed_name]]));
+function done(d){var R=$("res");R.innerHTML="";var c=card("ok","Redeemed");c.appendChild(el("p","big",d.gift?d.kg+" × 1 kg":"1 × "+d.kg+" kg"));c.appendChild(el("p","do","Hand over "+gift(d)));c.appendChild(source(d));c.appendChild(dl([["Code",d.code,"cd"],["Time",when(d.redeemed_at)],["By",d.redeemed_name]]));
   var nx=el("button","btn","Next voucher");nx.type="button";nx.onclick=function(){R.innerHTML="";$("code").value="";LASTAUTO="";$("code").focus();window.scrollTo(0,0)};c.appendChild(nx);R.appendChild(c);$("code").value="";LASTAUTO="";nx.focus()}
 var CHECKING=false;
 function check(code){if(CHECKING)return;CHECKING=true;var R=$("res");R.innerHTML="";var w=el("div","res r-none wait");w.appendChild(el("span","spin dark"));w.appendChild(el("p","do","Checking…"));R.appendChild(w);
