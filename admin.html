@@ -779,7 +779,9 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet .2s cubic-
 .stp{display:flex;align-items:center;border:1px solid var(--ln2);border-radius:11px;overflow:hidden}.stp:focus-within{border-color:var(--blue)}.stp button{width:46px;height:48px;font-size:22px;font-weight:400;color:var(--blue);line-height:1}.stp button:hover{background:var(--b1)}.stp button:disabled{color:var(--ph)}.stp input{width:58px;height:48px;border:0;background:none;text-align:center;font-size:19px;font-weight:550;font-variant-numeric:tabular-nums;outline:0}.stp input::placeholder{color:var(--ph);font-weight:400}
 .sh-n{background:var(--r1);color:var(--red-d);border-radius:10px;padding:11px 14px;margin-bottom:14px;font-size:13.5px;font-weight:500}
 .sh-nt{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.5}.sh-nt p{white-space:pre-line;overflow-wrap:anywhere;text-wrap:pretty}.sh-nt .sub{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}.sh-nt .link,.sh-ad{min-height:32px}.sh-ad{margin-bottom:8px}.sh-nt textarea{width:100%;min-height:112px;resize:vertical;font:inherit;font-size:16px;line-height:1.45;padding:10px 12px}.sh-nt .nb{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
-.gc-h .nti{width:14px;height:14px;margin-left:6px;vertical-align:-2px;color:var(--mute)}
+.rx-notes{margin-top:14px;border-top:1px solid var(--line)}.rx-notes summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--blue);list-style:none}.rx-notes summary::-webkit-details-marker{display:none}.rx-notes summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)}.rx-notes[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.rx-notes .rn{padding:10px 0 12px;font-size:13.5px;line-height:1.5;max-width:76ch}.rx-notes .rn+.rn{border-top:1px solid var(--line)}.rx-notes .rn b{font-weight:550}.rx-notes .rn p{color:var(--mute);text-wrap:pretty}.rx-notes .rn em{display:block;font-style:normal;font-weight:500;margin-top:4px}
+.gc-h .nti,.shop-n .nti{width:14px;height:14px;margin-left:6px;vertical-align:-2px;color:var(--mute)}
 .sh-b h3{font-size:14px;font-weight:550;margin:28px 0 4px}.sh-b h3:first-child{margin-top:4px}.sh-b h3 span{font-weight:400;color:var(--mute);margin-left:6px}
 .ev{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.ev>div{flex:1;min-width:0}.ev b{display:block;font-weight:500}.ev .sub{display:block;font-size:12.5px;margin-top:1px}.ev .d{font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}.ev .d.up{color:var(--ok)}.ev .d.ok{color:var(--ok);font-size:13px}.ev .d.no{color:var(--mute);font-weight:400;font-size:13px}
 .pkr{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);font-weight:500;font-size:15px}.pkr:hover b{color:var(--blue)}.pkr b{font-weight:550}.pkr span{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
@@ -887,7 +889,7 @@ td .pbar{position:static;animation:none;background:var(--g1);opacity:1}
   .mc-m tr{grid-template-columns:36px minmax(0,1fr) auto;padding:16px 0}.mc-m td:nth-child(1):not(.empty){grid-column:1;grid-row:1/span 2;align-self:start;padding-top:2px!important}
   .mc-m td:nth-child(2){grid-column:2;grid-row:1}.mc-m td:nth-child(3){grid-column:3;grid-row:1;align-self:start;font-weight:600;font-size:15.5px;white-space:nowrap}
   .mc-m td:nth-child(4){grid-column:2/-1;grid-row:2}.mc-m td.ml{grid-column:2/-1;grid-row:3}.mc-m td:nth-child(5),.mc-m td:nth-child(6),.mc-m td:last-child:not(.empty){display:none}
-  .mc-s tr{grid-template-columns:minmax(0,1fr) auto}.mc-s td:nth-child(1){grid-column:1;grid-row:1}.mc-s td:nth-child(4){grid-column:2;grid-row:1;font-weight:600;white-space:nowrap}.mc-s td.ml{grid-column:1/-1;grid-row:2}.mc-s td:nth-child(2),.mc-s td:nth-child(3),.mc-s td:last-child:not(.empty){display:none}
+  .mc-s tr{grid-template-columns:minmax(0,1fr) auto}.mc-s td:nth-child(1){grid-column:1;grid-row:1}#v-stock .gr-o{grid-template-columns:minmax(0,1fr)}.mc-s td:nth-child(4),#c-shop .mc-s td:nth-child(4){text-align:right}.mc-s td:nth-child(4){grid-column:2;grid-row:1;font-weight:600;white-space:nowrap}.mc-s td.ml{grid-column:1/-1;grid-row:2}.mc-s td:nth-child(2),.mc-s td:nth-child(3),.mc-s td:last-child:not(.empty){display:none}
   .m-h{align-items:center}.m-h .btn{min-height:40px}
 
   /* results, shop by shop */
@@ -1195,6 +1197,7 @@ td .pbar{position:static;animation:none;background:var(--g1);opacity:1}
         <div class="card ppane" id="rx-c-shop">
           <div class="rx-h"><h2>By shop</h2><span class="sub">Tap a shop to filter by it.</span><span class="sp"></span><button class="btn ghost sm" id="rx-csv-shop" type="button">Download CSV</button></div>
           <div class="tscroll"><table id="rx-t-shop" class="vt" style="min-width:680px"><thead><tr><th data-k="shop"><button class="sortb" type="button">Shop</button></th><th class="num" data-k="n5" data-n="1"><button class="sortb" type="button">5 kg</button></th><th class="num" data-k="n2" data-n="1"><button class="sortb" type="button">2 kg</button></th><th class="num" data-k="n" data-n="1"><button class="sortb" type="button">Vouchers</button></th><th class="num" data-k="kg" data-n="1"><button class="sortb" type="button">Total kg</button></th><th>Share</th><th data-k="last" data-n="1"><button class="sortb" type="button">Last redeemed</button></th></tr></thead><tbody id="rx-shop"></tbody></table></div>
+          <details class="rx-notes" id="rx-notes" hidden><summary></summary><div></div></details>
         </div>
         <div class="card ppane" id="rx-c-day"><div class="rx-h"><h2>By day</h2><span class="sub">Tap a day to filter by it.</span></div>
           <div class="tscroll"><table id="rx-t-day" class="vt"><thead><tr><th data-k="day" data-n="1"><button class="sortb" type="button">Day</button></th><th class="num" data-k="n" data-n="1"><button class="sortb" type="button">Vouchers</button></th><th class="num" data-k="kg" data-n="1"><button class="sortb" type="button">Kg</button></th><th></th></tr></thead><tbody id="rx-day"></tbody></table></div></div>
@@ -1270,7 +1273,7 @@ td .pbar{position:static;animation:none;background:var(--g1);opacity:1}
     <div><label class="f" for="s-lng">Longitude</label><input class="in" id="s-lng" type="number" step="any" required></div>
     <label class="check full"><input type="checkbox" id="s-pin"><span>Pin confirmed at the shop. Untick if the location is an estimate: customers then get a map search by shop name instead of exact directions.</span></label>
   </div>
-  <p class="msg err" id="s-msg" role="alert"></p>
+  <p class="msg err" id="se-msg" role="alert"></p>
   <div class="dlg-foot"><button class="btn ghost" type="button" id="s-cancel">Cancel</button><button class="btn" type="submit" id="s-save">Save</button></div>
 </form></dialog>
 <dialog id="dlg-c"><div class="dlg">
@@ -1578,19 +1581,19 @@ function renderShops(){var PUB=SHOPS.filter(function(x){return !x.internal}); /*
 $("sq").oninput=renderShops;
 [].forEach.call(document.querySelectorAll("#filters .chip"),function(b){b.onclick=function(){FILTER=b.dataset.f;[].forEach.call(document.querySelectorAll("#filters .chip"),function(x){x.setAttribute("aria-pressed",x===b)});renderShops()}});
 var EDIT=null;
-function openShop(s){EDIT=s;$("dlg-t").textContent=s?"Edit "+s.name+" Shop":"Add a shop";$("s-name").value=s?s.name:"";$("s-phone").value=s?s.phone:"";$("s-lat").value=s?s.lat:"";$("s-lng").value=s?s.lng:"";$("s-paste").value="";$("s-pin").checked=s?s.pin_confirmed:true;msg("s-msg","");$("dlg").showModal()}
+function openShop(s){EDIT=s;$("dlg-t").textContent=s?"Edit "+s.name+" Shop":"Add a shop";$("s-name").value=s?s.name:"";$("s-phone").value=s?s.phone:"";$("s-lat").value=s?s.lat:"";$("s-lng").value=s?s.lng:"";$("s-paste").value="";$("s-pin").checked=s?s.pin_confirmed:true;msg("se-msg","");$("dlg").showModal()}
 $("add").onclick=function(){openShop(null)};
 $("s-cancel").onclick=function(){$("dlg").close()};
 $("s-paste").oninput=function(){var m=this.value.match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);if(m){$("s-lat").value=m[1];$("s-lng").value=m[2]}};
 $("f-shop").addEventListener("submit",function(e){e.preventDefault();
   var name=$("s-name").value.trim(),phone=$("s-phone").value.replace(/\D/g,""),lat=parseFloat($("s-lat").value),lng=parseFloat($("s-lng").value);
   if(phone.indexOf("256")===0&&phone.length===12)phone="0"+phone.slice(3);
-  if(phone&&!/^0\d{9}$/.test(phone))return msg("s-msg","The phone must be 10 digits starting with 0, or empty.","err");
-  if(isNaN(lat)||isNaN(lng)||lat<-5||lat>5||lng<28||lng>36)return msg("s-msg","That pin isn't in Uganda. Check the latitude and longitude.","err");
+  if(phone&&!/^0\d{9}$/.test(phone))return msg("se-msg","The phone must be 10 digits starting with 0, or empty.","err");
+  if(isNaN(lat)||isNaN(lng)||lat<-5||lat>5||lng<28||lng>36)return msg("se-msg","That pin isn't in Uganda. Check the latitude and longitude.","err");
   var id=EDIT?EDIT.id:name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-  if(!EDIT&&SHOPS.some(function(s){return s.id===id}))return msg("s-msg","A shop with that name already exists.","err");
+  if(!EDIT&&SHOPS.some(function(s){return s.id===id}))return msg("se-msg","A shop with that name already exists.","err");
   $("s-save").disabled=true;
-  rpc("feast_admin_save_shop",{p_id:id,p_name:name,p_lat:lat,p_lng:lng,p_phone:phone,p_pin_confirmed:$("s-pin").checked,p_active:EDIT?EDIT.active:true}).then(function(){$("s-save").disabled=false;$("dlg").close();toast(name+" saved");loadShops()}).catch(function(err){$("s-save").disabled=false;msg("s-msg",err.message,"err")});
+  rpc("feast_admin_save_shop",{p_id:id,p_name:name,p_lat:lat,p_lng:lng,p_phone:phone,p_pin_confirmed:$("s-pin").checked,p_active:EDIT?EDIT.active:true}).then(function(){$("s-save").disabled=false;$("dlg").close();toast(name+" saved");loadShops()}).catch(function(err){$("s-save").disabled=false;msg("se-msg",err.message,"err")});
 });
 
 /* ---------- Bulk requests (caterers, restaurants, events) ---------- */
@@ -1729,6 +1732,7 @@ function mShops(){var M={};GM.redeemed.forEach(function(v){var s=M[v.shop]||(M[v
 function mSum(L,k){return L.reduce(function(t,x){return t+(+x[k]||0)},0)}
 function mCell(tr,cls,t,sub){var d=el("td",cls||"",t);if(sub)d.appendChild(el("span","mu",sub));tr.appendChild(d);return d}
 function renderMoney(){var O=GM.orders,S=mShops(),paid=mSum(O,"total_ugx"),kg=mSum(O,"kg"),out=mSum(S,"ugx"),okg=mSum(S,"kg"),ok=O.filter(function(o){return o.matched_at}),K=$("m-kpis");
+  if(DEMO&&/[?&]own\b/.test(location.search))GM.own={Bukoto:10850,Ntinda:10850};
   $("ct-v").textContent=mSum(O,"n")||"";$("ct-p").textContent=O.length||"";$("ct-s").textContent=S.length||"";K.innerHTML="";
   [["Paid by customers",paid,plural(O.length,"order")+", "+num(kg)+" kg"],["Found on the statement",mSum(ok,"total_ugx"),ok.length+" of "+plural(O.length,"payment")],["Chicken handed out",out,num(okg)+" kg from "+plural(GM.redeemed.length,"voucher")],["Still to be collected",paid-out,num(kg-okg)+" kg"]].forEach(function(x){var d=el("div","kpi"),b=el("b","");d.appendChild(el("small","",x[0]));b.appendChild(el("small","","UGX"));b.appendChild(document.createTextNode(ugx(x[1])));d.appendChild(b);d.appendChild(el("span","",x[2]));K.appendChild(d)});
   var B=$("m-rows");B.innerHTML="";O.forEach(function(o){var tr=el("tr"),t=el("td"),k=tick(!!o.matched_at,o.matched_at?"On the statement, ticked by "+(o.matched_by||"")+" "+vwhen(o.matched_at):"Mark "+o.txn_id+" as found on the statement");t.appendChild(k);tr.appendChild(t);
@@ -1737,12 +1741,12 @@ function renderMoney(){var O=GM.orders,S=mShops(),paid=mSum(O,"total_ugx"),kg=mS
     var x=el("td","nw");x.appendChild(el("span","net net-"+(o.network==="airtel"?"a":"m"),onet(o.network)));x.appendChild(document.createTextNode(o.txn_id||""));x.appendChild(copyBtn(o.txn_id||"","Copy transaction ID"));tr.appendChild(x);
     mCell(tr,"nw",vwhen(o.decided_at),"by "+(o.decided_by||""));mCell(tr,"num nw",num(o.red_n)+" of "+num(o.n));mCell(tr,"num nw",num(o.kg-o.red_kg)+" kg");ml(tr,num(o.red_n)+" of "+plural(o.n,"voucher")+" used, "+num(o.kg-o.red_kg)+" kg left. Confirmed "+vwhen(o.decided_at)+(o.decided_by?" by "+o.decided_by:"")+".");B.appendChild(tr)});
   if(!O.length){var e0=el("tr"),d0=el("td","empty","No confirmed payments yet.");d0.colSpan=7;e0.appendChild(d0);B.appendChild(e0)}
-  var R=$("ms-rows");R.innerHTML="";S.forEach(function(s){var tr=el("tr");mCell(tr,"",rxShopL(s.shop)).style.fontWeight="500";mCell(tr,"num",num(s.n));mCell(tr,"num",num(s.kg));mCell(tr,"num nw","UGX "+ugx(s.ugx));mCell(tr,"nw",vwhen(s.at));ml(tr,plural(s.n,"voucher")+", "+plural(s.kg,"pack")+". Last "+vwhen(s.at)+".");R.appendChild(tr)});
+  var R=$("ms-rows");R.innerHTML="";S.forEach(function(s){var tr=el("tr");mCell(tr,"",rxShopL(s.shop)).style.fontWeight="500";mCell(tr,"num",num(s.n));mCell(tr,"num",num(s.kg));var ow=(GM.own||{})[s.shop];mCell(tr,"num nw","UGX "+ugx(s.ugx),ow?"Unbranded: UGX "+ugx(s.kg*ow):"");mCell(tr,"nw",vwhen(s.at));ml(tr,plural(s.n,"voucher")+", "+plural(s.kg,ow?"unbranded pack":"pack")+". Last "+vwhen(s.at)+".");R.appendChild(tr)});
   if(S.length){var tt=el("tr","tot");mCell(tt,"","All shops");mCell(tt,"num",num(mSum(S,"n")));mCell(tt,"num",num(okg));mCell(tt,"num nw","UGX "+ugx(out));mCell(tt,"","");ml(tt,plural(mSum(S,"n"),"voucher")+", "+plural(okg,"pack")+".");R.appendChild(tt)}else{var e1=el("tr"),d1=el("td","empty","No bought voucher has been redeemed yet.");d1.colSpan=5;e1.appendChild(d1);R.appendChild(e1)}
   /* a shop said it has no 1 kg pack for a customer who has paid */
   var P=$("m-out");P.innerHTML="";(GM.reports||[]).forEach(function(r){var c=el("div","at-c"),t=el("span","at-t"),b=el("button","btn ghost sm","Sorted");t.appendChild(el("b","",rxShopL(r.shop)+" has no 1 kg packs"));t.appendChild(el("span","sub","Reported"+(r.staff?" by "+r.staff:"")+", "+vwhen(r.at)));c.appendChild(t);b.type="button";b.style.marginLeft="auto";b.onclick=function(){b.disabled=true;rpc("feast_admin_gift_report_clear",{p_shop:r.id}).then(function(){GM.reports=GM.reports.filter(function(x){return x!==r});SIG.money="";renderMoney()}).catch(function(e){b.disabled=false;toast(e.message,true)})};c.appendChild(b);P.appendChild(c)})}
 $("m-csv").onclick=function(){if(!GM)return;dlCsv([["Bought by","Phone","Paid UGX","Network","Transaction ID","Paid from","Confirmed","Confirmed by","On statement","Vouchers","Vouchers used","Kg paid for","Kg collected","Kg still to collect"]].concat(GM.orders.map(function(o){return [csvT(o.buyer),{raw:o.phone},o.total_ugx,onet(o.network),{raw:o.txn_id},{raw:o.payer_phone},vwhen(o.decided_at),csvT(o.decided_by),o.matched_at?"Yes":"No",o.n,o.red_n,o.kg,o.red_kg,o.kg-o.red_kg]})),"bought-voucher-payments")};
-$("ms-csv").onclick=function(){if(!GM)return;dlCsv([["Redeemed","Shop","Code","1 kg packs","Worth UGX","Bought by","For","Redeemed by"]].concat(GM.redeemed.map(function(v){return [vwhen(v.at),csvT(v.shop),v.code,v.kg,v.ugx,csvT(v.buyer),csvT(v.recipient),csvT(v.staff)]})),"bought-vouchers-by-shop")};
+$("ms-csv").onclick=function(){if(!GM)return;dlCsv([["Redeemed","Shop","Code","1 kg packs","Customer paid UGX","Bought by","For","Redeemed by","Unbranded value UGX"]].concat(GM.redeemed.map(function(v){return [vwhen(v.at),csvT(v.shop),v.code,v.kg,v.ugx,csvT(v.buyer),csvT(v.recipient),csvT(v.staff),(GM.own||{})[v.shop]?v.kg*GM.own[v.shop]:""]})),"bought-vouchers-by-shop")};
 function cshown(){var q=$("cq").value.trim().toLowerCase();
   return CODES.filter(function(c){return (CST==="all"||(CST==="valid"?!c.redeemed_at:!!c.redeemed_at))&&(CKG==="all"||String(c.kg)===CKG)&&(!q||c.code.toLowerCase().indexOf(q)>-1||(c.buyer||"").toLowerCase().indexOf(q)>-1||(c.recipient||"").toLowerCase().indexOf(q)>-1)})}
 function renderCodes(){
@@ -1958,10 +1962,15 @@ function rxAny(){var open=RCF.status==="open";return !!(RCF.size||RCF.q||rxHas(R
 function dshortd(day){return new Date(day+"T12:00:00+03:00").toLocaleDateString("en-GB",{timeZone:"Africa/Kampala",day:"numeric",month:"short"})}
 function rxPeriodS(){var k=rxRangeKey();return k?rxPeriodL():RCF.from&&RCF.to?(RCF.from===RCF.to?dshortd(RCF.from):(RCF.from.slice(0,7)===RCF.to.slice(0,7)?+RCF.from.slice(8):dshortd(RCF.from))+" – "+dshortd(RCF.to)):RCF.from?"From "+dshortd(RCF.from):"Up to "+dshortd(RCF.to)}
 function rxTop3(T,label,rows,none){var d=el("div","kpi rx-top3");d.appendChild(el("small","",label));if(!rows.length){d.appendChild(el("p","",none));T.appendChild(d);return}var ol=el("ol");rows.slice(0,3).forEach(function(r,i){var li=el("li");li.appendChild(el("i","",(i+1)+"."));li.appendChild(el("b","",r[0]));li.appendChild(el("em","",r[1]));li.title=r[0]+": "+r[1];ol.appendChild(li)});d.appendChild(ol);T.appendChild(d)}
+/* what the figures cannot say by themselves, right under the figures */
+function rxNote(n){return (RC.notes||[]).filter(function(x){return x.shop===n})[0]}
+function rxOwn(s){var o=(rxNote(s.shop)||{}).own;return o?{kg:s.kg,ugx:s.kg*o,at:o}:null}
+function rxNotes(shops){var D=$("rx-notes"),L=shops.filter(function(s){return rxNote(s.shop)}).sort(function(a,b){return a.shop.localeCompare(b.shop)}),B=D.lastElementChild;D.hidden=!L.length;D.firstElementChild.textContent=L.length===1?"Note on "+L[0].shop:"Notes on "+L.length+" shops";B.innerHTML="";
+  L.forEach(function(s){var d=el("div","rn"),o=rxOwn(s),t=rxNote(s.shop).text;d.appendChild(el("b","",rxShopL(s.shop)));if(t)d.appendChild(el("p","",t));if(o)d.appendChild(el("em","",num(o.kg)+" kg redeemed × UGX "+ugx(o.at)+" = UGX "+ugx(o.ugx)));B.appendChild(d)})}
 function rxShops(F){var by={},only=rxHas(RCF.shops);RC.shops.forEach(function(n){if(!only||RCF.shops[n])by[n]={shop:n,n5:0,n2:0,n:0,kg:0,last:0}});
   F.forEach(function(v){var s=by[v.shop]||(by[v.shop]={shop:v.shop,n5:0,n2:0,n:0,kg:0,last:0});s["n"+v.kg]++;s.n++;s.kg+=v.kg;if(v.at>s.last)s.last=v.at});return Object.keys(by).map(function(k){return by[k]})}
 function rxPeriodL(){var k=rxRangeKey();return k==="all"?"All time":k==="today"?"Today":k==="yday"?"Yesterday":k==="7"?"Last 7 days":RCF.from&&RCF.to?(RCF.from===RCF.to?dlabel(RCF.from):dlabel(RCF.from)+" to "+dlabel(RCF.to)):RCF.from?"From "+dlabel(RCF.from):"Up to "+dlabel(RCF.to)}
-function renderRecon(){var open=RCF.status==="open",F=rxBase().filter(rxMatch),kg=F.reduce(function(s,v){return s+v.kg},0),n5=F.filter(function(v){return v.kg===5}).length,per=rxPeriodL(),rk=rxRangeKey();
+function renderRecon(){if(DEMO&&/[?&]own\b/.test(location.search)){RC.notes=[{shop:"Ntinda",own:10850,text:"This shop uses its own unbranded packs, so nothing is delivered here. Customers are told and agree before redeeming."},{shop:"Kajjansi",own:null,text:"5K-042 was served from shop stock, then replaced from the delivery. It has been deducted."}]}var open=RCF.status==="open",F=rxBase().filter(rxMatch),kg=F.reduce(function(s,v){return s+v.kg},0),n5=F.filter(function(v){return v.kg===5}).length,per=rxPeriodL(),rk=rxRangeKey();
   [].forEach.call(document.querySelectorAll("#rx-status .ptab"),function(c){c.setAttribute("aria-selected",c.dataset.f===RCF.status)});
   $("rx-c-shop").hidden=$("rx-c-day").hidden=open;$("rx-body").classList.toggle("rx-openv",open);$("rx-t-list").classList.toggle("rx-open",open);$("rx-t-list").style.minWidth=open?"":"780px";$("rx-reset").hidden=!rxAny();if(RXMORE)RXMORE();
   if(open&&/^(at|shop|code|redeemed_name)$/.test(RCS.list.k))RCS.list={k:"issuer",d:1};if(!open&&RCS.list.k==="issuer"&&RCS.list.auto)RCS.list={k:"at",d:-1};
@@ -1985,10 +1994,10 @@ function renderRecon(){var open=RCF.status==="open",F=rxBase().filter(rxMatch),k
     tile(T,"Still to be redeemed",num(leftKg)+" kg",num(left)+" of "+num(iss)+" vouchers · until 31 Jan 2027");
     /* by shop */
     var B=$("rx-shop");B.innerHTML="";var rank={};shops.slice().sort(function(a,b){return b.kg-a.kg||b.n-a.n||a.shop.localeCompare(b.shop)}).forEach(function(s,i){rank[s.shop]=i+1});
-    rxSorted(shops,RCS.shop).forEach(function(s){var on=!!RCF.shops[s.shop],tr=el("tr","rx-pick"+(s.n?"":" rx-zero")+(on?" rx-on":"")),td=el("td"),nm=el("div","shop-n");nm.appendChild(el("span","rx-rank",s.n?rank[s.shop]+".":""));nm.appendChild(document.createTextNode(rxShopL(s.shop)));td.appendChild(nm);tr.appendChild(td);
+    rxSorted(shops,RCS.shop).forEach(function(s){var on=!!RCF.shops[s.shop],tr=el("tr","rx-pick"+(s.n?"":" rx-zero")+(on?" rx-on":"")),td=el("td"),nm=el("div","shop-n");nm.appendChild(el("span","rx-rank",s.n?rank[s.shop]+".":""));nm.appendChild(document.createTextNode(rxShopL(s.shop)));if(rxNote(s.shop))nm.insertAdjacentHTML("beforeend",NTI);td.appendChild(nm);tr.appendChild(td);
       [s.n5,s.n2,s.n,s.kg].forEach(function(x){tr.appendChild(el("td","num",num(x)))});var sc=el("td","nw"),pc=kg?Math.round(s.kg/kg*100):0;sc.appendChild(rxBar(pc));sc.appendChild(document.createTextNode(pc+"%"));tr.appendChild(sc);
       tr.appendChild(el("td","nw",s.last?vwhen(s.last):"–"));rxPick(tr,on,function(){if(RCF.shops[s.shop])delete RCF.shops[s.shop];else RCF.shops[s.shop]=1;rxChanged(true)});B.appendChild(tr)});
-    if(!shops.length)rxEmpty(B,7,"No shops match.");else{var tt=el("tr","tot");tt.appendChild(el("td","","Total"));[n5,F.length-n5,F.length,kg].forEach(function(x){tt.appendChild(el("td","num",num(x)))});tt.appendChild(el("td"));tt.appendChild(el("td"));B.appendChild(tt)}fold("rx-shop");
+    if(!shops.length)rxEmpty(B,7,"No shops match.");else{var tt=el("tr","tot");tt.appendChild(el("td","","Total"));[n5,F.length-n5,F.length,kg].forEach(function(x){tt.appendChild(el("td","num",num(x)))});tt.appendChild(el("td"));tt.appendChild(el("td"));B.appendChild(tt)}fold("rx-shop");rxNotes(shops);
     /* by day */
     var D=$("rx-day");D.innerHTML="";var bd={};F.forEach(function(v){var d=bd[v.day]||(bd[v.day]={day:v.day,n:0,kg:0});d.n++;d.kg+=v.kg});
     var days=Object.keys(bd).map(function(k){return bd[k]}),mx=days.reduce(function(m,d){return Math.max(m,d.kg)},0);
@@ -2017,7 +2026,7 @@ $("rx-q").oninput=function(){RCF.q=this.value.trim();rxChanged(false)};
 $("rx-prev").onclick=function(){RCPAGE--;renderRecon();toTop("rx-list-card")};$("rx-next").onclick=function(){RCPAGE++;renderRecon();toTop("rx-list-card")};
 $("rx-csv").onclick=function(){var open=RCF.status==="open",L=rxSorted(rxBase().filter(rxMatch),RCS.list),rows=open?[["Gift kg","Voucher No.","Given out by","Given to","Status"]].concat(L.map(function(v){return [v.kg,v.vno,csvT(v.issuer),csvT(v.given_to),"Not yet redeemed"]})):
   [["Redeemed","Shop","Gift kg","Code","Voucher No.","Given out by","Given to","Redeemed by","Via"]].concat(L.map(function(v){return [vwhen(v.redeemed_at),csvT(v.shop),v.kg,v.code,v.vno,csvT(v.issuer),csvT(v.given_to),csvT(v.redeemed_name),csvT(v.redeemed_via)]}));dlCsv(rows,open?"partner-vouchers-not-yet-redeemed":"partner-vouchers-redeemed")};
-$("rx-csv-shop").onclick=function(){var F=RC.redeemed.filter(rxMatch),rows=[["Shop","5 kg vouchers","2 kg vouchers","Vouchers","Total kg","Last redeemed"]].concat(rxSorted(rxShops(F),RCS.shop).map(function(s){return [csvT(s.shop),s.n5,s.n2,s.n,s.kg,s.last?vwhen(s.last):""]}));dlCsv(rows,"partner-vouchers-by-shop")};
+$("rx-csv-shop").onclick=function(){var F=RC.redeemed.filter(rxMatch),rows=[["Shop","5 kg vouchers","2 kg vouchers","Vouchers","Total kg","Last redeemed","Unbranded price per kg UGX","Unbranded value UGX","Note"]].concat(rxSorted(rxShops(F),RCS.shop).map(function(s){var o=rxOwn(s),t=rxNote(s.shop);return [csvT(s.shop),s.n5,s.n2,s.n,s.kg,s.last?vwhen(s.last):"",o?o.at:"",o?o.ugx:"",csvT(t&&t.text||"")]}));dlCsv(rows,"partner-vouchers-by-shop")};
 
 /* ---------- Side sheet: one place for the details behind a card ---------- */
 var SH={dirty:null};
@@ -2049,7 +2058,9 @@ var S_L={out:"Run out",low:"Running low",nc:"No figures yet"};
 /* "run out" is a recorded zero; when the record says there are packs but the shop says none, say who is speaking */
 function shopLab(s){var t=shopState(s);return t==="out"&&!PACKS.some(function(p){return s.stock[p]&&s.stock[p].qty<=0})?"Reported finished":S_L[t]||""}
 function noFig(s){return shopState(s)==="nc"||PACKS.every(function(p){return !s.stock[p]})}
-function loadStock(q){return rpc("feast_admin_stock").then(function(r){var sm=same("stock",r);sBadge(r);if(sm&&q&&STK)return ready("stock");STK=r;paint("stock",renderStock,q);ready("stock")}).catch(function(e){fail("stock",e,q)})}
+function loadStock(q){return rpc("feast_admin_stock").then(function(r){var sm=same("stock",r);splitOwn(r);sBadge(r);if(sm&&q&&STK)return ready("stock");STK=r;paint("stock",renderStock,q);ready("stock")}).catch(function(e){fail("stock",e,q)})}
+/* shops that serve vouchers from their own packs are kept apart: nothing is delivered to them, so they never count as short */
+function splitOwn(r){if(!r.own){r.own=r.shops.filter(function(s){return s.own});r.shops=r.shops.filter(function(s){return !s.own})}return r}
 function sBadge(r){var n=r.shops.filter(function(s){return s.out.length}).length,b=$("s-badge");b.textContent=n;b.hidden=!n}
 $("s-refresh").onclick=function(){need("stock")};
 function meter(P,p,o){var d=el("div","mt"),l=el("div","mt-l"),n=el("div","mt-n"),b=el("div","mt-b"),i=el("i"),pc=o.need?Math.min(100,o.at/o.need*100):100;l.appendChild(el("b","",p+" kg packs"));
@@ -2067,7 +2078,9 @@ function sRows(){var B=$("s-rows"),q=$("s-q").value.trim().toLowerCase(),rk={out
   var A=L.filter(function(s){return shopState(s)!=="nc"}),N=L.filter(function(s){return shopState(s)==="nc"});
   function grid(l,cls){if(!l.length)return;var g=el("div","gr"+cls);l.forEach(function(s){g.appendChild(sCard(s))});B.appendChild(g)}
   grid(A,"");if(N.length){if(A.length)B.appendChild(el("h2","gr-h","No figures yet"));grid(N," gr-n")}
-  if(!L.length)B.appendChild(el("div","gr-e","No shop matches “"+$("s-q").value.trim()+"”."))}
+  var O=SF==="all"?(STK.own||[]).filter(function(s){return !q||s.name.toLowerCase().indexOf(q)>-1}):[];
+  if(O.length){B.appendChild(el("h2","gr-h","Uses its own packs"));var og=el("div","gr gr-n gr-o");O.forEach(function(s){var c=el("button","gc nc"),h=el("span","gc-h"),b=el("b","",s.name);c.type="button";if(s.note)b.insertAdjacentHTML("beforeend",NTI);h.appendChild(b);h.appendChild(el("em","",num(s.own.kg)+" × 1 kg"));c.appendChild(h);c.onclick=function(){openOwn(s)};og.appendChild(c)});B.appendChild(og)}
+  if(!L.length&&!O.length)B.appendChild(el("div","gr-e","No shop matches “"+$("s-q").value.trim()+"”."))}
 var NTI='<svg class="nti" viewBox="0 0 24 24" role="img" aria-label="Has a note" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8.5 9h7M8.5 13h3"/></svg>';
 /* one note per shop, for anything the figures cannot explain by themselves */
 function noteBox(B,s){var W=el("div"),ed=null;B.appendChild(W);
@@ -2113,6 +2126,10 @@ function renderAdvice(){var P=$("s-adv"),A=stkAdvice(STK,ADH);P.innerHTML="";P.h
     r.items.forEach(function(x){w.appendChild(el("span",x.left!=null&&x.left<1.5?"hot":"",leftTxt(x)));if(x.from)w.appendChild(el("small","",x.from+" can spare "+num(x.fromN)))});b.appendChild(w);
     r.items.forEach(function(x){s.appendChild(el("b",hot?"hot":"",(x.q==null?"Needs ":"Send ")+num(x.send)+" × "+x.p+" kg"))});b.appendChild(s);b.onclick=function(){openStock(r.s)};L.appendChild(b)});P.appendChild(L);
   if(A.rows.length>4){var m=el("button","link av-m",ADALL?"Show fewer":"Show all "+A.rows.length+" shops");m.type="button";m.onclick=function(){ADALL=!ADALL;renderAdvice()};P.appendChild(m)}}
+/* a shop on its own packs: what it has given out for partner vouchers, at its own price */
+function openOwn(s){var B=sheet(shopLabel(s.name),"Uses its own unbranded packs").B;SH.dirty=noteBox(B,s);
+  [["1 kg packs given out","For partner vouchers",num(s.own.kg)],["Worth","At UGX "+ugx(s.own.ugx)+" per kg","UGX "+ugx(s.own.kg*s.own.ugx)]].forEach(function(r){var d=el("div","pr"),x=el("div");x.appendChild(el("b","",r[0]));x.appendChild(el("span","now",r[1]));d.appendChild(x);d.appendChild(el("span","v",r[2]));B.appendChild(d)});
+  var L=STK.moves.filter(function(m){return m.shop===s.name}).slice(0,20);if(L.length)B.appendChild(el("h3","","History"));L.forEach(function(m){evRow(B,"Voucher "+m.ref+(m.kind==="undo"?" undone":" redeemed"),[m.by?"by "+m.by:"",vwhen(m.at)].filter(Boolean).join(", "),plural(m.pack,"pack"),"")})}
 /* one shop: what it has, and for people who keep the stock, a delivery or a count */
 function openStock(s,mode,fromPick){var last=PACKS.map(function(p){return s.stock[p]&&s.stock[p].at}).filter(Boolean).sort().pop(),S=sheet(shopLabel(s.name),last?"Last change "+vwhen(last):"No figures yet"),B=S.B,F=S.F,V={},req=null,sig="";
   if(s.out.length)B.appendChild(el("p","sh-n",s.out.map(function(o){return o.pack+" kg reported finished"+(o.name?" by "+o.name:"")+", "+vwhen(o.at)}).join(". ")+"."));
@@ -2182,7 +2199,7 @@ $("s-msg").onclick=function(){var b=this;b.disabled=true;loadStock().then(functi
 
 /* ---------- Voucher overview: every partner voucher in one picture, then who gave them out ---------- */
 var GLR=null;
-function loadGlance(q){if(!q&&AT.glance)$("v-glance").classList.add("loading");return Promise.all([rpc("feast_admin_recon"),rpc("feast_admin_stock"),rpc("feast_admin_oversight")]).then(function(r){$("v-glance").classList.remove("loading");$("g-upd").textContent=hm();
+function loadGlance(q){if(!q&&AT.glance)$("v-glance").classList.add("loading");return Promise.all([rpc("feast_admin_recon"),rpc("feast_admin_stock"),rpc("feast_admin_oversight")]).then(function(r){$("v-glance").classList.remove("loading");splitOwn(r[1]);$("g-upd").textContent=hm();
     if(!(same("glance",r)&&q))paint("glance",function(){renderGlance(r[0],r[1],r[2])},q);ready("glance")}).catch(function(e){$("v-glance").classList.remove("loading");fail("glance",e,q)})}
 $("g-refresh").onclick=function(){need("glance")};
 var G_I={box:'<path d="M3.500 7.500L12 3l8.500 4.500v9L12 21l-8.500-4.500zM3.500 7.500L12 12l8.500-4.500M12 12v9"/>',eye:'<path d="M2.500 12s3.500-6.500 9.500-6.500 9.500 6.500 9.500 6.500-3.500 6.500-9.500 6.500S2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',send:'<path d="M21 4L10.500 14.500M21 4l-6.500 17-4-6.500L4 10.500z"/>'};
@@ -2402,7 +2419,7 @@ function demoP(){if(demoP.P)return demoP.P;var AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456
   P.v[0].issued_to="Stanbic Bank – Mary (Finance)";P.v[0].print_to="Mary, Stanbic Bank";P.v[2].print_to="Florence, Victoria Resort Hotel Entebbe Ltd(Protea)";P.v[1].redeemed_at="2026-12-22T08:15:00Z";P.v[1].shop="Ntinda";P.v[1].redeemed_name="Sarah";P.v[1].redeemed_via="shop";P.v[12].redeemed_at="2026-12-23T10:40:00Z";P.v[12].shop="Bukoto";P.v[12].redeemed_name="Joan";P.v[12].redeemed_via="shop";P.v[3].voided_at="2026-12-21T09:00:00Z";
   return demoP.P=P}
 function demoS(){if(demo.st)return demo.st;feast_s();var now=Date.now();function at(h){return new Date(now-h*3600000).toISOString()}
-  demo.st={can_edit:/^(admin|stock)$/.test(demo.me.role),need:{5:48,2:266},shops:demo.s.filter(function(x){return x.active}).map(function(x,i){return {id:x.id,name:x.name,internal:false,stock:/[?&]nostock\b/.test(location.search)||i>7?{}:{5:{qty:[6,0,3,8,1,4,-1,5][i],at:at(i+1)},2:{qty:[14,9,0,22,12,2,7,18][i],at:at(i+2)}},out:i===2||i===9?[{pack:5,at:at(1),name:"Sarah"}]:[]}}),
+  demo.st={can_edit:/^(admin|stock)$/.test(demo.me.role),need:{5:48,2:266},shops:demo.s.filter(function(x){return x.active}).map(function(x,i){return {id:x.id,name:x.name,internal:false,own:/[?&]own\b/.test(location.search)&&x.name==="Wandegeya"?{ugx:10850,kg:22}:null,note:/[?&]own\b/.test(location.search)&&/Wandegeya|Kajjansi/.test(x.name)?{text:"This shop uses its own unbranded packs, so nothing is delivered here. Customers are told and agree before redeeming.",by:"Charles",at:at(3)}:null,stock:/[?&]nostock\b/.test(location.search)||i>7?{}:{5:{qty:[6,0,3,8,1,4,-1,5][i],at:at(i+1)},2:{qty:[14,9,0,22,12,2,7,18][i],at:at(i+2)}},out:i===2||i===9?[{pack:5,at:at(1),name:"Sarah"}]:[]}}),
     moves:[{at:at(.4),shop:"Bugolobi",pack:5,kind:"redeem",delta:-1,after:6,ref:"5K-012",by:"Patricia"},{at:at(1),shop:"Bugolobi",pack:5,kind:"in",delta:5,after:7,ref:null,by:"Joel"},{at:at(2),shop:"Bukoto",pack:2,kind:"count",delta:-2,after:9,ref:null,by:"Joel"},{at:at(3),shop:"Kisasi",pack:2,kind:"redeem",delta:-1,after:null,ref:"2K-065",by:"Solomy"}]};return demo.st}
 var DSLOW=DEMO&&+(/[?&]slow=(\d+)/.exec(location.search)||[])[1]||0,DFAIL=DEMO&&(/[?&]fail=([\w,]+)/.exec(location.search)||[])[1]||"";
 function demo(fn,a){if(DFAIL&&DFAIL.split(",").indexOf(fn)>-1)return new Promise(function(ok,no){setTimeout(function(){var e=new Error("No connection. Check your internet, then try again.");e.offline=true;no(e)},DSLOW)});var names=["Bugolobi","Bukoto","Gayaza","Gulu","Kabalagala","Kajjansi","Kansanga","Kireka","Kisasi","Kitebi","Ntinda","Wandegeya"];
