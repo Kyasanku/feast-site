@@ -778,6 +778,8 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet .2s cubic-
 .pr{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.pr>div:first-child{flex:1;min-width:0}.pr>div:first-child b{display:block;font-size:17px;font-weight:550;letter-spacing:-.01em}.pr .now{color:var(--mute);font-size:13px}.pr .now.chg{color:var(--ok);font-weight:500}.pr>.v{font-size:26px;font-weight:550;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.pr>.v.out{color:var(--red-d)}.pr>.v.low{color:var(--warn)}.pr>.v.nc{color:var(--mute);font-size:14px;font-weight:400;letter-spacing:0}
 .stp{display:flex;align-items:center;border:1px solid var(--ln2);border-radius:11px;overflow:hidden}.stp:focus-within{border-color:var(--blue)}.stp button{width:46px;height:48px;font-size:22px;font-weight:400;color:var(--blue);line-height:1}.stp button:hover{background:var(--b1)}.stp button:disabled{color:var(--ph)}.stp input{width:58px;height:48px;border:0;background:none;text-align:center;font-size:19px;font-weight:550;font-variant-numeric:tabular-nums;outline:0}.stp input::placeholder{color:var(--ph);font-weight:400}
 .sh-n{background:var(--r1);color:var(--red-d);border-radius:10px;padding:11px 14px;margin-bottom:14px;font-size:13.5px;font-weight:500}
+.sh-nt{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.5}.sh-nt p{white-space:pre-line;overflow-wrap:anywhere;text-wrap:pretty}.sh-nt .sub{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}.sh-nt .link,.sh-ad{min-height:32px}.sh-ad{margin-bottom:8px}.sh-nt textarea{width:100%;min-height:112px;resize:vertical;font:inherit;font-size:16px;line-height:1.45;padding:10px 12px}.sh-nt .nb{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.gc-h .nti{width:14px;height:14px;margin-left:6px;vertical-align:-2px;color:var(--mute)}
 .sh-b h3{font-size:14px;font-weight:550;margin:28px 0 4px}.sh-b h3:first-child{margin-top:4px}.sh-b h3 span{font-weight:400;color:var(--mute);margin-left:6px}
 .ev{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.ev>div{flex:1;min-width:0}.ev b{display:block;font-weight:500}.ev .sub{display:block;font-size:12.5px;margin-top:1px}.ev .d{font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}.ev .d.up{color:var(--ok)}.ev .d.ok{color:var(--ok);font-size:13px}.ev .d.no{color:var(--mute);font-weight:400;font-size:13px}
 .pkr{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);font-weight:500;font-size:15px}.pkr:hover b{color:var(--blue)}.pkr b{font-weight:550}.pkr span{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
@@ -2066,7 +2068,17 @@ function sRows(){var B=$("s-rows"),q=$("s-q").value.trim().toLowerCase(),rk={out
   function grid(l,cls){if(!l.length)return;var g=el("div","gr"+cls);l.forEach(function(s){g.appendChild(sCard(s))});B.appendChild(g)}
   grid(A,"");if(N.length){if(A.length)B.appendChild(el("h2","gr-h","No figures yet"));grid(N," gr-n")}
   if(!L.length)B.appendChild(el("div","gr-e","No shop matches “"+$("s-q").value.trim()+"”."))}
-function sCard(s){var st=shopState(s),c=el("button","gc "+st),h=el("span","gc-h");c.type="button";h.appendChild(el("b","",s.name));if(st&&st!=="nc")h.appendChild(el("em",st,shopLab(s)));c.appendChild(h);
+var NTI='<svg class="nti" viewBox="0 0 24 24" role="img" aria-label="Has a note" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8.5 9h7M8.5 13h3"/></svg>';
+/* one note per shop, for anything the figures cannot explain by themselves */
+function noteBox(B,s){var W=el("div"),ed=null;B.appendChild(W);
+  function view(){ed=null;W.innerHTML="";var n=s.note;
+    if(!n){if(STK.can_edit){var a=el("button","link sh-ad","Add a note");a.type="button";a.onclick=edit;W.appendChild(a)}return}
+    var d=el("div","sh-nt"),f=el("div","sub");d.appendChild(el("p","",n.text));f.appendChild(el("span","",[n.by,vwhen(n.at)].filter(Boolean).join(", ")));if(STK.can_edit){var e=el("button","link","Edit note");e.type="button";e.onclick=edit;f.appendChild(e)}d.appendChild(f);W.appendChild(d)}
+  function edit(){W.innerHTML="";var d=el("div","sh-nt"),t=el("textarea","in"),b=el("div","nb"),c=el("button","btn ghost sm","Cancel"),k=el("button","btn sm","Save note"),was=s.note?s.note.text:"";t.maxLength=500;t.value=was;t.setAttribute("aria-label","Note about "+shopLabel(s.name));c.type=k.type="button";ed=function(){return t.value.trim()!==was};c.onclick=view;
+    k.onclick=function(){var v=t.value.trim();if(v===was)return view();k.disabled=c.disabled=true;rpc("feast_admin_stock_note",{p_shop:s.id,p_note:v}).then(function(){s.note=v?{text:v,by:ME.name,at:new Date().toISOString()}:null;view();sRows();toast(v?"Note saved":"Note removed");SIG.stock=""}).catch(function(e){k.disabled=c.disabled=false;toast(e.message,true)})};
+    b.appendChild(c);b.appendChild(k);d.appendChild(t);d.appendChild(b);W.appendChild(d);t.focus()}
+  view();return function(){return !!(ed&&ed())}}
+function sCard(s){var st=shopState(s),c=el("button","gc "+st),h=el("span","gc-h");c.type="button";var hb=el("b","",s.name);if(s.note)hb.insertAdjacentHTML("beforeend",NTI);h.appendChild(hb);if(st&&st!=="nc")h.appendChild(el("em",st,shopLab(s)));c.appendChild(h);
   if(st!=="nc"){var g=el("span","pk");PACKS.forEach(function(p){var k=s.stock[p],i=el("i",packTone(s,p));i.appendChild(el("b","",k?num(Math.max(0,k.qty)):packTone(s,p)==="out"?"0":"–"));i.appendChild(el("small","",p+" kg"));g.appendChild(i)});c.appendChild(g)}
   else if(STK.can_edit)h.appendChild(el("em","add","Add"));
   c.onclick=function(){openStock(s)};return c}
@@ -2106,6 +2118,7 @@ function openStock(s,mode,fromPick){var last=PACKS.map(function(p){return s.stoc
   if(s.out.length)B.appendChild(el("p","sh-n",s.out.map(function(o){return o.pack+" kg reported finished"+(o.name?" by "+o.name:"")+", "+vwhen(o.at)}).join(". ")+"."));
   var ad=stkAdvice(STK,ADH).rows.filter(function(r){return r.s.id===s.id})[0];if(ad)B.appendChild(el("p","sh-a","For the next "+ADH+" days: "+ad.items.map(function(x){return (x.q==null?"needs ":"send ")+num(x.send)+" × "+x.p+" kg"+(x.from?" ("+x.from+" can spare "+num(x.fromN)+")":"")}).join(", ")+"."));
   var neg=PACKS.filter(function(p){return s.stock[p]&&s.stock[p].qty<0});if(neg.length)B.appendChild(el("p","sh-n","More "+neg.map(function(p){return p+" kg"}).join(" and ")+" vouchers were redeemed than packs recorded. Count this shop again."));
+  var nDirty=noteBox(B,s);
   if(!STK.can_edit){PACKS.forEach(function(p){var k=s.stock[p],r=el("div","pr"),x=el("div");x.appendChild(el("b","",p+" kg"));r.appendChild(x);r.appendChild(el("span","v "+(k?packTone(s,p):"nc"),k?num(Math.max(0,k.qty)):"No figure"));B.appendChild(r)});hist();return}
   mode=mode||(shopState(s)==="nc"?"count":"in");
   var sg=el("div","sg"),mk=function(m,t){var b=el("button","",t);b.type="button";b.setAttribute("aria-pressed",mode===m);b.onclick=function(){if(mode!==m)openStock(s,m,fromPick)};sg.appendChild(b)};mk("in","Add a delivery");mk("count","Set the count");B.appendChild(sg);
@@ -2119,7 +2132,7 @@ function openStock(s,mode,fromPick){var last=PACKS.map(function(p){return s.stoc
     w.appendChild(mi);w.appendChild(i);w.appendChild(pl);r.appendChild(w);B.appendChild(r);draw()});
   function rows(){return PACKS.filter(function(p){return V[p]!=null&&(mode==="count"||+V[p]>0)}).map(function(p){return {shop:s.id,pack:p,qty:+V[p]}})}
   function bar(){var off=!rows().length;save.disabled=off;if(nx)nx.disabled=off}
-  SH.dirty=function(){return rows().some(function(r){var k=s.stock[r.pack];return mode==="in"||!k||k.qty!==r.qty})};
+  SH.dirty=function(){return nDirty()||rows().some(function(r){var k=s.stock[r.pack];return mode==="in"||!k||k.qty!==r.qty})};
   function go(then){var R=rows();if(R.some(function(r){return r.qty>2000}))return toast("Use a number from 0 to 2,000",true);
     /* the same id goes with a retry, so a delivery sent twice on a bad connection is added once */
     var g=JSON.stringify(R);if(g!==sig){sig=g;req=uuid()}var all=[].slice.call($("dlg-s").querySelectorAll("button,input")).filter(function(b){return !b.disabled&&b.id!=="sh-x"});all.forEach(function(b){b.disabled=true});
@@ -2456,6 +2469,7 @@ function demo(fn,a){if(DFAIL&&DFAIL.split(",").indexOf(fn)>-1)return new Promise
     else if(fn==="feast_admin_shop_keys"){feast_s();r=demo.s.map(function(s){var k=P.k[s.id]||{};return {id:s.id,name:s.name,active:s.active,has_pin:!!k.pin,given_at:k.given||null,updated_by:k.pin?"Charles":null,updated_at:k.pin?"2026-12-17T09:00:00Z":null,redeemed:P.v.filter(function(v){return v.shop===s.name}).length}})}
     else if(fn==="feast_admin_shop_set_pin"){if(Object.keys(P.k).some(function(id){return id!==a.p_shop&&P.k[id].pin===a.p_pin}))return Promise.reject(new Error("Another shop already uses that PIN. Choose a different one."));(P.k[a.p_shop]||(P.k[a.p_shop]={})).pin=a.p_pin;P.k[a.p_shop].given=null;r={ok:true}}}
   else if(fn==="feast_admin_stock"){r=demoS()}
+  else if(fn==="feast_admin_stock_note"){demoS().shops.forEach(function(x){if(x.id===a.p_shop)x.note=a.p_note?{text:a.p_note,by:ME.name,at:new Date().toISOString()}:null});r={ok:true}}
   else if(fn==="feast_admin_stock_save"){var DS=demoS();a.p_rows.forEach(function(x){var sh=DS.shops.filter(function(q){return q.id===x.shop})[0],k=sh.stock[x.pack],was=k?k.qty:0,q=a.p_mode==="in"?was+x.qty:x.qty;sh.stock[x.pack]={qty:q,at:new Date().toISOString()};sh.out=sh.out.filter(function(o){return o.pack!==x.pack});DS.moves.unshift({at:new Date().toISOString(),shop:sh.name,pack:x.pack,kind:a.p_mode,delta:q-was,after:q,ref:null,by:demo.me.name})});r={ok:true,saved:a.p_rows.length}}
   else if(fn==="feast_admin_oversight"){r={batches:demoP().b.map(function(b,i){return {issuer:b.issuer,created_at:b.created_at,sent_at:i?new Date().toISOString():null}}),bought:{n:18,red:2,packs:18,packs_red:2}}}
   else if(fn==="feast_admin_gift_funnel"){r={since:new Date(Date.now()-3*864e5).toISOString(),visit:412,start:96,pay:21,paid:3,sources:[{source:"fb",visit:203},{source:"wa",visit:121},{source:"direct",visit:64},{source:"tiktok_bio",visit:24}]}}
