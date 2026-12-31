@@ -14,6 +14,7 @@ index.html   the shop finder customers see
 gift.html    /gift - buy gift vouchers with Mobile Money (companies buying for staff use this too; /vouchers now redirects here)
 bulk.html    /bulk - caterers, restaurants, hotels and events request a callback for orders of 100 kg and above
 order.html   /order - the buyer's page where their vouchers appear once payment is confirmed
+season.js    the date the campaign ends. From midnight on 31 December 2026 (Kampala) the site is the shop finder only: prices, gifting and bulk requests switch off, redeeming stays open. The server uses the same date in api/_season.js. Add ?preview=after to a page to see it early
 px.js        Meta Pixel. Paste the Pixel ID at the top to switch it on
 admin.html   /admin - results per shop, gift orders, bulk requests, redeem vouchers, switch shops on/off, edit and add shops, manage admins (email sign-in)
 api/         small server functions that talk to the company database (Supabase project "Retail Audit", tables feast_shops, feast_events, feast_admins)

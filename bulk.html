@@ -7,11 +7,16 @@
 <meta name="description" content="Catering a wedding, party or event this season? Request a callback for Pearl Chicken bulk orders of 100 kg and above.">
 <meta name="theme-color" content="#C8102E">
 <link rel="icon" type="image/png" href="/favicon.png">
+<script src="/season.js"></script>
+<script>/* only if season.js did not arrive */window.SEASON||(window.SEASON={over:function(){return Date.now()>=1798750800000},shut:function(){return Date.now()>=1798754400000},clock:function(){},on:function(f){f()}},document.documentElement.classList.toggle("over",SEASON.over()))</script>
+<script>if(SEASON.over())document.documentElement.classList.add("shut")</script>
 <script src="/px.js"></script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+/* season.js switches these when the campaign ends */
+html:not(.over) .aft,html.over .fest{display:none!important}
 :root{--red:#C8102E;--red-d:#9E0B22;--blue:#003399;--yel:#FFCC00;--ink:#18181C;--mute:#6A6A75;--line:#E9E9EF}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#fff;-webkit-text-size-adjust:100%}
@@ -141,6 +146,11 @@ a.btn{text-align:center}
   .hq{border-top:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* after the campaign */
+html.shut .open-only{display:none!important}html:not(.shut) .shut-only{display:none!important}
+.closed{padding:8px 0 18px}.closed h2{font-size:clamp(20px,5.6vw,24px);font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.closed .c-i{background:#F6F6FA;border-radius:14px;padding:14px 16px;margin-top:10px}.closed .c-i:first-of-type{margin-top:16px}.closed .c-i b{display:block;font-size:15px;font-weight:800}.closed .c-i p{font-size:14px;font-weight:600;line-height:1.5;color:var(--mute);margin-top:3px;text-wrap:pretty}
+.closed .c-i a{color:var(--blue);font-weight:800;white-space:nowrap}.closed .btn{margin-top:18px}
 </style>
 </head>
 <body>
@@ -152,15 +162,25 @@ a.btn{text-align:center}
       <div class="endorse">A product of:<img src="bpul.png" alt="Biyinzika Poultry Uganda Limited"></div>
     </div>
     <div class="copy">
-      <div class="kicker">Caterers · Restaurants · Events</div>
+      <div class="shut-only"><div class="kicker">Caterers · Restaurants · Events</div>
+      <h1>Bulk requests <span>have closed.</span></h1>
+      <p class="lead">The festive bulk offer ended on 31 December.</p></div>
+      <div class="open-only"><div class="kicker">Caterers · Restaurants · Events</div>
       <h1>Feeding a crowd <span>this season?</span></h1>
-      <p class="lead">Huge discounts on Pearl Chicken orders above 100 kg. Tell us what you need and our team will call you back with the best offer.</p>
+      <p class="lead">Huge discounts on Pearl Chicken orders above 100 kg. Tell us what you need and our team will call you back with the best offer.</p></div>
     </div>
   </div>
 </header>
 
 <main class="card" id="card">
-  <form id="form" novalidate autocomplete="on">
+  <section class="closed shut-only">
+    <h2>We can still help</h2>
+    <div class="c-i"><b>Already sent a request?</b><p>Our team has it and will call you back.</p></div>
+    <div class="c-i"><b>Buying for your kitchen or event?</b><p>Call <a href="tel:+256741445826">0741 445 826</a> or visit a shop near you.</p></div>
+    <a class="btn b-red" href="/">Find your nearest shop</a>
+  </section>
+
+  <form class="open-only" id="form" novalidate autocomplete="on">
     <section class="sec" aria-labelledby="h-need">
       <h2 id="h-need">What do you need?</h2>
       <div class="fields">
@@ -339,6 +359,9 @@ $("form").addEventListener("submit",function(e){e.preventDefault();
     go.disabled=false;go.textContent="Request a callback";
     $("err").textContent=err&&err.api?err.message:"We could not send your request. Check your connection and try again."})});
 [].forEach.call(document.querySelectorAll("[data-px=call]"),function(a){a.addEventListener("click",function(){if(window.px)px("Contact",{content_name:"bulk_call"})})});
+/* When the campaign ends the page closes; a form someone has already started stays for one more hour. */
+var BEGUN=false;$("form").addEventListener("input",function(){BEGUN=true});$("form").addEventListener("click",function(e){if(e.target.closest("button"))BEGUN=true});
+SEASON.on(function(){var o=SEASON.over();if(o&&!SEASON.shut()&&(BEGUN||!$("done").hidden))return;document.documentElement.classList.toggle("shut",o&&$("done").hidden)});
 </script>
 </body>
 </html>

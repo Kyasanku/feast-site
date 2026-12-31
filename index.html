@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find your Pearl Chicken shop</title>
-<meta name="description" content="Bring Home the Feast. Find the Pearl Chicken shop nearest to you.">
+<meta name="description" content="Find the Pearl Chicken shop nearest to you, then call, WhatsApp or get directions.">
 <meta name="theme-color" content="#C8102E">
 <link rel="icon" type="image/png" href="/favicon.png">
+<script src="/season.js"></script>
+<script>/* only if season.js did not arrive */window.SEASON||(window.SEASON={over:function(){return Date.now()>=1798750800000},shut:function(){return Date.now()>=1798754400000},clock:function(){},on:function(f){f()}},document.documentElement.classList.toggle("over",SEASON.over()))</script>
 <script src="/px.js"></script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+/* season.js switches these when the campaign ends */
+html:not(.over) .aft,html.over .fest{display:none!important}
 :root{--red:#C8102E;--red-d:#9E0B22;--blue:#003399;--yel:#FFCC00;--ink:#18181C;--mute:#6A6A75;--line:#E9E9EF}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#1a0508}
@@ -27,6 +31,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(
 /* Hero */
 .hero{position:relative;flex:1 1 auto;min-height:0;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
 .hero .photo{position:absolute;inset:0;background:#5a0a16 url(hero.jpg) center 22%/cover no-repeat;transform:scale(1.04);animation:drift 16s ease-out forwards}
+.over .hero .photo{background-image:url(hero-day.jpg);background-position:center 0}
 @keyframes drift{to{transform:scale(1)}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,3,8,.62) 0%,rgba(30,3,8,0) 26%,rgba(200,16,46,0) 40%,rgba(200,16,46,.86) 70%,var(--red) 88%)}
 .top{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
@@ -118,6 +123,7 @@ h1 span{display:block;color:var(--yel)}
 .empty{padding:26px 14px;text-align:center;color:var(--mute);font-weight:600;font-size:14px}
 .empty a{color:var(--blue);font-weight:800}
 
+@media (max-width:899px){h1.aft,.app.has-result h1.aft{font-size:clamp(31px,min(6.2vh,11.8vw),52px);white-space:nowrap}}
 @media (max-height:600px){.sheet .sub{display:none}}
 @media (min-width:481px) and (max-width:899px){body{display:grid;place-items:center}.app{width:480px;height:min(100dvh,900px);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.5)}}
 
@@ -126,6 +132,7 @@ h1 span{display:block;color:var(--yel)}
   .app{max-width:none;width:100%;flex-direction:row;background:var(--red-d)}
   .hero{flex:1 1 0;min-width:0;justify-content:flex-end}
   .hero .photo{background-image:url(hero-wide.jpg);background-position:center 30%}
+  .over .hero .photo{background-image:url(hero-day.jpg);background-position:center 0}
   .hero:after{background:linear-gradient(90deg,rgba(158,11,34,0) 72%,rgba(158,11,34,.92) 100%),linear-gradient(180deg,rgba(30,3,8,.62) 0%,rgba(30,3,8,0) 28%,rgba(120,8,26,0) 46%,rgba(150,10,32,.8) 78%,rgba(158,11,34,.97) 100%)}
   /* Logo and endorsement both sit on the photo, as on the admin sign-in page. */
   .top{padding:clamp(22px,3.6vh,36px) clamp(32px,3.4vw,56px)}
@@ -176,15 +183,17 @@ h1 span{display:block;color:var(--yel)}
 <div class="app" id="app">
 
   <section class="hero">
-    <div class="photo" role="img" aria-label="A family sharing roast chicken at a Christmas table"></div>
+    <div class="photo" id="photo" role="img" aria-label="A family sharing roast chicken at the table"></div>
     <div class="top">
       <button class="logo-b" id="home" aria-label="Pearl Chicken, back to start"><img class="logo" src="logo.png" alt="Pearl Chicken"></button>
       <div class="endorse">A product of:<img src="bpul.png" alt="Biyinzika Poultry Uganda Limited"></div>
     </div>
     <div class="copy">
-      <div class="kicker">This December</div>
-      <h1>Bring Home <span>the Feast.</span></h1>
-      <div class="prices"><div class="price"><small>Whole chicken</small><span><b id="p-whole">UGX 10,500</b><i>PER KG</i></span></div><div class="price alt"><small>Breast fillet</small><span><b id="p-fillet">UGX 17,000</b><i>PER KG</i></span></div></div>
+      <div class="kicker fest">This December</div>
+      <h1 class="fest">Bring Home <span>the Feast.</span></h1>
+      <div class="kicker aft">Whole chicken, breast fillet and more</div>
+      <h1 class="aft">Fresh chicken <span>near you.</span></h1>
+      <div class="prices fest"><div class="price"><small>Whole chicken</small><span><b id="p-whole">UGX 10,500</b><i>PER KG</i></span></div><div class="price alt"><small>Breast fillet</small><span><b id="p-fillet">UGX 17,000</b><i>PER KG</i></span></div></div>
     </div>
   </section>
 
@@ -192,7 +201,7 @@ h1 span{display:block;color:var(--yel)}
     <!-- Start -->
     <div class="view" id="v-start">
       <h2>Find your nearest Pearl Chicken shop</h2>
-      <p class="sub">Fresh and frozen, all December.</p>
+      <p class="sub fest">Fresh and frozen, all December.</p><p class="sub aft">Then call, WhatsApp or get directions.</p>
       <div class="stack">
         <button class="btn b-blue" id="locate">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
@@ -231,7 +240,7 @@ h1 span{display:block;color:var(--yel)}
       <button class="change" id="change">Choose another shop</button>
     </div>
 
-    <a class="gift" href="/gift?src=home">
+    <a class="gift fest" href="/gift?src=home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10.500 3 6.500 3.200 7 5.600 7.300 7 12 7 12 7zM12 7c1.500-4 5.500-3.800 5 -1.400C16.700 7 12 7 12 7z"/></svg>
       <b>Send chicken as a gift</b><span>From UGX 13,800</span>
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
@@ -240,7 +249,7 @@ h1 span{display:block;color:var(--yel)}
       <div class="hq">
         <span>Need help?</span>
         <a href="tel:+256741445826" data-ev="hq_call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>0741 445 826</a>
-        <a href="https://wa.me/256760628769?text=Hi%20Pearl%20Chicken%2C%20I%20saw%20Bring%20Home%20the%20Feast." target="_blank" rel="noopener" data-ev="hq_whatsapp"><img class="wa-i" src="wa.png" alt="WhatsApp">0760 628 769</a>
+        <a href="https://wa.me/256760628769?text=Hi%20Pearl%20Chicken%2C%20I%20saw%20Bring%20Home%20the%20Feast." target="_blank" rel="noopener" id="hq-wa" data-ev="hq_whatsapp"><img class="wa-i" src="wa.png" alt="WhatsApp">0760 628 769</a>
       </div>
     </div>
   </div></section>
@@ -297,7 +306,7 @@ var LIVE=/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1/.t
 var SRC=(function(){try{var q=new URLSearchParams(location.search);return (q.get("utm_source")||q.get("src")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40)||null}catch(e){return null}})();
 var SID=(function(){try{var k="feast_sid",v=sessionStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12);sessionStorage.setItem(k,v)}return v}catch(e){return null}})();
 function track(ev,shop,product){if(window.px){if(ev==="nearest_shown"||ev==="shop_picked"||ev==="area_picked")px("FindLocation");else if(ev==="call"||ev==="whatsapp"||ev==="directions"||ev==="hq_call"||ev==="hq_whatsapp")px("Contact",{content_name:ev})}if(!LIVE)return;try{fetch("/api/track",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,shop_id:shop||null,product:product||null,source:SRC,session:SID})}).catch(function(){})}catch(e){}}
-if(LIVE){fetch("/api/shops").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;var list=d.shops||d;if(list&&list.length)SHOPS=list.map(function(x){return {id:x.id,name:x.name,lat:x.lat,lng:x.lng,phone:x.phone||"",pin:x.pin_confirmed}});setPrices(d.prices)}).catch(function(){});track("visit")}
+if(LIVE){fetch("/api/shops").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;var list=d.shops||d;if(list&&list.length)SHOPS=list.map(function(x){return {id:x.id,name:x.name,lat:x.lat,lng:x.lng,phone:x.phone||"",pin:x.pin_confirmed}});setPrices(d.prices);SEASON.clock(d.now)}).catch(function(){});track("visit")}
 
 var $=function(id){return document.getElementById(id)},app=$("app");
 function km(a,b,c,d){var R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
@@ -308,7 +317,7 @@ function nearestTo(lat,lng){return SHOPS.slice().sort(function(a,b){return km(la
 function byId(id){return SHOPS.filter(function(s){return s.id===id})[0]}
 
 var here=null,CUR=null,PRODUCT=null;
-function waText(shop){return "Hi, I saw Bring Home the Feast. I'd like to order from the "+shop.name+" shop."}
+function waText(shop){return (SEASON.over()?"Hi, I found your shop on the Pearl Chicken website.":"Hi, I saw Bring Home the Feast.")+" I'd like to order from the "+shop.name+" shop."}
 function setWa(){if(!CUR)return;var wa=CUR.phone||HQ.wa;$("r-wa").href="https://wa.me/"+intl(wa)+"?text="+encodeURIComponent(waText(CUR))}
 function show(shop,tag,from){
   CUR=shop;
@@ -329,6 +338,9 @@ function show(shop,tag,from){
   app.classList.add("has-result");
 }
 
+/* the moment the campaign ends, including on a page that is already open */
+SEASON.on(function(){if(!SEASON.over())return;$("hq-wa").href="https://wa.me/"+intl(HQ.wa)+"?text="+encodeURIComponent("Hi Pearl Chicken, I need help finding a shop.");var v=document.querySelector(".hero video");if(v)v.remove();setWa()});
+
 function home(){$("v-result").hidden=true;var v=$("v-start");v.hidden=true;void v.offsetWidth;v.hidden=false;app.classList.remove("has-result");status("")}
 $("home").addEventListener("click",function(){closePicker();home()});
 $("back").addEventListener("click",home);
@@ -337,7 +349,7 @@ $("back").addEventListener("click",home);
 var VIDEO="feast.mp4";
 (function(){
   /* Desktop uses the photo; the film is vertical and made for phones. */
-  if(!VIDEO||matchMedia("(prefers-reduced-motion:reduce)").matches||matchMedia("(min-width:900px)").matches)return;
+  if(SEASON.over()||!VIDEO||matchMedia("(prefers-reduced-motion:reduce)").matches||matchMedia("(min-width:900px)").matches)return;
   var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
   /* Only data-saver mode and 2G keep the photo outright. Everyone else gets the film as soon as it actually plays; until then the photo shows. */
   if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;

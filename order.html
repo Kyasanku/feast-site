@@ -6,12 +6,16 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Your order · Pearl Chicken</title>
+<script src="/season.js"></script>
+<script>/* only if season.js did not arrive */window.SEASON||(window.SEASON={over:function(){return Date.now()>=1798750800000},shut:function(){return Date.now()>=1798754400000},clock:function(){},on:function(f){f()}},document.documentElement.classList.toggle("over",SEASON.over()))</script>
 <meta name="theme-color" content="#C8102E">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=JetBrains+Mono:wght@800&family=Open+Sans:wght@700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
 <style>
+/* season.js switches these when the campaign ends */
+html:not(.over) .aft,html.over .fest{display:none!important}
 :root{--red:#C8102E;--red-d:#9E0B22;--blue:#003399;--yel:#FFCC00;--ink:#18181C;--mute:#6A6A75;--line:#E9E9EF}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#fff;-webkit-text-size-adjust:100%}
@@ -368,7 +372,7 @@ function viewPending(d,first){
 function viewRejected(d){var n=[];testBanner(d,n);n.push(head("We could not confirm this payment"));
   if(d.reject_reason)n.push(el("p","sub",d.reject_reason));
   n.push(el("p","sub","Call or WhatsApp us and we will sort it out."));n.push(helpRow());n.push(summary(d));setView(n,true)}
-function viewMissing(){var a=el("a","btn b-red","Gift a voucher");a.href="/gift";a.style.marginTop="16px";setView([head("We cannot find this order"),el("p","sub","Check the link you were sent, or start a new order."),a],true)}
+function viewMissing(){var o=SEASON.over(),a=el("a","btn b-red",o?"Find your nearest shop":"Gift a voucher");a.href=o?"/":"/gift";a.style.marginTop="16px";setView([head("We cannot find this order"),el("p","sub",o?"Check your link, or call us below.":"Check the link you were sent, or start a new order."),a],true)}
 function viewError(){var b=el("button","btn b-red","Try again");b.type="button";b.style.marginTop="16px";b.onclick=function(){V.innerHTML="";V.appendChild(loader());refresh(true)};
   setView([head("We could not load your order"),el("p","sub","Check your connection and try again."),b],true)}
 function loader(){var d=el("div","dots");d.appendChild(el("i"));d.appendChild(el("i"));d.appendChild(el("i"));return d}

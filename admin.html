@@ -7,6 +7,8 @@
 <script>try{if(localStorage.getItem("feast_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <meta name="robots" content="noindex,nofollow">
 <title>Pearl Chicken dashboard</title>
+<script src="/season.js"></script>
+<script>/* only if season.js did not arrive */window.SEASON||(window.SEASON={over:function(){return Date.now()>=1798750800000},shut:function(){return Date.now()>=1798754400000},clock:function(){},on:function(f){f()}},document.documentElement.classList.toggle("over",SEASON.over()))</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +16,8 @@
 <link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&family=Open+Sans:wght@700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
 <style>
+/* season.js switches these when the campaign ends */
+html:not(.over) .aft,html.over .fest{display:none!important}
 @font-face{font-family:Geist;src:url(/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url(/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root,.auth{color-scheme:light;--page:#fff;--pop:#fff;--pop2:#fff;--inv:#14161F;--blue-f:#003399;--red-f:#9E0B22;--ink2:#444A5A;--ph:#A0A7B7;--ln2:#D5D9E3;--g1:#EEF0F4;--b1:#EDF2FD;--b2:#B4C7F4;--r1:#FDF0F2;--r2:#F0BFC8;--y1:#FFF8E1;--y2:#EFDC93;--ok2:#A8DDBF;--ch1:#D5DEF4;--ch2:#BFCDEE;--red:#C8102E;--red-d:#9E0B22;--blue:#003399;--yel:#FFCC00;--ink:#14161F;--mute:#667085;--line:#E8EAF0;--bg:#F4F5F8;--card:#fff;--ok:#0A7A3C;--ok-bg:#E6F6EC;--warn:#7A5B00;--warn-bg:#FFF4D1;--off:#8A8A94}
@@ -684,6 +688,7 @@ section:not(#v-recon) .chkp #c-tiles .kpi{display:grid;grid-template-columns:52p
 .c-pr .pf{display:flex;align-items:flex-end;gap:12px;margin:0;flex-wrap:wrap}.c-pr .pre .in{width:170px;min-height:46px;font-size:18px;font-weight:550}.c-pr .btn{min-height:46px;padding:0 20px}
 .c-links{margin-top:32px}.c-links .tscroll{max-height:none}.lt td{padding-top:10px;padding-bottom:10px}.lt .z{color:var(--ph)}.l-u .sub{word-break:break-all}
 .nostat .l-s{display:none}#f-link{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}#f-link .in{flex:0 1 300px}
+.c-end{margin-top:18px;max-width:460px}.c-end div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}.c-end dt{font-weight:550}.c-end dd{margin:0}
 /* Team */
 .tm{border-top:1px solid var(--line)}
 .tm-r{display:grid;grid-template-columns:38px minmax(0,1.6fr) minmax(130px,.8fr) minmax(120px,.7fr) 232px;gap:0 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -1237,15 +1242,17 @@ td .pbar{position:static;animation:none;background:var(--g1);opacity:1}
 
     <!-- Campaign -->
     <section id="v-campaign" hidden>
-      <div class="head"><div><h1>Campaign</h1><p class="sub">The prices on the page and the tracked link for each place you post.</p></div></div>
-      <div class="card"><div class="c-pr"><div class="c-prt"><h2>Offer prices</h2><p class="sub">Per kg on the live page, 1 to 31 December. Printed and posted artwork does not change.</p></div>
+      <div class="head"><div><h1>Campaign</h1><p class="sub fest">The prices on the page and the tracked link for each place you post.</p><p class="sub aft">What the public pages show now, and the tracked link for each place you post.</p></div></div>
+      <div class="card aft"><h2>Bring Home the Feast has ended</h2><p class="sub">Since midnight on 31 December the public page is the shop finder only.</p>
+        <dl class="c-end"><div><dt>Shop finder</dt><dd><span class="st st-confirmed">On</span></dd></div><div><dt>Offer prices</dt><dd><span class="st st-closed">Off</span></dd></div><div><dt>Gift voucher sales</dt><dd><span class="st st-closed">Closed</span></dd></div><div><dt>Bulk requests</dt><dd><span class="st st-closed">Closed</span></dd></div><div><dt>Redeeming vouchers</dt><dd><span class="st st-confirmed">Open to 31 January</span></dd></div></dl></div>
+      <div class="card fest"><div class="c-pr"><div class="c-prt"><h2>Offer prices</h2><p class="sub">Per kg on the live page until midnight on 31 December. Prices, gifting and bulk requests then switch off by themselves.</p></div>
         <form id="f-pr" class="pf">
           <div><label class="f" for="pr-whole">Whole chicken</label><div class="pre"><input class="in" id="pr-whole" inputmode="numeric" required></div></div>
           <div><label class="f" for="pr-fillet">Breast fillet</label><div class="pre"><input class="in" id="pr-fillet" inputmode="numeric" required></div></div>
           <button class="btn" type="submit" id="pr-go">Save prices</button>
         </form></div></div>
       <div class="card c-links"><div class="head"><div><h2>Tracked links</h2><p class="sub">Use a different link in each place you post, then see which one brings people in.</p></div>
-          <div class="chips" id="l-page"><button class="chip" type="button" data-p="/" aria-pressed="true">Shop finder</button><button class="chip" type="button" data-p="/gift" aria-pressed="false">Gift vouchers</button><button class="chip" type="button" data-p="/bulk" aria-pressed="false">Bulk and catering</button></div></div>
+          <div class="chips fest" id="l-page"><button class="chip" type="button" data-p="/" aria-pressed="true">Shop finder</button><button class="chip fest" type="button" data-p="/gift" aria-pressed="false">Gift vouchers</button><button class="chip fest" type="button" data-p="/bulk" aria-pressed="false">Bulk and catering</button></div></div>
         <div class="tscroll"><table class="lt"><thead><tr><th>Place</th><th class="hide-m">Link</th><th class="num l-s">Visits</th><th class="num l-s">To shops</th><th></th></tr></thead><tbody id="links"></tbody></table></div>
         <form id="f-link"><input class="in" id="l-src" placeholder="Another place, e.g. radio" aria-label="Another place" maxlength="40"><button class="btn ghost" type="submit">Make link</button><span class="sub l-s">Visits are for the last 30 days.</span></form></div>
     </section>

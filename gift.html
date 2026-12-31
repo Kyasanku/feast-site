@@ -7,11 +7,16 @@
 <meta name="description" content="Send someone the Feast. Gift a Pearl Chicken voucher they can redeem for 1 kg packs of mixed chicken portions at any Pearl Chicken shop.">
 <meta name="theme-color" content="#C8102E">
 <link rel="icon" type="image/png" href="/favicon.png">
+<script src="/season.js"></script>
+<script>/* only if season.js did not arrive */window.SEASON||(window.SEASON={over:function(){return Date.now()>=1798750800000},shut:function(){return Date.now()>=1798754400000},clock:function(){},on:function(f){f()}},document.documentElement.classList.toggle("over",SEASON.over()))</script>
+<script>if(SEASON.over()&&!/[?&]test=1\b/.test(location.search))document.documentElement.classList.add("shut")</script>
 <script src="/px.js"></script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+/* season.js switches these when the campaign ends */
+html:not(.over) .aft,html.over .fest{display:none!important}
 :root{--red:#C8102E;--red-d:#9E0B22;--blue:#003399;--yel:#FFCC00;--ink:#18181C;--mute:#6A6A75;--line:#E9E9EF}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#fff;-webkit-text-size-adjust:100%}
@@ -180,6 +185,11 @@ body.tm{padding-top:36px}
 .who-f{margin-top:18px;gap:16px}
 .cnt2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px}
 .cnt2 .cnt{margin-top:0;flex:none}.mh{font-size:12px;font-weight:600;color:var(--mute);line-height:1.35}
+/* after the campaign */
+html.shut .open-only{display:none!important}html:not(.shut) .shut-only{display:none!important}
+.closed{padding:8px 0 18px}.closed h2{font-size:clamp(20px,5.6vw,24px);font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.closed .c-i{background:#F6F6FA;border-radius:14px;padding:14px 16px;margin-top:10px}.closed .c-i:first-of-type{margin-top:16px}.closed .c-i b{display:block;font-size:15px;font-weight:800}.closed .c-i p{font-size:14px;font-weight:600;line-height:1.5;color:var(--mute);margin-top:3px;text-wrap:pretty}
+.closed .c-i a{color:var(--blue);font-weight:800;white-space:nowrap}.closed .btn{margin-top:18px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -194,15 +204,26 @@ body.tm{padding-top:36px}
       <div class="endorse">A product of:<img src="bpul.png" alt="Biyinzika Poultry Uganda Limited"></div>
     </div>
     <div class="copy">
-      <div class="kicker">This December</div>
+      <div class="shut-only"><div class="kicker">Pearl Chicken gift vouchers</div>
+      <h1>Gifting has <span>closed.</span></h1>
+      <p class="lead">Thank you for sharing the Feast this season.</p></div>
+      <div class="open-only"><div class="kicker">This December</div>
       <h1>Send someone <span>the Feast.</span></h1>
-      <p class="lead">Gift a Pearl Chicken voucher. They show it at any Pearl Chicken shop and take home 1 kg packs of mixed chicken portions.</p>
+      <p class="lead">Gift a Pearl Chicken voucher. They show it at any Pearl Chicken shop and take home 1 kg packs of mixed chicken portions.</p></div>
     </div>
   </div>
 </header>
 
 <main class="card" id="card">
-  <div class="prog" id="prog" aria-label="Progress"><span class="on" id="p1"><i>1</i>Choose</span><b></b><span id="p2"><i>2</i>Pay</span><b></b><span id="p3"><i>3</i>Confirm</span></div>
+  <section class="closed shut-only">
+    <h2>Already have a voucher?</h2>
+    <div class="c-i"><b>It still works</b><p>Show it at any Pearl Chicken shop until <span style="white-space:nowrap">31 January 2027.</span></p></div>
+    <div class="c-i"><b>Waiting for your vouchers?</b><p>Open your order link. They appear there after we confirm payment.</p></div>
+    <div class="c-i"><b>Paid, but have no order link?</b><p>Call <a href="tel:+256741445826">0741 445 826</a> with your transaction ID.</p></div>
+    <a class="btn b-red" href="/">Find your nearest shop</a>
+  </section>
+
+  <div class="open-only"><div class="prog" id="prog" aria-label="Progress"><span class="on" id="p1"><i>1</i>Choose</span><b></b><span id="p2"><i>2</i>Pay</span><b></b><span id="p3"><i>3</i>Confirm</span></div>
 
   <form id="f1" novalidate autocomplete="on">
     <section class="sec" aria-labelledby="h-choose">
@@ -301,7 +322,7 @@ body.tm{padding-top:36px}
     <p class="fine pin">We never ask for your PIN.</p>
   </form>
 
-  <p class="biz" id="biz">Treating your team? Choose a voucher for each person, then use one name on all or paste a list. Up to 100 of each type.</p>
+  <p class="biz" id="biz">Treating your team? Choose a voucher for each person, then use one name on all or paste a list. Up to 100 of each type.</p></div>
 </main>
 
 <footer class="foot">
@@ -404,11 +425,15 @@ function applyConfig(){
   var closed=!CFG.open&&!TEST;$("go1").hidden=closed;$("soon").hidden=!closed;$("biz").hidden=closed;
   if(TEST&&!CFG.mtn)CFG.mtn="000000";
   if(!CFG.mtn&&CFG.airtel)NET="airtel"}
-if(!FILE){fetch("/api/order?config=1",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d){CFG.open=!!d.open;CFG.mtn=d.mtn||"";CFG.airtel=d.airtel||""}applyConfig()}).catch(function(){applyConfig()});
+if(!FILE){fetch("/api/order?config=1",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d){CFG.open=!!d.open;CFG.mtn=d.mtn||"";CFG.airtel=d.airtel||"";SEASON.clock(d.now)}applyConfig()}).catch(function(){applyConfig()});
   $("go1").hidden=!TEST;$("soon").hidden=true}
 else applyConfig();
 renderRows();
 document.addEventListener("input",function(e){if(e.target.hasAttribute("aria-invalid")){e.target.removeAttribute("aria-invalid");$("err1").textContent="";$("err2").textContent=""}});
+
+/* When the campaign ends the page closes. Someone already on the payment step keeps it for one more hour, in case they have just paid. */
+function season(){var o=SEASON.over()&&!TEST;if(o&&!$("f2").hidden&&!SEASON.shut())return;document.documentElement.classList.toggle("shut",o)}
+SEASON.on(season);
 
 /* Steps */
 function setStep(n){
@@ -441,8 +466,8 @@ function renderPay(){
   var L=$("stp");L.innerHTML="";
   var dial=NET==="airtel"?"*185*9#":"*165*3#";
   [["Dial ",dial],["Enter merchant code ",code],["Enter amount ",String(s.t)],["Confirm with your PIN",""]].forEach(function(p){var li=el("li","",p[0]);if(p[1])li.appendChild(el("b","",p[1]));L.appendChild(li)})}
-$("f1").addEventListener("submit",function(e){e.preventDefault();if(!validate1())return;if(!$("payer").value.trim())$("payer").value=$("phone").value.trim();var s=calc();if(window.px)px("InitiateCheckout",{value:s.t,currency:"UGX",num_items:s.n,content_name:"gift_voucher"});step1("pay");renderPay();setStep(2);$("h-pay").focus()});
-$("back").addEventListener("click",function(){$("err2").textContent="";setStep(1)});
+$("f1").addEventListener("submit",function(e){e.preventDefault();season();if(document.documentElement.classList.contains("shut"))return window.scrollTo(0,0);if(!validate1())return;if(!$("payer").value.trim())$("payer").value=$("phone").value.trim();var s=calc();if(window.px)px("InitiateCheckout",{value:s.t,currency:"UGX",num_items:s.n,content_name:"gift_voucher"});step1("pay");renderPay();setStep(2);$("h-pay").focus()});
+$("back").addEventListener("click",function(){$("err2").textContent="";setStep(1);season()});
 $("cp").addEventListener("click",function(){var c=$("pay-code").textContent,b=$("cp");
   function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1800)}
   function fb(){try{var t=document.createElement("textarea");t.value=c;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);ok()}catch(x){}}

@@ -2,7 +2,7 @@
 //   GET  /api/order?config=1   -> where to pay and whether sales are open
 //   GET  /api/order?o=<token>  -> the order's status, and its vouchers once the payment is confirmed
 //   POST /api/order            -> place an order after paying
-const sb = require("./_sb");
+const sb = require("./_sb"), season = require("./_season");
 const PRICE = 13800, NAME = "Biyinzika Poultry International Limited";
 const text = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "");
 const qty = (v) => { const n = parseInt(v, 10); return n >= 0 && n <= 100 ? n : 0; };
@@ -16,7 +16,12 @@ module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method === "GET") {
     const q = req.query || {};
-    if (q.config) return res.status(200).json(await config());
+    if (q.config) {
+      const c = await config();
+      // Campaign over: sales closed, and the merchant codes are no longer handed out so nobody pays for a voucher we will not issue.
+      if (season.over()) Object.assign(c, { open: false, ended: true, mtn: "", airtel: "" });
+      return res.status(200).json(Object.assign(c, { now: Date.now() }));
+    }
     const token = typeof q.o === "string" && /^[a-f0-9]{32}$/.test(q.o) ? q.o : null;
     if (!token) return res.status(404).json({ found: false });
     const r = await sb("rpc/feast_order_status", { method: "POST", body: { p_token: token } });
@@ -28,6 +33,7 @@ module.exports = async (req, res) => {
   if (b.website) return res.status(200).json({ ok: true, token: null }); // filled only by bots
   const test = b.test === true, cfg = await config();
   if (!cfg.open && !test) return res.status(403).json({ message: "Voucher sales are not open yet." });
+  if (season.shut() && !test) return res.status(403).json({ message: "Gift voucher sales closed on 31 December. If you have already paid, call 0741 445 826 with your transaction ID." });
   const buyer = text(b.buyer, 80), message = text(b.message, 120), sender = text(b.sender, 15);
   const oneName = (v) => text(v, 30);
   let phone = text(b.phone, 24).replace(/[^0-9+]/g, "");

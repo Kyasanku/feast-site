@@ -1,5 +1,5 @@
 // Bulk and catering callback requests from /bulk. No prices are shown or stored here; the team calls back to negotiate.
-const sb = require("./_sb");
+const sb = require("./_sb"), season = require("./_season");
 const text = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "");
 const tag = (v) => (typeof v === "string" && v ? v.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || null : null);
 const TYPES = ["caterer", "restaurant", "hotel", "event", "reseller", "other"];
@@ -11,6 +11,7 @@ module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   const b = sb.body(req);
   if (b.website) return res.status(200).json({ ok: true }); // filled only by bots
+  if (season.shut()) return res.status(403).json({ message: "Bulk requests closed on 31 December. Call 0741 445 826 and we will help you." });
   const business = text(b.business, 120), contact = text(b.contact, 80), area = text(b.area, 80), note = text(b.note, 500);
   let phone = text(b.phone, 24).replace(/[^0-9+]/g, "");
   if (/^0[0-9]{9}$/.test(phone)) phone = "+256" + phone.slice(1);
